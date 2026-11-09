@@ -2200,9 +2200,11 @@ div[data-type='memos_view'].mobile-view .memo-wrapper > .btns-container > .more-
   padding: 0;
   font-size: 16px;
   margin-top: -3px;
+  min-width: 0;
 }
 .daily-memo-wrapper > .memo-content-container > .memo-content-text {
   margin-top: -14px;
+  width: 100%;
   overflow-wrap: break-word;
 }
 .daily-memo-wrapper > .memo-content-container > .memo-content-text > blockquote {
