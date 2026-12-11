@@ -1,8 +1,6 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { Compartment, EditorState } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
-import { EditorView, keymap } from '@codemirror/view';
-import { completionStatus } from '@codemirror/autocomplete';
+import type { EditorView } from '@codemirror/view';
 import { getNativeMarkdownEditorClass } from '../../editor/native';
 import { attachKeyCapture } from '../../editor/capture';
 import appStore from '../../stores/appStore';
@@ -21,20 +19,20 @@ import Only from '../common/OnlyWhen';
  * 因此 new 之后必须无条件 native.set(initial)（空串也调）——此前 initial 为空时不调
  * set()，super 侧内核扩展（联想触发等）从未进 state，是"时好时坏"的根因。
  *
- * 跨副本告诫（2026-09-05 实测修正）：插件自打包的 @codemirror/* 与内核 asar 内副本
- * 不是同一模块实例——buildLocalExtensions 里推入的插件侧 facet 扩展（updateListener/
- * placeholder/keymap/roCompartment）对内核创建的 state 不生效。实测：只留
- * updateListener 时发送按钮可用态完全不更新。可靠通道 = 内核直调实例方法
- * （onUpdate 覆写）与 DOM 事件（input/focus/blur）；占位因此走自绘元素
- * （2026-09-13 起为真实 DOM span；此前是 CSS ::before 叠层，被宿主自定义 CSS 的
- * 伪元素重置杀没）；
- * readOnly 靠 setEditable 的 catch 退 DOM 锁兜底。
+ * 跨副本告诫（2026-09-05 实测，2026-12-12 补强）：插件自打包的 @codemirror/* 与
+ * 内核 asar 内副本不是同一模块实例——buildLocalExtensions 里**绝不能推任何插件侧
+ * CM6 扩展**（keymap/Compartment/contentAttributes 等）。它们不只是"不生效"：
+ * 一旦推入，内核私有扩展组合（lineWrapping/语法高亮/live preview/联想）会被顶掉，
+ * .cm-content 连 cm-lineWrapping class 都没有、WYSIWYG 消失。buildLocalExtensions
+ * 只 return super，行为全部走可靠通道：内核实例方法（onUpdate 覆写）与 DOM 事件
+ * （input/focus/blur/paste）＋ window capture 键盘兜底；占位因此走自绘元素
+ * （2026-09-13 起为真实 DOM span）；readOnly 用 DOM contenteditable 锁。
  *
  * 职责分工：
  * - 变更回调 = onUpdate 覆写（用户输入 + 程序化 dispatch）+ contentDOM input
  *   （用户输入）双通道，驱动发送按钮可用态/内容缓存
- * - 键盘 = cm keymap（Enter 发送，facet 同受跨副本影响，EnterToSend 是否经此待探针）
- *   + window capture 兜底（Mod-Enter 等：Obsidian 吞命中命令的 Mod 键，75b16ec 机制）
+ * - 键盘 = window capture 统一处理（EnterToSend 的 Enter 发送、Mod-Enter 发送/换行；
+ *   Obsidian 吞命中命令的 Mod 键，75b16ec 机制）——不推 cm keymap，见跨副本告诫
  * - activeEditor 桥 = contentDOM focus/blur（Obsidian 编辑命令路由到本输入）
  * - 编辑器挂进插件组件树（plugin.addChild，kanban 同款生命周期）
  * - removeHighlights 实例遮蔽：裸编辑器 state 无搜索高亮 field，点击/Esc 会崩
@@ -83,7 +81,6 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
   const mountRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const nativeRef = useRef<unknown>(null);
-  const roCompartmentRef = useRef(new Compartment());
   /** 从文档同步 hasContent/草稿缓存（DOM 通道；程序化 dispatch 后也调用） */
   const syncStateRef = useRef<(() => void) | null>(null);
   const cbRef = useRef<{
@@ -181,48 +178,7 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       }
 
       buildLocalExtensions(): Extension[] {
-        // 首设 set() 建态(2026-09-05 反编译定案):最终 state 由首次 set() 构建,扩展 =
-        // [getLocalExtensions()(=buildLocalExtensions 覆写,缓存), dynamic, RJ]。
-        // 必须 super 保留内核原版(updateEvent/onUpdate/联想触发等都在里面)。
-        const exts: Extension[] = super.buildLocalExtensions?.() ?? [];
-        // 换行不走 CM6 的 lineWrapping facet：插件侧与内核的 @codemirror 副本不是同一
-        // 模块实例，该 facet 进不了内核 state（实测 .cm-content 拿不到 cm-lineWrapping
-        // class、white-space 仍是 pre，长行只被横向裁掉）。折行由 editor.less 在
-        // .cm-content 上直接 white-space: pre-wrap + overflow-wrap: anywhere 兜底。
-        exts.push(
-          keymap.of([
-            {
-              key: 'Enter',
-              run: (view) => {
-                if (!cbRef.current.enterToSend) return false; // 默认模式：交原生续行/换行
-                if (completionStatus(view.state) === 'active') return false; // 联想打开：交联想接受
-                // 注意（2026-09-05 待目视收尾）：联想已换内核 editorSuggest（7c65cc9），
-                // completionStatus 只对 cm-autocomplete 有效——若内核先吃 Enter 则此判定
-                // 永不达（死分支）；若反而不拦，EnterToSend 模式下联想开按 Enter 会误发 memo。
-                sendFrom(view);
-                return true;
-              },
-            },
-            {
-              key: 'Mod-Enter',
-              run: (view) => {
-                if (cbRef.current.enterToSend) {
-                  // 发送模式：Ctrl/Cmd+Enter = 单行换行
-                  const head = view.state.selection.main.head;
-                  view.dispatch({
-                    changes: { from: head, to: head, insert: '\n' },
-                    selection: { anchor: head + 1 },
-                  });
-                  return true;
-                }
-                sendFrom(view);
-                return true;
-              },
-            },
-          ]),
-          roCompartmentRef.current.of([]),
-        );
-        return exts;
+        return super.buildLocalExtensions?.() ?? [];
       }
 
       // onUpdate 覆写（2026-09-05 实测为可靠通道之一）：内核 updateEvent 直接调
@@ -249,6 +205,9 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       return;
     }
     nativeRef.current = native;
+    // 内核 owner 接口要求 editMode 指向编辑器实例（kanban 同款：构造后立刻回填，
+    // 且在首设 set() 之前）。live preview 等内核特性的 owner 路径依赖它。
+    (controller as unknown as { editMode: unknown }).editMode = native;
 
     // kanban 同款生命周期：把编辑器挂进插件组件树（addChild → 内核完整 load 链）。
     // 这是与 kanban 接入方式最后未验证的差异（kanban: plugin.addChild(editor)）。
@@ -328,7 +287,16 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       if (typeof replace !== 'function') return;
       event.preventDefault();
       event.stopPropagation();
-      replace.call(wrapper, text, 'paste');
+      try {
+        replace.call(wrapper, text, 'paste');
+      } catch (err) {
+        // 兜底：内核 wrapper 异常时不能让粘贴内容被吞掉
+        console.error('[rememo] replaceSelection 粘贴失败，回退 dispatch', err);
+        const view = viewRef.current;
+        if (view) {
+          view.dispatch(view.state.replaceSelection(text));
+        }
+      }
       syncFromDoc();
     };
     cm.contentDOM?.addEventListener('input', onDomInput);
@@ -347,9 +315,31 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
     cm.contentDOM?.addEventListener('focus', onDomFocus);
     cm.contentDOM?.addEventListener('blur', onDomBlur);
 
-    // Mod 组合键兜底：Obsidian window capture 会吞命中其命令的 Mod 键（Ctrl+Enter
-    // 勾选任务等）→ window 层 capture 拦截执行发送/换行（75b16ec 验证过的机制）
+    // 键盘全部走 window capture（不再推 cm keymap——插件侧 CM6 扩展会顶掉内核
+    // 私有扩展组合，语法高亮/live preview/lineWrapping 会一起丢）。Obsidian
+    // window capture 会吞命中其命令的 Mod 键（Ctrl+Enter 勾选任务等），同层后注册
+    // 的监听仍能收到事件（75b16ec 验证机制）。
+    const suggestShowing = () => {
+      const n = nativeRef.current as {
+        editorSuggest?: { isShowingSuggestion?: () => boolean };
+      } | null;
+      return n?.editorSuggest?.isShowingSuggestion?.() === true;
+    };
     const detachCapture = attachKeyCapture(cm, [
+      {
+        // EnterToSend 模式：Enter 发送；联想浮层打开时放行走联想接受
+        match: (e) =>
+          cbRef.current.enterToSend &&
+          !e.shiftKey &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.altKey &&
+          e.key === 'Enter' &&
+          !suggestShowing(),
+        run: (view) => {
+          sendFrom(view);
+        },
+      },
       {
         match: (e) => !e.shiftKey && (e.ctrlKey || e.metaKey) && !e.altKey && e.key === 'Enter',
         run: (view) => {
@@ -460,20 +450,11 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
         syncStateRef.current?.();
       },
       setEditable: (editable: boolean) => {
-        const view = viewRef.current;
-        if (!view) return;
-        try {
-          view.dispatch({
-            effects: roCompartmentRef.current.reconfigure(
-              editable ? [] : EditorState.readOnly.of(true),
-            ),
-          });
-        } catch {
-          // roCompartment 属插件副本 facet，对内核 state 不生效时会抛（2026-09-05
-          // 实测 updateListener 不触发即此类问题）→ 退回 DOM 锁；此兜底必须保留
-          const el = view.contentDOM;
-          if (el) el.contentEditable = editable ? 'true' : 'false';
-        }
+        // 只能用 DOM 锁：插件侧 CM6 扩展不能进 buildLocalExtensions（会顶掉内核
+        // 私有扩展组合——lineWrapping/语法高亮/live preview 一并丢失），readOnly
+        // 通道因此也不可用。锁窗很短（发送动画 ~90ms），DOM contenteditable 足够。
+        const el = viewRef.current?.contentDOM;
+        if (el) el.contentEditable = editable ? 'true' : 'false';
       },
       toggleHashAtCursor: () => {
         const view = viewRef.current;
