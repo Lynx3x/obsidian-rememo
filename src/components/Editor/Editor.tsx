@@ -84,6 +84,8 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
   const viewRef = useRef<EditorView | null>(null);
   const nativeRef = useRef<unknown>(null);
   const roCompartmentRef = useRef(new Compartment());
+  /** 从文档同步 hasContent/草稿缓存（DOM 通道；程序化 dispatch 后也调用） */
+  const syncStateRef = useRef<(() => void) | null>(null);
   const cbRef = useRef<{
     confirm: (content: string) => void;
     change: (content: string) => void;
@@ -183,9 +185,11 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
         // [getLocalExtensions()(=buildLocalExtensions 覆写,缓存), dynamic, RJ]。
         // 必须 super 保留内核原版(updateEvent/onUpdate/联想触发等都在里面)。
         const exts: Extension[] = super.buildLocalExtensions?.() ?? [];
+        // 换行不走 CM6 的 lineWrapping facet：插件侧与内核的 @codemirror 副本不是同一
+        // 模块实例，该 facet 进不了内核 state（实测 .cm-content 拿不到 cm-lineWrapping
+        // class、white-space 仍是 pre，长行只被横向裁掉）。折行由 editor.less 在
+        // .cm-content 上直接 white-space: pre-wrap + overflow-wrap: anywhere 兜底。
         exts.push(
-          // 换行:内核主编辑器的 lineWrapping 由更外层注入,裸实例不自带——这里补
-          EditorView.lineWrapping,
           keymap.of([
             {
               key: 'Enter',
@@ -294,14 +298,25 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       console.error('[rememo] 设置初始内容失败', err);
     }
 
-    // ---- 输入变更检测（DOM 通道，实测为可靠路径之一）：contenteditable 的 input
-    // 事件在用户打字/粘贴/删除时必然触发 → 驱动发送按钮可用态与内容缓存 ----
-    const onDomInput = () => {
+    // ---- 输入变更检测（DOM 通道）：打字/删除走 contenteditable 的 input 事件；
+    // 粘贴/剪切由 CM6 接管后**不保证**再触发 DOM input（实测 Ctrl+V 后占位词不消失、
+    // 发送键仍禁用），故剪贴板类事件在下一拍从文档同步一次。所有同步共用
+    // syncFromDoc：驱动发送按钮可用态 + 草稿缓存 + 占位词显隐。
+    const syncFromDoc = () => {
       const text = cm.state.doc.toString();
       setHasContent(text.length > 0);
       cbRef.current.change(text);
     };
+    const onDomInput = () => syncFromDoc();
+    const onClipboardMutation = () => {
+      // 等 CM6 的 paste/cut 处理完、文档提交后再读
+      window.setTimeout(() => syncFromDoc(), 0);
+    };
     cm.contentDOM?.addEventListener('input', onDomInput);
+    cm.contentDOM?.addEventListener('paste', onClipboardMutation);
+    cm.contentDOM?.addEventListener('cut', onClipboardMutation);
+    cm.contentDOM?.addEventListener('drop', onClipboardMutation);
+    syncStateRef.current = syncFromDoc;
 
     // ---- activeEditor 桥（DOM 通道）：聚焦把本实例接为 activeEditor → Obsidian
     // 编辑器命令（Mod-B/I/E、任务切换等）路由到 memo 输入而非主编辑器 ----
@@ -335,8 +350,12 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
     return () => {
       detachCapture();
       cm.contentDOM?.removeEventListener('input', onDomInput);
+      cm.contentDOM?.removeEventListener('paste', onClipboardMutation);
+      cm.contentDOM?.removeEventListener('cut', onClipboardMutation);
+      cm.contentDOM?.removeEventListener('drop', onClipboardMutation);
       cm.contentDOM?.removeEventListener('focus', onDomFocus);
       cm.contentDOM?.removeEventListener('blur', onDomBlur);
+      syncStateRef.current = null;
       bridgeActiveEditor(false);
       nativeRef.current = null;
       viewRef.current = null;
@@ -380,6 +399,7 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
           changes: { from: sel.from, to: sel.from, insert: rawText },
           selection: { anchor: sel.from + rawText.length },
         });
+        syncStateRef.current?.();
         view.focus();
       },
       setContent: (text: string) => {
@@ -390,6 +410,7 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
           changes: { from: 0, to: view.state.doc.length, insert: text ?? '' },
           selection: { anchor: text?.length ?? 0 },
         });
+        syncStateRef.current?.();
       },
       getContent: (): string => {
         return viewRef.current?.state.doc.toString() ?? '';
@@ -434,6 +455,7 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
             selection: { anchor: head + 1 },
           });
         }
+        syncStateRef.current?.();
         view.focus();
       },
     }),

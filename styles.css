@@ -4689,6 +4689,8 @@ div[data-type='memos_view'] .common-editor-wrapper > .cm-host .cm-scroller::-web
 div[data-type='memos_view'] .common-editor-wrapper > .cm-host .cm-content {
   padding: 0 2px;
   caret-color: var(--memo-accent);
+  white-space: pre-wrap;
+  word-break: break-word;
   overflow-wrap: anywhere;
   min-height: 24px;
 }

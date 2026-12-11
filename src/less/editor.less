@@ -63,7 +63,12 @@ div[data-type='memos_view'] .common-editor-wrapper {
     .cm-content {
       padding: 0 2px;
       caret-color: var(--memo-accent);
-      // 长词/URL 折行（配合 lineWrapping，防横向溢出出水平滚动条）
+      // 长词/URL 折行。内核的 lineWrapping 靠 contentAttributes facet 给
+      // .cm-content 加 class；实测跨副本环境下该 facet 进不了内核 state
+      // （class 不落、计算 white-space 仍是 pre，长行只被横向裁掉），
+      // 故样式层直接兜底：pre-wrap + anywhere 按字符折行。
+      white-space: pre-wrap;
+      word-break: break-word;
       overflow-wrap: anywhere;
       // 空内容时也保持可点高度
       min-height: 24px;

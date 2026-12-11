@@ -31629,6 +31629,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
   const viewRef = react.exports.useRef(null);
   const nativeRef = react.exports.useRef(null);
   const roCompartmentRef = react.exports.useRef(new Compartment());
+  const syncStateRef = react.exports.useRef(null);
   const cbRef = react.exports.useRef({
     confirm: handleConfirmBtnClickCallback,
     change: handleContentChangeCallback,
@@ -31668,7 +31669,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
     prevHasContentRef.current = hasContent2;
   }, [hasContent2]);
   react.exports.useEffect(() => {
-    var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
+    var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
     const parent = mountRef.current;
     if (!parent || parent.querySelector(".cm-editor")) {
       return;
@@ -31722,41 +31723,37 @@ const Editor = react.exports.forwardRef((props, ref) => {
       buildLocalExtensions() {
         var _a3, _b2;
         const exts = (_b2 = (_a3 = super.buildLocalExtensions) == null ? void 0 : _a3.call(this)) != null ? _b2 : [];
-        exts.push(
-          EditorView.lineWrapping,
-          keymap.of([{
-            key: "Enter",
-            run: (view) => {
-              if (!cbRef.current.enterToSend)
-                return false;
-              if (completionStatus(view.state) === "active")
-                return false;
-              sendFrom(view);
+        exts.push(keymap.of([{
+          key: "Enter",
+          run: (view) => {
+            if (!cbRef.current.enterToSend)
+              return false;
+            if (completionStatus(view.state) === "active")
+              return false;
+            sendFrom(view);
+            return true;
+          }
+        }, {
+          key: "Mod-Enter",
+          run: (view) => {
+            if (cbRef.current.enterToSend) {
+              const head = view.state.selection.main.head;
+              view.dispatch({
+                changes: {
+                  from: head,
+                  to: head,
+                  insert: "\n"
+                },
+                selection: {
+                  anchor: head + 1
+                }
+              });
               return true;
             }
-          }, {
-            key: "Mod-Enter",
-            run: (view) => {
-              if (cbRef.current.enterToSend) {
-                const head = view.state.selection.main.head;
-                view.dispatch({
-                  changes: {
-                    from: head,
-                    to: head,
-                    insert: "\n"
-                  },
-                  selection: {
-                    anchor: head + 1
-                  }
-                });
-                return true;
-              }
-              sendFrom(view);
-              return true;
-            }
-          }]),
-          roCompartmentRef.current.of([])
-        );
+            sendFrom(view);
+            return true;
+          }
+        }]), roCompartmentRef.current.of([]));
         return exts;
       }
       onUpdate(update, changed) {
@@ -31811,18 +31808,26 @@ const Editor = react.exports.forwardRef((props, ref) => {
     } catch (err) {
       console.error("[rememo] \u8BBE\u7F6E\u521D\u59CB\u5185\u5BB9\u5931\u8D25", err);
     }
-    const onDomInput = () => {
+    const syncFromDoc = () => {
       const text = cm.state.doc.toString();
       setHasContent(text.length > 0);
       cbRef.current.change(text);
     };
+    const onDomInput = () => syncFromDoc();
+    const onClipboardMutation = () => {
+      window.setTimeout(() => syncFromDoc(), 0);
+    };
     (_i = cm.contentDOM) == null ? void 0 : _i.addEventListener("input", onDomInput);
+    (_j = cm.contentDOM) == null ? void 0 : _j.addEventListener("paste", onClipboardMutation);
+    (_k = cm.contentDOM) == null ? void 0 : _k.addEventListener("cut", onClipboardMutation);
+    (_l = cm.contentDOM) == null ? void 0 : _l.addEventListener("drop", onClipboardMutation);
+    syncStateRef.current = syncFromDoc;
     const onDomFocus = () => {
       bridgeActiveEditor(true);
     };
     const onDomBlur = () => bridgeActiveEditor(false);
-    (_j = cm.contentDOM) == null ? void 0 : _j.addEventListener("focus", onDomFocus);
-    (_k = cm.contentDOM) == null ? void 0 : _k.addEventListener("blur", onDomBlur);
+    (_m = cm.contentDOM) == null ? void 0 : _m.addEventListener("focus", onDomFocus);
+    (_n = cm.contentDOM) == null ? void 0 : _n.addEventListener("blur", onDomBlur);
     const detachCapture = attachKeyCapture(cm, [{
       match: (e) => !e.shiftKey && (e.ctrlKey || e.metaKey) && !e.altKey && e.key === "Enter",
       run: (view) => {
@@ -31844,11 +31849,15 @@ const Editor = react.exports.forwardRef((props, ref) => {
       }
     }]);
     return () => {
-      var _a3, _b2, _c2, _d2;
+      var _a3, _b2, _c2, _d2, _e2, _f2, _g2;
       detachCapture();
       (_a3 = cm.contentDOM) == null ? void 0 : _a3.removeEventListener("input", onDomInput);
-      (_b2 = cm.contentDOM) == null ? void 0 : _b2.removeEventListener("focus", onDomFocus);
-      (_c2 = cm.contentDOM) == null ? void 0 : _c2.removeEventListener("blur", onDomBlur);
+      (_b2 = cm.contentDOM) == null ? void 0 : _b2.removeEventListener("paste", onClipboardMutation);
+      (_c2 = cm.contentDOM) == null ? void 0 : _c2.removeEventListener("cut", onClipboardMutation);
+      (_d2 = cm.contentDOM) == null ? void 0 : _d2.removeEventListener("drop", onClipboardMutation);
+      (_e2 = cm.contentDOM) == null ? void 0 : _e2.removeEventListener("focus", onDomFocus);
+      (_f2 = cm.contentDOM) == null ? void 0 : _f2.removeEventListener("blur", onDomBlur);
+      syncStateRef.current = null;
       bridgeActiveEditor(false);
       nativeRef.current = null;
       viewRef.current = null;
@@ -31861,7 +31870,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
         }
       } else {
         try {
-          (_d2 = native.unload) == null ? void 0 : _d2.call(native);
+          (_g2 = native.unload) == null ? void 0 : _g2.call(native);
         } catch (err) {
           console.error("[rememo] \u539F\u751F\u7F16\u8F91\u5668\u5378\u8F7D\u5F02\u5E38", err);
         }
@@ -31884,6 +31893,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
       }
     },
     insertText: (rawText) => {
+      var _a2;
       const view = viewRef.current;
       if (!view)
         return;
@@ -31898,10 +31908,11 @@ const Editor = react.exports.forwardRef((props, ref) => {
           anchor: sel.from + rawText.length
         }
       });
+      (_a2 = syncStateRef.current) == null ? void 0 : _a2.call(syncStateRef);
       view.focus();
     },
     setContent: (text) => {
-      var _a2;
+      var _a2, _b;
       const view = viewRef.current;
       if (!view)
         return;
@@ -31917,6 +31928,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
           anchor: (_a2 = text == null ? void 0 : text.length) != null ? _a2 : 0
         }
       });
+      (_b = syncStateRef.current) == null ? void 0 : _b.call(syncStateRef);
     },
     getContent: () => {
       var _a2, _b;
@@ -31952,6 +31964,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
       }
     },
     toggleHashAtCursor: () => {
+      var _a2;
       const view = viewRef.current;
       if (!view)
         return;
@@ -31977,6 +31990,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
           }
         });
       }
+      (_a2 = syncStateRef.current) == null ? void 0 : _a2.call(syncStateRef);
       view.focus();
     }
   }), []);
