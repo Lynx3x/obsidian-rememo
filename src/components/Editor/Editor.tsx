@@ -312,7 +312,27 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       // 等 CM6 的 paste/cut 处理完、文档提交后再读
       window.setTimeout(() => syncFromDoc(), 0);
     };
+    // 纯文本粘贴在捕获阶段接管，走内核 wrapper 的 replaceSelection(text, 'paste')：
+    // 原生/观察器回填的插入事务可能没有 'paste' userEvent 标注，CM6 历史会把它和
+    // 紧邻的上一次删除并成一个撤回步（删掉内容→粘贴→Ctrl+Z，会把删掉的内容一起
+    // 撤回来）。显式 userEvent 让历史记为独立一步。图片/文件粘贴不拦，交原链路。
+    const onPasteCapture = (event: ClipboardEvent) => {
+      const dt = event.clipboardData;
+      if (!dt || (dt.files && dt.files.length > 0)) return;
+      const text = dt.getData('text/plain');
+      if (!text) return;
+      const wrapper = (nativeRef.current as {
+        editor?: { replaceSelection?: (t: string, ev?: string) => void };
+      } | null)?.editor;
+      const replace = wrapper?.replaceSelection;
+      if (typeof replace !== 'function') return;
+      event.preventDefault();
+      event.stopPropagation();
+      replace.call(wrapper, text, 'paste');
+      syncFromDoc();
+    };
     cm.contentDOM?.addEventListener('input', onDomInput);
+    cm.contentDOM?.addEventListener('paste', onPasteCapture, true);
     cm.contentDOM?.addEventListener('paste', onClipboardMutation);
     cm.contentDOM?.addEventListener('cut', onClipboardMutation);
     cm.contentDOM?.addEventListener('drop', onClipboardMutation);
@@ -350,6 +370,7 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
     return () => {
       detachCapture();
       cm.contentDOM?.removeEventListener('input', onDomInput);
+      cm.contentDOM?.removeEventListener('paste', onPasteCapture, true);
       cm.contentDOM?.removeEventListener('paste', onClipboardMutation);
       cm.contentDOM?.removeEventListener('cut', onClipboardMutation);
       cm.contentDOM?.removeEventListener('drop', onClipboardMutation);
@@ -418,13 +439,25 @@ const Editor = forwardRef((props: EditorProps, ref: React.ForwardedRef<EditorRef
       clear: () => {
         const view = viewRef.current;
         if (!view) return;
-        if (view.state.doc.length > 0) {
-          // 只用 dispatch 清空——setState 重建 state 会丢内核私有 StateField
-          // （RangeError: Field is not present，实测崩输入）
+        // 发送后清空必须重置 undo 历史：dispatch 清空会把"清空"本身记进历史，
+        // Ctrl+Z 能把已发送内容整段撤回来；连续几次发送后撤回会把多段旧草稿拼回
+        // 一起。内核自己的 clear() 用完整扩展列表重建 state（含内核私有 StateField，
+        // 不是插件侧 EditorState.create），历史随新 state 归零；仅当它不可用/抛错时
+        // 才退回 dispatch（历史会保留，属降级）。
+        const native = nativeRef.current as { clear?: () => void } | null;
+        let rebuilt = false;
+        if (native && typeof native.clear === 'function') {
+          try {
+            native.clear();
+            rebuilt = true;
+          } catch (err) {
+            console.error('[rememo] 内核 clear() 失败，退回 dispatch 清空', err);
+          }
+        }
+        if (!rebuilt && view.state.doc.length > 0) {
           view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: '' } });
         }
-        setHasContent(false);
-        // 注：dispatch 清空后 Ctrl+Z 仍可撤销回旧文（undo 历史无法安全清空，已知小瑕疵）
+        syncStateRef.current?.();
       },
       setEditable: (editable: boolean) => {
         const view = viewRef.current;

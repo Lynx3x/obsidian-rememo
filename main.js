@@ -31669,7 +31669,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
     prevHasContentRef.current = hasContent2;
   }, [hasContent2]);
   react.exports.useEffect(() => {
-    var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
+    var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
     const parent = mountRef.current;
     if (!parent || parent.querySelector(".cm-editor")) {
       return;
@@ -31817,17 +31817,35 @@ const Editor = react.exports.forwardRef((props, ref) => {
     const onClipboardMutation = () => {
       window.setTimeout(() => syncFromDoc(), 0);
     };
+    const onPasteCapture = (event) => {
+      var _a3;
+      const dt = event.clipboardData;
+      if (!dt || dt.files && dt.files.length > 0)
+        return;
+      const text = dt.getData("text/plain");
+      if (!text)
+        return;
+      const wrapper = (_a3 = nativeRef.current) == null ? void 0 : _a3.editor;
+      const replace2 = wrapper == null ? void 0 : wrapper.replaceSelection;
+      if (typeof replace2 !== "function")
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      replace2.call(wrapper, text, "paste");
+      syncFromDoc();
+    };
     (_i = cm.contentDOM) == null ? void 0 : _i.addEventListener("input", onDomInput);
-    (_j = cm.contentDOM) == null ? void 0 : _j.addEventListener("paste", onClipboardMutation);
-    (_k = cm.contentDOM) == null ? void 0 : _k.addEventListener("cut", onClipboardMutation);
-    (_l = cm.contentDOM) == null ? void 0 : _l.addEventListener("drop", onClipboardMutation);
+    (_j = cm.contentDOM) == null ? void 0 : _j.addEventListener("paste", onPasteCapture, true);
+    (_k = cm.contentDOM) == null ? void 0 : _k.addEventListener("paste", onClipboardMutation);
+    (_l = cm.contentDOM) == null ? void 0 : _l.addEventListener("cut", onClipboardMutation);
+    (_m = cm.contentDOM) == null ? void 0 : _m.addEventListener("drop", onClipboardMutation);
     syncStateRef.current = syncFromDoc;
     const onDomFocus = () => {
       bridgeActiveEditor(true);
     };
     const onDomBlur = () => bridgeActiveEditor(false);
-    (_m = cm.contentDOM) == null ? void 0 : _m.addEventListener("focus", onDomFocus);
-    (_n = cm.contentDOM) == null ? void 0 : _n.addEventListener("blur", onDomBlur);
+    (_n = cm.contentDOM) == null ? void 0 : _n.addEventListener("focus", onDomFocus);
+    (_o = cm.contentDOM) == null ? void 0 : _o.addEventListener("blur", onDomBlur);
     const detachCapture = attachKeyCapture(cm, [{
       match: (e) => !e.shiftKey && (e.ctrlKey || e.metaKey) && !e.altKey && e.key === "Enter",
       run: (view) => {
@@ -31849,14 +31867,15 @@ const Editor = react.exports.forwardRef((props, ref) => {
       }
     }]);
     return () => {
-      var _a3, _b2, _c2, _d2, _e2, _f2, _g2;
+      var _a3, _b2, _c2, _d2, _e2, _f2, _g2, _h2;
       detachCapture();
       (_a3 = cm.contentDOM) == null ? void 0 : _a3.removeEventListener("input", onDomInput);
-      (_b2 = cm.contentDOM) == null ? void 0 : _b2.removeEventListener("paste", onClipboardMutation);
-      (_c2 = cm.contentDOM) == null ? void 0 : _c2.removeEventListener("cut", onClipboardMutation);
-      (_d2 = cm.contentDOM) == null ? void 0 : _d2.removeEventListener("drop", onClipboardMutation);
-      (_e2 = cm.contentDOM) == null ? void 0 : _e2.removeEventListener("focus", onDomFocus);
-      (_f2 = cm.contentDOM) == null ? void 0 : _f2.removeEventListener("blur", onDomBlur);
+      (_b2 = cm.contentDOM) == null ? void 0 : _b2.removeEventListener("paste", onPasteCapture, true);
+      (_c2 = cm.contentDOM) == null ? void 0 : _c2.removeEventListener("paste", onClipboardMutation);
+      (_d2 = cm.contentDOM) == null ? void 0 : _d2.removeEventListener("cut", onClipboardMutation);
+      (_e2 = cm.contentDOM) == null ? void 0 : _e2.removeEventListener("drop", onClipboardMutation);
+      (_f2 = cm.contentDOM) == null ? void 0 : _f2.removeEventListener("focus", onDomFocus);
+      (_g2 = cm.contentDOM) == null ? void 0 : _g2.removeEventListener("blur", onDomBlur);
       syncStateRef.current = null;
       bridgeActiveEditor(false);
       nativeRef.current = null;
@@ -31870,7 +31889,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
         }
       } else {
         try {
-          (_g2 = native.unload) == null ? void 0 : _g2.call(native);
+          (_h2 = native.unload) == null ? void 0 : _h2.call(native);
         } catch (err) {
           console.error("[rememo] \u539F\u751F\u7F16\u8F91\u5668\u5378\u8F7D\u5F02\u5E38", err);
         }
@@ -31935,10 +31954,21 @@ const Editor = react.exports.forwardRef((props, ref) => {
       return (_b = (_a2 = viewRef.current) == null ? void 0 : _a2.state.doc.toString()) != null ? _b : "";
     },
     clear: () => {
+      var _a2;
       const view = viewRef.current;
       if (!view)
         return;
-      if (view.state.doc.length > 0) {
+      const native = nativeRef.current;
+      let rebuilt = false;
+      if (native && typeof native.clear === "function") {
+        try {
+          native.clear();
+          rebuilt = true;
+        } catch (err) {
+          console.error("[rememo] \u5185\u6838 clear() \u5931\u8D25\uFF0C\u9000\u56DE dispatch \u6E05\u7A7A", err);
+        }
+      }
+      if (!rebuilt && view.state.doc.length > 0) {
         view.dispatch({
           changes: {
             from: 0,
@@ -31947,7 +31977,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
           }
         });
       }
-      setHasContent(false);
+      (_a2 = syncStateRef.current) == null ? void 0 : _a2.call(syncStateRef);
     },
     setEditable: (editable2) => {
       const view = viewRef.current;
