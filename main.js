@@ -1465,6 +1465,7 @@ async function writeBlockToDailyNote(date, blockText, memo2) {
     await vault.modify(file, inserted.content);
     headerIdx = inserted.headerIdx;
     memo2.path = file.path;
+    void verifyMemoPersisted(file, blockText, memo2.hasId);
   } else {
     const fileContents = await vault.read(existingFile) || "";
     const inserted = insertMemoBlock(MemoHeading, blockText, fileContents);
@@ -1473,6 +1474,27 @@ async function writeBlockToDailyNote(date, blockText, memo2) {
     memo2.path = existingFile.path;
   }
   memo2.id = date.format("YYYYMMDDHHmmss") + headerIdx;
+}
+async function verifyMemoPersisted(file, blockText, hasId) {
+  const { vault } = appStore.getState().dailyNotesState.app;
+  for (const delay of [1e3, 3e3]) {
+    await new Promise((resolve) => window.setTimeout(resolve, delay));
+    try {
+      const current = await vault.read(file);
+      if (current.includes(`^${hasId}`)) {
+        continue;
+      }
+      await vault.process(file, (data) => {
+        if (data.includes(`^${hasId}`)) {
+          return data;
+        }
+        return insertMemoBlock(MemoHeading, blockText, data).content;
+      });
+    } catch (error) {
+      console.error("[rememo] verify memo persisted failed:", error);
+      return;
+    }
+  }
 }
 function insertMemoBlock(targetString, blockText, fileContent) {
   const lines = fileContent.split(/\r?\n/);
