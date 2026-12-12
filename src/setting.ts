@@ -28,6 +28,18 @@ export interface MemosSettings {
   HideDoneTasks: boolean;
   /** 主列表不显示引用卡（P3 引用模型；搜索/过滤时仍可见）。默认 true = 隐藏 */
   HideRefMemosInList: boolean;
+  /** 随机访问抽取方式：'shuffle'（默认，抽过的不重复，抽完一轮重洗）| 'random'（每次独立，可能重复） */
+  RandomMode: 'shuffle' | 'random';
+  /** 随机访问抽取音效（内置骰子声）：默认开启；音量走 RandomSoundVolume */
+  RandomSound: boolean;
+  /** 随机访问抽取音效音量：0-100，默认 25 */
+  RandomSoundVolume: number;
+  /** 任务勾选/取消 + 列表⇄任务切换音效：默认开启 */
+  UiSound: boolean;
+  /** 任务勾选/取消音效音量：0-100，默认 25（与发送/随机音效同档） */
+  TaskSoundVolume: number;
+  /** 列表⇄任务切换音效音量：0-100，默认 25（与发送/随机音效同档） */
+  ModeSoundVolume: number;
   /** 删除路径总开关（2026-09-09 实施）：true = 删除进回收站（软删可恢复，默认）；false = 删除直接永久删，且侧栏回收站入口隐藏（旧软删数据保留，重开恢复） */
   EnableRecycleBin: boolean;
   /** 回收站自动清理保留期（2026-09-10）：'never'（默认，永不删）| '7' | '30' | '90' | '180'（天）；超期已删卡在全量加载后整块永久删 */
@@ -69,6 +81,12 @@ export const DEFAULT_SETTINGS: MemosSettings = {
   FocusOnEditor: true,
   HideDoneTasks: false,
   HideRefMemosInList: true,
+  RandomMode: 'shuffle',
+  RandomSound: true,
+  RandomSoundVolume: 25,
+  UiSound: true,
+  TaskSoundVolume: 25,
+  ModeSoundVolume: 25,
   EnableRecycleBin: true,
   RecycleBinRetention: 'never',
   TagListView: 'flat',
@@ -304,6 +322,80 @@ export class MemosSettingTab extends PluginSettingTab {
           this.plugin.settings.HideRefMemosInList = value;
           this.applySettingsUpdate();
         }),
+      );
+
+    new Setting(containerEl)
+      .setName(t('Random mode'))
+      .setDesc(
+        t(
+          'Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.',
+        ),
+      )
+      .addDropdown((d: DropdownComponent) => {
+        d.addOption('shuffle', t('Shuffle'));
+        d.addOption('random', t('True random'));
+        d.setValue(this.plugin.settings.RandomMode).onChange(async (value: MemosSettings['RandomMode']) => {
+          this.plugin.settings.RandomMode = value;
+          this.applySettingsUpdate();
+        });
+      });
+
+    new Setting(containerEl)
+      .setName(t('Random sound'))
+      .setDesc(t('Play a dice sound when drawing a random memo.'))
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.RandomSound).onChange(async (value) => {
+          this.plugin.settings.RandomSound = value;
+          this.applySettingsUpdate();
+        }),
+      )
+      .addSlider((slider) =>
+        slider
+          .setLimits(0, 100, 5)
+          .setValue(this.plugin.settings.RandomSoundVolume)
+          .setDynamicTooltip()
+          .onChange(async (value) => {
+            this.plugin.settings.RandomSoundVolume = value;
+            this.applySettingsUpdate();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName(t('Task & switch sounds'))
+      .setDesc(t('Play sounds when checking tasks and switching between list and task mode.'))
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.UiSound).onChange(async (value) => {
+          this.plugin.settings.UiSound = value;
+          this.applySettingsUpdate();
+        }),
+      );
+
+    new Setting(containerEl)
+      .setName(t('Task sound volume'))
+      .setDesc(t('Volume of the task check and uncheck sounds.'))
+      .addSlider((slider) =>
+        slider
+          .setLimits(0, 100, 5)
+          .setValue(this.plugin.settings.TaskSoundVolume)
+          .setDynamicTooltip()
+          .onChange(async (value) => {
+            this.plugin.settings.TaskSoundVolume = value;
+            this.applySettingsUpdate();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName(t('Switch sound volume'))
+      .setDesc(t('Volume of the sound when switching between list and task mode.'))
+      .addSlider((slider) =>
+        slider
+          .setLimits(0, 100, 5)
+          .setValue(this.plugin.settings.ModeSoundVolume)
+          .setDynamicTooltip()
+          .onChange(async (value) => {
+            this.plugin.settings.ModeSoundVolume = value;
+            this.applySettingsUpdate();
+          }),
       );
 
     new Setting(containerEl)

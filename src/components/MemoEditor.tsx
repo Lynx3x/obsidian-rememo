@@ -5,6 +5,7 @@ import { dailyNotesService, globalStateService, locationService, memoService, re
 import utils from '../helpers/utils';
 import { storage } from '../helpers/storage';
 import { playSendSound } from '../helpers/sendSound';
+import { playModeSwitchSound } from '../helpers/uiSounds';
 import Editor, { EditorRefActions } from './Editor/Editor';
 import '../less/memo-editor.less';
 import '../less/memo-write-date.less';
@@ -477,6 +478,8 @@ const MemoEditor: React.FC<Props> = () => {
     if (!editorRef.current) {
       return;
     }
+    // 切到任务上行、切回列表下行
+    playModeSwitchSound(!isListShown);
     isList = !isList;
     toggleList(isList);
   };

@@ -16,6 +16,7 @@ import utils from '../helpers/utils';
 import useToggle from '../hooks/useToggle';
 import { globalStateService, memoService } from '../services';
 import showMemoCardDialog from './MemoCardDialog';
+import showDeleteMemoDialog from './DeleteMemoDialog';
 import showShareMemoImageDialog from './ShareMemoImageDialog';
 import '../less/memo.less';
 import { Notice, Platform } from 'obsidian';
@@ -25,6 +26,7 @@ import Reply from '../icons/reply.svg?component';
 import TaskBlank from '../icons/task-blank.svg?component';
 import Task from '../icons/task.svg?component';
 import { t } from '../translations/helper';
+import { playTaskToggleSound } from '../helpers/uiSounds';
 import MemoImage from './MemoImage';
 import appContext from '../stores/appContext';
 
@@ -127,6 +129,8 @@ const Memo: React.FC<Props> = (props: Props) => {
     async (e: React.MouseEvent) => {
       e.stopPropagation();
       e.preventDefault();
+      // 勾选 = 上行两音；取消 = 下行两音（在点击手势内播放）
+      playTaskToggleSound(propsMemo.memoType !== 'TASK-DONE');
       try {
         await memoService.toggleMemoTask(propsMemo);
       } catch (error: unknown) {
@@ -235,6 +239,18 @@ const Memo: React.FC<Props> = (props: Props) => {
   };
 
   const handleDeleteMemoClick = async () => {
+    // 被评论（引用）的 memo：无论是否已进入两击确认，都改走确认弹窗说明悬空引用去向
+    const linkedMemos = memoService.getLinkedMemos(propsMemo);
+    if (linkedMemos.length > 0) {
+      setMenuOpen(false);
+      toggleConfirmDeleteBtn(false);
+      showDeleteMemoDialog(propsMemo, linkedMemos, () => {
+        if (globalStateService.getState().editMemoId === propsMemo.id) {
+          globalStateService.setEditMemoId('');
+        }
+      });
+      return;
+    }
     if (!showConfirmDeleteBtn) {
       toggleConfirmDeleteBtn();
       return;

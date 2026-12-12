@@ -1,31 +1,25 @@
 @import './mixin.less';
 @import './theme.less';
+@import './memo-md-content.less';
 
-// 主按钮（btn-accent 观感：accent 文字 + 淡底 + 描边——UI-STYLE 按钮约定，与 audit-page 同款）
-.btn-accent() {
-  color: var(--memo-accent);
-  background-color: color-mix(in srgb, var(--memo-accent) 12%, var(--memo-surface-hover));
-  background-image: none;
-  border: 1px solid color-mix(in srgb, var(--memo-accent) 45%, transparent);
-
-  &:hover {
-    color: var(--memo-accent);
-    background-color: color-mix(in srgb, var(--memo-accent) 22%, var(--memo-surface-hover));
-  }
-}
-
-// ADR-0004 随机访问浮窗（只读：日期行 + 正文 + 再抽 / 打开当天日记）。
-// 头部/底部按钮走 dialog.less 通用 .dialog-header-container/.dialog-footer-container 结构
-// （header/content/footer 必须是 .dialog-container 的直接子级，通用规则才命中）
+// ADR-0004 随机访问浮窗（只读索引卡：相对时间 + 自适应正文 + 头部动作）。
+// 顶边定在视口约 1/4 处（靠近中上），抽新卡时头部「再抽一张」位置不变，短卡不撑高。
 .dialog-wrapper.random-memo-dialog {
+  padding: 25vh 0 32px;
+
   > .dialog-container {
     width: 420px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    margin: 0;
 
     > .dialog-header-container {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
 
       > .title-text {
-        .flex(row, center, center);
+        .flex(row, flex-start, center);
+        margin: 0;
         font-size: 15px;
         font-weight: bold;
         color: var(--memo-text);
@@ -36,75 +30,121 @@
           margin-right: 8px;
         }
       }
+
+      // 头部动作：再抽（主） / 打开当天日记（图标） / 关闭
+      > .header-actions {
+        .flex(row, flex-end, center);
+        gap: 4px;
+
+        > .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 24px;
+          padding: 0;
+          border: none;
+          border-radius: var(--memo-radius-s);
+          background: transparent;
+          box-shadow: none;
+          color: var(--memo-text-muted);
+          transition: background-color var(--memo-transition-fast), color var(--memo-transition-fast);
+
+          > .icon-img {
+            display: block;
+            width: 17px;
+            height: 17px;
+            fill: var(--memo-text-muted);
+          }
+
+          &:hover {
+            background-color: var(--memo-surface-hover);
+          }
+        }
+
+        > .redraw-btn {
+          gap: 4px;
+          width: auto;
+          height: 26px;
+          padding: 0 10px;
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 1;
+          white-space: nowrap;
+          color: var(--memo-accent);
+          background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+          border: 1px solid color-mix(in srgb, var(--memo-accent) 45%, transparent);
+
+          > .icon-img {
+            width: 14px;
+            height: 14px;
+            fill: var(--memo-accent);
+          }
+
+          &:hover {
+            color: var(--memo-accent);
+            background-color: color-mix(in srgb, var(--memo-accent) 20%, transparent);
+          }
+        }
+      }
     }
 
     > .dialog-content-container {
+      // 再抽一张：旧卡淡出下移 → 换卡 → 新卡淡入（header 不动）
+      transition:
+        opacity 160ms ease,
+        transform 160ms ease;
+
+      &.is-swapping {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
       > .date-text {
+        .flex(row, flex-start, baseline);
+        gap: 6px;
         width: 100%;
         font-size: 12px;
-        color: var(--memo-text-muted);
         .mono-font-family();
+
+        > .relative-time {
+          color: var(--memo-text-muted);
+        }
+
+        > .absolute-time {
+          color: var(--memo-text-faint);
+        }
       }
 
       > .memo-container {
         .flex(column, flex-start, flex-start);
         width: 100%;
-        max-height: 44vh;
-        margin-top: 8px;
+        // 高度随内容自适应：短卡不占空窗；超长内容内滚
+        max-height: 52vh;
+        margin-top: 6px;
         overflow-y: auto;
-        .pretty-scroll-bar(0, 6px);
+        scrollbar-width: thin;
+        scrollbar-color: var(--memo-border) transparent;
+
+        &::-webkit-scrollbar {
+          display: block;
+          width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          border-radius: 8px;
+          background-color: var(--memo-border);
+
+          &:hover {
+            background-color: var(--memo-border-strong);
+          }
+        }
 
         > .memo-content-text {
           width: 100%;
-          font-size: var(--memo-content-font-size, var(--font-text-size, 16px));
+          // 与详情浮窗正文同档；用户设置更小时跟随，不放大到 19px
+          font-size: min(var(--memo-content-font-size, 16px), 16px);
           line-height: 1.6;
-          color: var(--memo-text);
-          overflow-wrap: break-word;
-
-          // 段落节奏同主列表 8px 律（弹窗正文多段不挤）
-          > p:not(.memo-md-line) + p:not(.memo-md-line) {
-            margin-top: 8px;
-          }
-
-          // Pending #1 blockquote（> 引用）：观感对齐 Obsidian 原生（竖线 + 淡底主题变量），字号继承本容器
-          > blockquote {
-            width: 100%;
-            box-sizing: border-box;
-            margin: 4px 0 8px;
-            padding: 4px 10px 6px;
-            border-left: 3px solid var(--blockquote-border-color);
-            background-color: var(--blockquote-background-color);
-            border-radius: 0 6px 6px 0;
-
-            > p {
-              margin: 0;
-            }
-
-            // 引用内多段（裸 > 段分）：段距 8px 与正文段落同律
-            p + p {
-              margin-top: 8px;
-            }
-
-            // 嵌套引用：每层自己的竖线与淡底（原生观感，半透明底逐层加深）
-            > blockquote {
-              width: 100%;
-              box-sizing: border-box;
-              margin: 2px 0 0;
-              padding: 2px 10px 2px;
-              border-left: 3px solid var(--blockquote-border-color);
-              background-color: var(--blockquote-background-color);
-              border-radius: 0;
-            }
-          }
-
-          .tag-span {
-            margin: 0;
-            padding: 0 4px;
-            font-size: 14px;
-            color: var(--memo-link);
-            background-color: unset;
-            cursor: unset;
-          }
+          .memo-dialog-md-content();
         }
 
         > .images-wrapper {
@@ -114,40 +154,17 @@
         }
       }
     }
+  }
+}
 
-    > .dialog-footer-container {
-      gap: 10px;
+@media only screen and (max-width: 875px) {
+  .dialog-wrapper.random-memo-dialog {
+    padding: 12vh 16px 24px;
+  }
+}
 
-      > .btn {
-        .flex(row, center, center);
-        height: 32px;
-        padding: 0 16px;
-        border-radius: var(--memo-radius-m);
-        font-size: 13px;
-        cursor: pointer;
-        transition: background-color var(--memo-transition-fast);
-
-        > .icon-img {
-          width: 16px;
-          height: auto;
-          margin-right: 6px;
-        }
-      }
-
-      > .random-btn {
-        color: var(--memo-text);
-        background-color: transparent;
-        border: 1px solid var(--memo-border);
-        background-image: none;
-
-        &:hover {
-          background-color: var(--memo-surface-hover);
-        }
-      }
-
-      > .diary-btn {
-        .btn-accent();
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .dialog-wrapper.random-memo-dialog > .dialog-container > .dialog-content-container {
+    transition: none;
   }
 }
