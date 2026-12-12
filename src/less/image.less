@@ -13,3 +13,70 @@ div[data-type='memos_view'] .image-container {
     height: auto;
   }
 }
+
+// 图片加载占位：未加载好时显示底色骨架 + 流光，图片就先隐形；加载完成/失败后撤除
+// 主视图（卡片九宫格/回收站）与弹窗（浮窗/日记时间线）共用
+div[data-type='memos_view'] .image-container,
+.dialog-wrapper .image-container {
+  position: relative;
+
+  &.is-loading,
+  &.is-error {
+    background: var(--memo-surface-hover);
+
+    > img {
+      opacity: 0;
+    }
+  }
+
+  &.is-loading {
+    // 时间线等宿主不给预设尺寸时，先给一格占位，避免加载中完全空白/零高
+    min-width: 96px;
+    min-height: 96px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, var(--memo-bg) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: memo-img-shimmer 1.2s linear infinite;
+      pointer-events: none;
+    }
+  }
+
+  // 占位内容层：加载中 = 淡图钉；失败 = 短文案（替代浏览器原生碎图图标）
+  > .image-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--memo-text-muted);
+    pointer-events: none;
+
+    > .image-placeholder-icon {
+      width: 22px;
+      height: 22px;
+      opacity: 0.45;
+      fill: currentColor;
+    }
+  }
+}
+
+@keyframes memo-img-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

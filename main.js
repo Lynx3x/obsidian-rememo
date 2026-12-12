@@ -14351,6 +14351,21 @@ function SvgDelete(props) {
     d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
   }));
 }
+function SvgImage(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    height: "24px",
+    viewBox: "0 0 24 24",
+    width: "24px",
+    fill: "#000000",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"
+  }));
+}
 var image = "";
 const Image$1 = (props) => {
   const {
@@ -14362,6 +14377,15 @@ const Image$1 = (props) => {
     allImages,
     index
   } = props;
+  const [loadState, setLoadState] = react.exports.useState("loading");
+  const imgRef = react.exports.useRef(null);
+  react.exports.useEffect(() => {
+    setLoadState("loading");
+    const el = imgRef.current;
+    if (el == null ? void 0 : el.complete) {
+      setLoadState(el.naturalWidth > 0 ? "loaded" : "error");
+    }
+  }, [imgUrl]);
   const handleImageClick = () => {
     if (allImages && typeof index === "number") {
       showPreviewImageDialog(imgUrl, filepath, allImages, index);
@@ -14369,11 +14393,13 @@ const Image$1 = (props) => {
       showPreviewImageDialog(imgUrl, filepath);
     }
   };
-  return /* @__PURE__ */ jsx("div", {
-    className: "image-container " + className,
+  const loadClass = loadState === "loading" ? " is-loading" : loadState === "error" ? " is-error" : "";
+  return /* @__PURE__ */ jsxs("div", {
+    className: "image-container " + (className != null ? className : "") + loadClass,
     onClick: handleImageClick,
     style: props.style,
-    children: /* @__PURE__ */ jsx("img", {
+    children: [/* @__PURE__ */ jsx("img", {
+      ref: imgRef,
       src: imgUrl,
       alt,
       decoding: "async",
@@ -14383,8 +14409,19 @@ const Image$1 = (props) => {
         width: "100%",
         height: "100%",
         objectFit: "cover"
-      }
-    })
+      },
+      onLoad: () => setLoadState("loaded"),
+      onError: () => setLoadState("error")
+    }), loadState === "loading" && /* @__PURE__ */ jsx("span", {
+      className: "image-placeholder",
+      "aria-hidden": "true",
+      children: /* @__PURE__ */ jsx(SvgImage, {
+        className: "image-placeholder-icon"
+      })
+    }), loadState === "error" && /* @__PURE__ */ jsx("span", {
+      className: "image-placeholder",
+      children: t$2("Image load failed")
+    })]
   });
 };
 const MAX_COLS = 3;
@@ -17949,21 +17986,6 @@ function SvgTag(props) {
   })), /* @__PURE__ */ react.exports.createElement("g", null, /* @__PURE__ */ react.exports.createElement("path", {
     d: "M20,10V8h-4V4h-2v4h-4V4H8v4H4v2h4v4H4v2h4v4h2v-4h4v4h2v-4h4v-2h-4v-4H20z M14,14h-4v-4h4V14z"
   })));
-}
-function SvgImage(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    height: "24px",
-    viewBox: "0 0 24 24",
-    width: "24px",
-    fill: "#000000",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M0 0h24v24H0V0z",
-    fill: "none"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"
-  }));
 }
 function SvgCheckboxActive(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {

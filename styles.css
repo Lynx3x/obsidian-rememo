@@ -974,6 +974,70 @@ div[data-type='memos_view'] .image-container > img {
   width: 100%;
   height: auto;
 }
+div[data-type='memos_view'] .image-container,
+.dialog-wrapper .image-container {
+  position: relative;
+}
+div[data-type='memos_view'] .image-container.is-loading,
+.dialog-wrapper .image-container.is-loading,
+div[data-type='memos_view'] .image-container.is-error,
+.dialog-wrapper .image-container.is-error {
+  background: var(--memo-surface-hover);
+}
+div[data-type='memos_view'] .image-container.is-loading > img,
+.dialog-wrapper .image-container.is-loading > img,
+div[data-type='memos_view'] .image-container.is-error > img,
+.dialog-wrapper .image-container.is-error > img {
+  opacity: 0;
+}
+div[data-type='memos_view'] .image-container.is-loading,
+.dialog-wrapper .image-container.is-loading {
+  min-width: 96px;
+  min-height: 96px;
+}
+div[data-type='memos_view'] .image-container.is-loading::after,
+.dialog-wrapper .image-container.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--memo-bg) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: memo-img-shimmer 1.2s linear infinite;
+  pointer-events: none;
+}
+div[data-type='memos_view'] .image-container > .image-placeholder,
+.dialog-wrapper .image-container > .image-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 6px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--memo-text-muted);
+  pointer-events: none;
+}
+div[data-type='memos_view'] .image-container > .image-placeholder > .image-placeholder-icon,
+.dialog-wrapper .image-container > .image-placeholder > .image-placeholder-icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.45;
+  fill: currentColor;
+}
+@keyframes memo-img-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
 }
