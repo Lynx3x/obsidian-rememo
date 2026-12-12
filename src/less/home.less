@@ -34,6 +34,7 @@ div[data-type='memos_view'] #page-wrapper {
 // .mobile-show-sidebar 规则驱动；桌面宽度下的旧断点规则已清理（2026-09-06 polish 死码收口）
 div[data-type='memos_view'].mobile-view #page-wrapper {
   .flex(column, flex-start, flex-start);
+  position: relative; // 抽屉与遮罩的定位基准（2026-12-12）
   width: 100%;
   height: 100%;
   padding: 0;

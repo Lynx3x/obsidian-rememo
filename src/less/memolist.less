@@ -69,7 +69,7 @@ div[data-type='memos_view'] {
     padding: 0 12px 24px;
   }
 
-  // 旧数据迁移引导（列表空态且检测到旧格式行时显示）
+  // 旧数据迁移引导（检测完成且发现旧格式行后，从首条 memo 上方渐推出来）
   .legacy-hint {
     align-self: center;
     max-width: 420px;
@@ -79,6 +79,7 @@ div[data-type='memos_view'] {
     background: var(--memo-canvas);
     border: 1px solid var(--memo-border);
     border-radius: var(--memo-radius-m);
+    animation: legacy-hint-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
     > .legacy-hint-title {
       margin: 0 0 6px;
@@ -109,5 +110,17 @@ div[data-type='memos_view'] {
         background-color: color-mix(in srgb, var(--memo-accent) 22%, var(--memo-surface-hover));
       }
     }
+  }
+}
+
+// 迁移引导入场：从上方轻微下推 + 淡入（placed 在检测完成后挂载时触发）
+@keyframes legacy-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

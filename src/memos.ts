@@ -14,6 +14,8 @@ export class Memos extends ItemView {
   plugin: MemosPlugin;
   hoverPopover: HoverPopover | null;
   private memosComponent: React.ReactElement;
+  private modeObserver: ResizeObserver | null = null;
+  private modeTimer = 0;
 
   constructor(leaf: WorkspaceLeaf, plugin: MemosPlugin) {
     super(leaf);
@@ -59,38 +61,40 @@ export class Memos extends ItemView {
     }
   }
 
-  async handleResize() {
-    const leaves = this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE);
-    if (leaves.length > 0) {
-      const leaf = leaves[0];
-      if (leaf.width > 875) {
-        // hide the sidebar
-
-        globalStateService.setIsMobileView(false);
-        leaf.view.containerEl.classList.remove('mobile-view');
-        globalStateService.setIsMobileView(leaf.width <= 875);
-        return;
-      }
-
-      if (ShowLeftSideBar && !Platform.isMobile) {
-        return;
-      }
-
-      globalStateService.setIsMobileView(true);
-      leaf.view.containerEl.classList.add('mobile-view');
-      globalStateService.setIsMobileView(leaf.width <= 875);
+  /**
+   * 侧栏形态确定性判定（2026-12-12 重写）：
+   *   移动端恒抽屉；桌面 = 叶宽 ≤875 且未勾「Always Show Leaf Sidebar on PC」时抽屉，否则常驻。
+   *   旧实现只挂在 workspace 'resize' 且开视图不评估 → 同一宽度时而常驻时而收起。
+   * 触发：视图打开、本叶容器尺寸变化（ResizeObserver）、设置保存（index.ts 通知）。
+   */
+  syncResponsiveMode = (): void => {
+    const width = this.containerEl?.clientWidth ?? 0;
+    if (!width) {
+      // 未布局/后台标签页宽度为 0：保持现状，等 ResizeObserver 报告真实宽度
+      return;
     }
+    const drawer = Platform.isMobile || (width <= 875 && !this.plugin.settings.ShowLeftSideBar);
+    this.containerEl.classList.toggle('mobile-view', drawer);
+    globalStateService.setIsMobileView(drawer);
+    if (!drawer) {
+      // 回到常驻态：清掉可能仍开着的抽屉状态（body 的 mobile-show-sidebar）
+      globalStateService.setShowSiderbarInMobileView(false);
+    }
+  };
+
+  private startModeObserver(): void {
+    this.modeObserver?.disconnect();
+    this.modeObserver = new ResizeObserver(() => {
+      window.clearTimeout(this.modeTimer);
+      this.modeTimer = window.setTimeout(() => this.syncResponsiveMode(), 120);
+    });
+    this.modeObserver.observe(this.containerEl);
   }
 
   async onOpen(): Promise<void> {
     this.registerEvent(this.app.vault.on('create', (file) => this.onFileCreated(file)));
     this.registerEvent(this.app.vault.on('delete', (file) => this.onFileDeleted(file)));
     this.registerEvent(this.app.vault.on('modify', debounce((file) => this.onFileModified(file), 2000, true)));
-    this.registerEvent(
-      this.app.workspace.on('resize', () => {
-        void this.handleResize();
-      }),
-    );
 
     dailyNotesService.getApp(this.app);
 
@@ -116,7 +120,10 @@ export class Memos extends ItemView {
     AutoSaveWhenOnMobile = this.plugin.settings.AutoSaveWhenOnMobile;
     DefaultDarkBackgroundImage = this.plugin.settings.DefaultDarkBackgroundImage;
     DefaultLightBackgroundImage = this.plugin.settings.DefaultLightBackgroundImage;
-    ShowLeftSideBar = this.plugin.settings.ShowLeftSideBar;
+
+    // 侧栏形态：先按当前叶宽/平台定好再挂载，避免开视图瞬间的常驻→抽屉跳变
+    this.startModeObserver();
+    this.syncResponsiveMode();
 
     this.memosComponent = React.createElement(App);
 
@@ -124,7 +131,9 @@ export class Memos extends ItemView {
   }
 
   async onClose() {
-    // Nothing to clean up.
+    this.modeObserver?.disconnect();
+    this.modeObserver = null;
+    window.clearTimeout(this.modeTimer);
   }
 }
 
@@ -139,4 +148,3 @@ export let OpenMemosAutomatically: boolean;
 export let AutoSaveWhenOnMobile: boolean;
 export let DefaultDarkBackgroundImage: string;
 export let DefaultLightBackgroundImage: string;
-export let ShowLeftSideBar: boolean;

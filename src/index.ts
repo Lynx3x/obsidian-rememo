@@ -44,6 +44,10 @@ export default class MemosPlugin extends Plugin {
         appStore.dispatch({ type: 'SET_SETTINGS', payload: { settings: this.settings } });
         // 字号设置：即时应用到已打开的 Rememo 视图（视图未开时无元素可改，下次 onOpen 会再应用）
         applyContentFontSize(this.settings);
+        // 侧栏形态（宽度断点 / 「Always Show Leaf Sidebar on PC」）变更后立即重评估（2026-12-12）
+        this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE).forEach((leaf) => {
+            (leaf.view as Memos).syncResponsiveMode?.();
+        });
     }
 
     registerMobileEvent() {

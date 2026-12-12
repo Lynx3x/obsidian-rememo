@@ -2726,20 +2726,6 @@ div[data-type='memos_view'].mobile-view .user-banner-container > .status-text-co
 div[data-type='memos_view'].mobile-view .user-banner-container > .status-text-container > .status-text > .type-text {
   font-size: 14px;
 }
-@media only screen and (max-width: 875px) {
-  div[data-type='memos_view'] .user-banner-container {
-    padding-top: 12px !important;
-  }
-  div[data-type='memos_view'] .user-banner-container > .status-text-container {
-    padding: 0 16px;
-  }
-  div[data-type='memos_view'] .user-banner-container > .status-text-container > .status-text > .amount-text {
-    font-size: 32px;
-  }
-  div[data-type='memos_view'] .user-banner-container > .status-text-container > .status-text > .type-text {
-    font-size: 14px;
-  }
-}
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
 }
@@ -3516,9 +3502,9 @@ div[data-type='memos_view'] .queries-wrapper > .queries-container > .query-item-
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  height: 40px;
+  height: 36px;
   padding: 0 16px;
-  margin-top: 4px;
+  margin-top: 2px;
   border-radius: var(--memo-radius-m);
   font-size: 14px;
   cursor: pointer;
@@ -3773,9 +3759,9 @@ div[data-type='memos_view'] .tags-wrapper > .tags-container .tag-item-container 
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  height: 40px;
+  height: 36px;
   padding: 0 16px;
-  margin-top: 4px;
+  margin-top: 2px;
   border-radius: var(--memo-radius-m);
   font-size: 14px;
   cursor: pointer;
@@ -4048,40 +4034,6 @@ div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper > .usage-detail-
 div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper > .usage-detail-container::before {
   left: calc(50% - 4px);
 }
-@media only screen and (max-width: 875px) {
-  div[data-type='memos_view'] .usage-heat-map-wrapper {
-    height: 160px;
-    padding: 8px 0 !important;
-    padding-top: 12px !important;
-    margin-top: 0 !important;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .day-tip-text-container {
-    visibility: visible;
-    width: 48px;
-    padding-bottom: 4px;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .day-tip-text-container > .tip-text {
-    padding-right: 6px;
-    font-size: 12px;
-    line-height: unset !important;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .usage-heat-map {
-    width: 240px;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .usage-heat-map > .stat-container {
-    width: 16px;
-    height: 16px;
-    margin-bottom: 4px;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .usage-detail-container {
-    margin-top: -32px;
-    margin-left: 16px;
-    font-size: 10px;
-  }
-  div[data-type='memos_view'] .usage-heat-map-wrapper > .usage-detail-container::before {
-    left: calc(50% - 4px);
-  }
-}
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
 }
@@ -4160,9 +4112,9 @@ div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper > .usage-detail-
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  height: 38px;
+  height: 36px;
   padding: 0 16px;
-  margin-top: 4px;
+  margin-top: 2px;
   border-radius: var(--memo-radius-m);
   font-size: 14px;
   color: var(--memo-text);
@@ -4198,6 +4150,14 @@ div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper > .usage-detail-
   transform: translateX(0);
   box-shadow: var(--memo-shadow-s);
 }
+.mobile-show-sidebar .mobile-view #page-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 98;
+  background: rgba(0, 0, 0, 0.4);
+  animation: memo-fade-in 0.2s ease-out;
+}
 .mobile-view .memos-sidebar-wrapper {
   display: flex;
   flex-direction: column;
@@ -4211,14 +4171,14 @@ div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper > .usage-detail-
   height: 100%;
   padding: 0;
   background-color: var(--memo-bg);
-  transition: all 0.4s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  will-change: transform;
   transform: translateX(-320px);
 }
 .mobile-view .memos-sidebar-wrapper > * {
-  width: 320px;
-  max-width: 95%;
+  width: 100%;
+  max-width: 100%;
   flex-shrink: 0;
-  padding-left: 32px;
 }
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
@@ -4459,6 +4419,7 @@ div[data-type='memos_view'].mobile-view #page-wrapper {
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
+  position: relative;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -6175,10 +6136,10 @@ div[data-type='memos_view'].mobile-view .memos-header-container {
 }
 div[data-type='memos_view'].mobile-view .section-header-container > .title-text > .action-btn,
 div[data-type='memos_view'].mobile-view .memos-header-container > .title-text > .action-btn {
-  width: 60px;
-  height: 24px;
-  margin-right: -8px;
-  margin-left: -20px;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  margin-left: 0;
 }
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
@@ -6706,6 +6667,7 @@ div[data-type='memos_view'] .legacy-hint {
   background: var(--memo-canvas);
   border: 1px solid var(--memo-border);
   border-radius: var(--memo-radius-m);
+  animation: legacy-hint-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 div[data-type='memos_view'] .legacy-hint > .legacy-hint-title {
   margin: 0 0 6px;
@@ -6732,6 +6694,16 @@ div[data-type='memos_view'] .legacy-hint > .legacy-hint-btn {
 div[data-type='memos_view'] .legacy-hint > .legacy-hint-btn:hover {
   color: var(--memo-accent);
   background-color: color-mix(in srgb, var(--memo-accent) 22%, var(--memo-surface-hover));
+}
+@keyframes legacy-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .mono-font-family {
   font-family: 'ubuntu-mono', SFMono-Regular, Menlo, Consolas, 'PT Mono', 'Liberation Mono', Courier, monospace;
@@ -7292,10 +7264,10 @@ div[data-type='memos_view'].mobile-view .memos-header-container {
 }
 div[data-type='memos_view'].mobile-view .section-header-container > .title-text > .action-btn,
 div[data-type='memos_view'].mobile-view .memos-header-container > .title-text > .action-btn {
-  width: 60px;
-  height: 24px;
-  margin-right: -8px;
-  margin-left: -20px;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  margin-left: 0;
 }
 div[data-type='memos_view'] .memo-trash-wrapper {
   display: flex;

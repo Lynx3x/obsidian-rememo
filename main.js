@@ -1708,10 +1708,12 @@ const legacySignal = {
     }
     notify();
   },
-  reset() {
-    if (perFile.size === 0)
-      return;
+  replaceAll(counts) {
     perFile.clear();
+    counts.forEach((count, path) => {
+      if (count > 0)
+        perFile.set(path, count);
+    });
     notify();
   },
   total() {
@@ -3252,7 +3254,7 @@ function detectFileEra(lines) {
 }
 class DailyNotesFolderMissingError extends Error {
 }
-async function getMemosFromDailyNote(dailyNote, allMemos) {
+async function getMemosFromDailyNote(dailyNote, allMemos, onLegacyCount) {
   if (!dailyNote) {
     return [];
   }
@@ -3260,10 +3262,10 @@ async function getMemosFromDailyNote(dailyNote, allMemos) {
   let fileContents = await vault.read(dailyNote);
   let fileLines = getAllLinesFromFile$5(fileContents);
   const baseDate = getDateFromFile_1(dailyNote, "day");
-  parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate);
+  parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate, onLegacyCount);
   return allMemos;
 }
-function parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate) {
+function parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate, onLegacyCount) {
   const rule = getMemoSectionRule(MemoHeading);
   let active = false;
   let current = null;
@@ -3376,7 +3378,11 @@ function parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate) {
     flush();
   }
   flush();
-  legacySignal.report(dailyNote.path, legacyRows);
+  if (onLegacyCount) {
+    onLegacyCount(dailyNote.path, legacyRows);
+  } else {
+    legacySignal.report(dailyNote.path, legacyRows);
+  }
 }
 async function getMemos(onBatch) {
   const memos = [];
@@ -3392,14 +3398,15 @@ async function getMemos(onBatch) {
   }
   const dailyNotes = getAllDailyNotes_1();
   const files = Object.entries(dailyNotes).filter(([, f2]) => f2 instanceof require$$0.TFile && f2.extension === "md").sort((a, b) => b[0].localeCompare(a[0]));
-  legacySignal.reset();
+  const legacyCounts = /* @__PURE__ */ new Map();
   const BATCH_SIZE = 5;
   for (let i = 0; i < files.length; i++) {
-    await getMemosFromDailyNote(files[i][1], memos);
+    await getMemosFromDailyNote(files[i][1], memos, (path, count) => legacyCounts.set(path, count));
     if (onBatch && (i + 1) % BATCH_SIZE === 0) {
       await onBatch([...memos]);
     }
   }
+  legacySignal.replaceAll(legacyCounts);
   if (onBatch && files.length > 0) {
     await onBatch([...memos]);
   }
@@ -17323,45 +17330,38 @@ const Sidebar = () => {
     }
   } = react.exports.useContext(appContext);
   const wrapperElRef = react.exports.useRef(null);
-  const handleClickOutsideOfWrapper = react.exports.useMemo(() => {
-    return (event) => {
-      var _a, _b, _c;
-      const siderbarShown = globalStateService.getState().showSiderbarInMobileView;
-      if (!siderbarShown) {
-        window.removeEventListener("click", handleClickOutsideOfWrapper, {
-          capture: true
-        });
-        return;
-      }
-      if (!((_a = wrapperElRef.current) == null ? void 0 : _a.contains(event.target))) {
-        if ((_c = (_b = wrapperElRef.current) == null ? void 0 : _b.parentNode) == null ? void 0 : _c.contains(event.target)) {
-          if (siderbarShown) {
-            event.stopPropagation();
-          }
-          globalStateService.setShowSiderbarInMobileView(false);
-          window.removeEventListener("click", handleClickOutsideOfWrapper, {
-            capture: true
-          });
-        }
-      }
-    };
-  }, []);
   react.exports.useEffect(() => {
     globalStateService.setShowSiderbarInMobileView(false);
   }, [locationState]);
   react.exports.useEffect(() => {
-    if (showSiderbarInMobileView) {
-      document.body.classList.add(SHOW_SIDERBAR_MOBILE_CLASSNAME);
-    } else {
-      document.body.classList.remove(SHOW_SIDERBAR_MOBILE_CLASSNAME);
-    }
+    document.body.classList.toggle(SHOW_SIDERBAR_MOBILE_CLASSNAME, showSiderbarInMobileView);
+    return () => document.body.classList.remove(SHOW_SIDERBAR_MOBILE_CLASSNAME);
   }, [showSiderbarInMobileView]);
   react.exports.useEffect(() => {
-    if (isMobileView && showSiderbarInMobileView) {
-      window.addEventListener("click", handleClickOutsideOfWrapper, {
+    if (!isMobileView || !showSiderbarInMobileView) {
+      return;
+    }
+    const handleClickOutside = (event) => {
+      var _a;
+      if (!((_a = wrapperElRef.current) == null ? void 0 : _a.contains(event.target))) {
+        globalStateService.setShowSiderbarInMobileView(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        globalStateService.setShowSiderbarInMobileView(false);
+      }
+    };
+    window.addEventListener("click", handleClickOutside, {
+      capture: true
+    });
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("click", handleClickOutside, {
         capture: true
       });
-    }
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isMobileView, showSiderbarInMobileView]);
   return /* @__PURE__ */ jsxs("aside", {
     className: "memos-sidebar-wrapper",
@@ -22337,6 +22337,21 @@ function App() {
 class Memos extends require$$0.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
+    this.modeObserver = null;
+    this.modeTimer = 0;
+    this.syncResponsiveMode = () => {
+      var _a, _b;
+      const width = (_b = (_a = this.containerEl) == null ? void 0 : _a.clientWidth) != null ? _b : 0;
+      if (!width) {
+        return;
+      }
+      const drawer = require$$0.Platform.isMobile || width <= 875 && !this.plugin.settings.ShowLeftSideBar;
+      this.containerEl.classList.toggle("mobile-view", drawer);
+      globalStateService.setIsMobileView(drawer);
+      if (!drawer) {
+        globalStateService.setShowSiderbarInMobileView(false);
+      }
+    };
     this.plugin = plugin;
   }
   getDisplayText() {
@@ -22368,33 +22383,19 @@ class Memos extends require$$0.ItemView {
       }
     }
   }
-  async handleResize() {
-    const leaves = this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE);
-    if (leaves.length > 0) {
-      const leaf = leaves[0];
-      if (leaf.width > 875) {
-        globalStateService.setIsMobileView(false);
-        leaf.view.containerEl.classList.remove("mobile-view");
-        globalStateService.setIsMobileView(leaf.width <= 875);
-        return;
-      }
-      if (ShowLeftSideBar && !require$$0.Platform.isMobile) {
-        return;
-      }
-      globalStateService.setIsMobileView(true);
-      leaf.view.containerEl.classList.add("mobile-view");
-      globalStateService.setIsMobileView(leaf.width <= 875);
-    }
+  startModeObserver() {
+    var _a;
+    (_a = this.modeObserver) == null ? void 0 : _a.disconnect();
+    this.modeObserver = new ResizeObserver(() => {
+      window.clearTimeout(this.modeTimer);
+      this.modeTimer = window.setTimeout(() => this.syncResponsiveMode(), 120);
+    });
+    this.modeObserver.observe(this.containerEl);
   }
   async onOpen() {
     this.registerEvent(this.app.vault.on("create", (file) => this.onFileCreated(file)));
     this.registerEvent(this.app.vault.on("delete", (file) => this.onFileDeleted(file)));
     this.registerEvent(this.app.vault.on("modify", require$$0.debounce((file) => this.onFileModified(file), 2e3, true)));
-    this.registerEvent(
-      this.app.workspace.on("resize", () => {
-        void this.handleResize();
-      })
-    );
     dailyNotesService.getApp(this.app);
     memoService.invalidate();
     appStore.dispatch({ type: "SET_SETTINGS", payload: { settings: this.plugin.settings } });
@@ -22410,16 +22411,20 @@ class Memos extends require$$0.ItemView {
     this.plugin.settings.AutoSaveWhenOnMobile;
     this.plugin.settings.DefaultDarkBackgroundImage;
     this.plugin.settings.DefaultLightBackgroundImage;
-    ShowLeftSideBar = this.plugin.settings.ShowLeftSideBar;
+    this.startModeObserver();
+    this.syncResponsiveMode();
     this.memosComponent = React.createElement(StrictApp);
     ReactDOM.render(this.memosComponent, this.contentEl);
   }
   async onClose() {
+    var _a;
+    (_a = this.modeObserver) == null ? void 0 : _a.disconnect();
+    this.modeObserver = null;
+    window.clearTimeout(this.modeTimer);
   }
 }
 let MemoHeading;
 let FocusOnEditor;
-let ShowLeftSideBar;
 const icons = {
   Memos: `<svg t="1641348507339" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2120" width="100" height="100"><path d="M126.692653 478.099639l-90.757281 0c-19.019408 0-34.437336 15.423923-34.437336 34.417356 0 18.992434 15.416929 34.477297 34.437336 34.477297l90.757281 0c19.013414 0 34.42335-15.484863 34.42335-34.477297C161.116003 493.523561 145.706067 478.099639 126.692653 478.099639zM244.662333 243.526943c13.742566-13.110184 14.310011-34.948836 1.185841-48.706388l-62.644762-65.668806c-13.128167-13.762547-34.974811-14.229091-48.717377-1.118906s-14.261059 34.911872-1.132893 48.674419l62.644762 65.668806C209.123074 256.13262 230.919767 256.637127 244.662333 243.526943zM543.066631 957.422083l-60.603757 0c-18.654764 0-33.794964 15.147193-33.794964 33.862898 0 18.661757 15.1402 32.71502 33.794964 32.71502l60.603757 0c18.654764 0 33.794964-14.053262 33.794964-32.71502C576.861595 972.568277 561.721395 957.422083 543.066631 957.422083zM988.076617 479.050709l-90.757281 0c-19.019408 0-34.437336 15.423923-34.437336 34.417356s15.416929 34.477297 34.437336 34.477297l90.757281 0c19.013414 0 34.42335-15.484863 34.42335-34.477297S1007.09003 479.050709 988.076617 479.050709zM512.268737 192.765564c-172.737143 0-312.75527 150.079292-312.75527 322.746503 0 125.630192 74.080583 233.957298 180.936128 283.703669l0 84.51838c0 16.762614 15.410935 31.35435 34.42335 31.35435 0.598415 0 1.193833-0.014985 1.785255-0.042958 0.618395 0.026974 1.239788 0.042958 1.867175 0.042958l187.479731 0c5.905227 0 11.455802-1.220807 16.288078-3.477601 12.231044-4.657447 20.795671-15.383962 20.795671-27.87575l0-84.052835c107.391021-49.534578 181.935151-158.147405 181.935151-284.168214C825.024007 342.843857 684.997888 192.765564 512.268737 192.765564zM574.863548 742.713968l0 80.17063c0 3.159911-0.221783 5.976158-0.642372 8.496694l0 19.092336-124.910895 0 0-17.71768c-0.423586-2.856208-0.642372-6.123015-0.642372-9.870351l0-80.443363c-99.204024-27.75387-171.970892-118.821847-171.970892-226.930167 0-130.094827 105.4689-245.507007 235.571719-245.507007s235.563727 115.41218 235.563727 245.507007C747.832465 623.984031 674.578074 715.293772 574.863548 742.713968zM895.407204 129.328576c-13.429872-13.429872-35.233558-13.439862-48.677416 0.004995l-64.174267 64.175266c-13.448853 13.448853-13.443858 35.257534-0.013986 48.687406 13.429872 13.429872 35.281511 13.477825 48.730364 0.028972l64.175266-64.175266C908.889025 164.605092 908.837076 142.758448 895.407204 129.328576zM511.796199 159.617967c18.992434 0 34.417356-15.410935 34.417356-34.42335l0-90.757281c0-19.019408-15.423923-34.437336-34.417356-34.437336-18.992434 0-34.477297 15.416929-34.477297 34.437336l0 90.757281C477.317903 144.208031 492.802766 159.617967 511.796199 159.617967z" fill="currentColor" p-id="2121"></path></svg>`
 };
@@ -22454,6 +22459,10 @@ class MemosPlugin extends require$$0.Plugin {
     await this.saveData(this.settings);
     appStore.dispatch({ type: "SET_SETTINGS", payload: { settings: this.settings } });
     applyContentFontSize(this.settings);
+    this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE).forEach((leaf) => {
+      var _a, _b;
+      (_b = (_a = leaf.view).syncResponsiveMode) == null ? void 0 : _b.call(_a);
+    });
   }
   registerMobileEvent() {
     this.registerEvent(

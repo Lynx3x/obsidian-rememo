@@ -29,7 +29,12 @@ export class DailyNotesFolderMissingError extends Error { }
  * 缺 ^id 的纯头行只生成内存随机 id 支撑本会话（编辑/删除可用），落盘修复交数据体检（missing-id）。
  * 块尾空行不并入正文（bodyEnd 停在最后一个非空正文行），读回 content 与写入端 roundtrip 精确一致。
  */
-export async function getMemosFromDailyNote(dailyNote: TFile | null, allMemos: Model.Memo[]): Promise<Model.Memo[]> {
+export async function getMemosFromDailyNote(
+    dailyNote: TFile | null,
+    allMemos: Model.Memo[],
+    /** 可选：全量读时把每文件旧格式行数交给调用方统一收集（避免逐文件上报让 UI 中途闪断） */
+    onLegacyCount?: (path: string, count: number) => void,
+): Promise<Model.Memo[]> {
     if (!dailyNote) {
         return [];
     }
@@ -37,7 +42,7 @@ export async function getMemosFromDailyNote(dailyNote: TFile | null, allMemos: M
     let fileContents = await vault.read(dailyNote);
     let fileLines = getAllLinesFromFile(fileContents);
     const baseDate = getDateFromFile(dailyNote as unknown, 'day');
-    parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate);
+    parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate, onLegacyCount);
     return allMemos;
 }
 
@@ -66,6 +71,8 @@ function parseMemosFromNote(
     dailyNote: TFile,
     allMemos: Model.Memo[],
     baseDate: string,
+    /** 可选：全量读时把本文件旧格式行数交给调用方统一收集（增量读走 legacySignal.report） */
+    onLegacyCount?: (path: string, count: number) => void,
 ): void {
     // 处理区语义（唯一来源 helpers/memoSection）：严格模式——只有 Memo 区标题小节内的行才处理；
     // 整文件没有该标题 → 不读（写入端保证标题存在，缺失时自动创建）
@@ -191,7 +198,11 @@ function parseMemosFromNote(
         flush();
     }
     flush();
-    legacySignal.report(dailyNote.path, legacyRows);
+    if (onLegacyCount) {
+        onLegacyCount(dailyNote.path, legacyRows);
+    } else {
+        legacySignal.report(dailyNote.path, legacyRows);
+    }
 }
 
 export async function getMemos(
@@ -218,16 +229,17 @@ export async function getMemos(
         .filter(([, f]) => f instanceof TFile && f.extension === 'md')
         .sort((a, b) => b[0].localeCompare(a[0]));
 
-    // 全量重读：先清旧计数，各文件解析时重新上报
-    legacySignal.reset();
+    // 全量重读：旧格式行数先按文件收集，读完一次性替换（读期间 UI 保留旧计数，避免提示闪没）
+    const legacyCounts = new Map<string, number>();
 
     const BATCH_SIZE = 5;
     for (let i = 0; i < files.length; i++) {
-        await getMemosFromDailyNote(files[i][1] as unknown, memos);
+        await getMemosFromDailyNote(files[i][1] as unknown, memos, (path, count) => legacyCounts.set(path, count));
         if (onBatch && (i + 1) % BATCH_SIZE === 0) {
             await onBatch([...memos]);
         }
     }
+    legacySignal.replaceAll(legacyCounts);
     if (onBatch && files.length > 0) {
         await onBatch([...memos]);
     }

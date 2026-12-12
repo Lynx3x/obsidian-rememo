@@ -22,10 +22,15 @@ export const legacySignal = {
     notify();
   },
 
-  /** 全量重读前清空（增量重读单文件不用清，report 会覆盖该文件） */
-  reset(): void {
-    if (perFile.size === 0) return;
+  /**
+   * 全量重读结束：用本次结果原子替换全部计数。
+   * 不再"先清空再逐文件上报"——那会在加载中途把提示闪没一帧；读期间保留旧值，结束时一次切换。
+   */
+  replaceAll(counts: ReadonlyMap<string, number>): void {
     perFile.clear();
+    counts.forEach((count, path) => {
+      if (count > 0) perFile.set(path, count);
+    });
     notify();
   },
 

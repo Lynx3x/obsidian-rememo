@@ -36,9 +36,9 @@
   > .memos-nav-item {
     .flex(row, flex-start, center);
     width: 100%;
-    height: 38px;
+    height: 36px;
     padding: 0 16px;
-    margin-top: 4px;
+    margin-top: 2px;
     border-radius: var(--memo-radius-m);
     font-size: 14px;
     color: var(--memo-text);
@@ -84,6 +84,16 @@
       transform: translateX(0);
       box-shadow: var(--memo-shadow-s);
     }
+
+    // 抽屉遮罩：盖住内容区、拦截误触；点击落在 page-wrapper 上，由 Sidebar 的"点外关闭"收掉
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 98;
+      background: rgba(0, 0, 0, 0.4);
+      animation: memo-fade-in 0.2s ease-out;
+    }
   }
 }
 
@@ -98,13 +108,17 @@
   height: 100%;
   padding: 0;
   background-color: var(--memo-bg);
-  transition: all 0.4s ease;
+  // 只过渡位移动画（原来的 all 会把宽度/颜色等属性一起动画，观感发飘）
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+  will-change: transform;
   transform: translateX(-320px);
 
   > * {
-    width: 320px;
-    max-width: 95%;
+    // 与桌面侧栏同一套子项边距，不再统一左推 32px（对齐桌面版）
+    width: 100%;
+    max-width: 100%;
     flex-shrink: 0;
-    padding-left: 32px;
   }
 }

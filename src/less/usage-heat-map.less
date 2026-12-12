@@ -170,12 +170,7 @@ div[data-type='memos_view'] .usage-heat-map-wrapper {
   }
 }
 
+// 窄屏样式只跟抽屉态走（同 user-banner）：窗口窄但侧栏常驻时，240px 桌面热力图才装得下
 div[data-type='memos_view'].mobile-view .usage-heat-map-wrapper {
   .usage-heat-map--narrow();
-}
-
-@media only screen and (max-width: 875px) {
-  div[data-type='memos_view'] .usage-heat-map-wrapper {
-    .usage-heat-map--narrow();
-  }
 }

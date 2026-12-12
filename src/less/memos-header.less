@@ -52,7 +52,7 @@ div[data-type='memos_view'] .memos-header-container {
   }
 }
 
-// 移动端：收窄标题间距，放大左侧菜单热区
+// 移动端：收窄标题间距，菜单钮用独立方形热区（旧 60×24 + 负边距会把 hover 底压到标题 "Re" 上）
 div[data-type='memos_view'].mobile-view .section-header-container,
 div[data-type='memos_view'].mobile-view .memos-header-container {
   height: auto;
@@ -62,10 +62,10 @@ div[data-type='memos_view'].mobile-view .memos-header-container {
 
   > .title-text {
     > .action-btn {
-      width: 60px;
-      height: 24px;
-      margin-right: -8px;
-      margin-left: -20px;
+      width: 36px;
+      height: 36px;
+      margin-right: 4px;
+      margin-left: 0;
     }
   }
 }
