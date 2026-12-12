@@ -407,7 +407,7 @@ const Memo: React.FC<Props> = (props: Props) => {
           </span>
           {referencedTop.map((m) => (
             <span key={m.id} className="memo-ref-preview">
-              {refTimeLabel(m.createdAt ?? '', m.path, propsMemo.path)} · {refPreview(m.content, 24)}
+              {refTimeLabel(m.createdAt ?? '', m.path, propsMemo.path)} · {refPreview(m.content)}
             </span>
           ))}
         </div>

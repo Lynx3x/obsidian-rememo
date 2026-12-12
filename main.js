@@ -43,8 +43,10 @@ function stripMemoLinks(content) {
 function hasMemoReferences(content) {
   return content.match(MEMO_LINK_REG) !== null;
 }
-function refPreview(content, max2 = 30) {
+function refPreview(content, max2) {
   const cleaned = stripMemoLinks(content).replace(/<br\s*\/?>/gi, " ").replace(/\s+/g, " ").trim();
+  if (max2 == null)
+    return cleaned;
   return cleaned.length > max2 ? `${cleaned.slice(0, Math.max(max2 - 1, 1)).trimEnd()}\u2026` : cleaned;
 }
 function refTimeLabel(createdAt, targetPath, currentPath) {
@@ -14074,10 +14076,10 @@ const MemoRefBar = ({
         }, target);
       }
       const timeLabel = refTimeLabel((_a = tm.createdAt) != null ? _a : "", tm.path, currentPath);
-      const preview = refPreview(tm.content, 30);
+      const preview = refPreview(tm.content);
       return /* @__PURE__ */ jsxs("span", {
         className: "memo-ref-item",
-        title: preview || timeLabel,
+        title: refPreview(tm.content, 120) || timeLabel,
         onClick: () => onOpenMemo(tm),
         children: ["\u2197 ", timeLabel, "\xB7 ", preview]
       }, target);
@@ -15377,7 +15379,7 @@ const Memo = (props) => {
         var _a2;
         return /* @__PURE__ */ jsxs("span", {
           className: "memo-ref-preview",
-          children: [refTimeLabel((_a2 = m2.createdAt) != null ? _a2 : "", m2.path, propsMemo.path), " \xB7 ", refPreview(m2.content, 24)]
+          children: [refTimeLabel((_a2 = m2.createdAt) != null ? _a2 : "", m2.path, propsMemo.path), " \xB7 ", refPreview(m2.content)]
         }, m2.id);
       })]
     })]
@@ -20223,23 +20225,26 @@ ${content.trimStart()}`.trimEnd();
       className: "memo-ref-target",
       children: [/* @__PURE__ */ jsx(SvgReply, {
         className: "icon-img"
-      }), markMemos.map((mm) => {
-        var _a2;
-        return /* @__PURE__ */ jsxs("span", {
-          className: "ref-chip",
-          children: [/* @__PURE__ */ jsxs("span", {
-            className: "ref-chip-text",
-            children: [((_a2 = mm.createdAt) != null ? _a2 : "").slice(2, 16), " \xB7 ", refPreview(mm.content, 18)]
-          }), /* @__PURE__ */ jsx("span", {
-            className: "ref-chip-clear",
-            title: t$2("Cancel"),
-            onClick: (e) => {
-              e.stopPropagation();
-              globalStateService.setMarkMemoId(mm.id);
-            },
-            children: "\u2715"
-          })]
-        }, mm.id);
+      }), /* @__PURE__ */ jsx("div", {
+        className: "ref-chip-list",
+        children: markMemos.map((mm) => {
+          var _a2;
+          return /* @__PURE__ */ jsxs("span", {
+            className: "ref-chip",
+            children: [/* @__PURE__ */ jsxs("span", {
+              className: "ref-chip-text",
+              children: [((_a2 = mm.createdAt) != null ? _a2 : "").slice(2, 16), " \xB7 ", refPreview(mm.content)]
+            }), /* @__PURE__ */ jsx("span", {
+              className: "ref-chip-clear",
+              title: t$2("Cancel"),
+              onClick: (e) => {
+                e.stopPropagation();
+                globalStateService.setMarkMemoId(mm.id);
+              },
+              children: "\u2715"
+            })]
+          }, mm.id);
+        })
       })]
     }), !showEditStatus && targetDate && /* @__PURE__ */ jsxs("div", {
       className: "memo-write-date-target",

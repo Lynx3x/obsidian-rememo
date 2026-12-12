@@ -29,12 +29,13 @@ const MemoRefBar: React.FC<Props> = ({ content, currentPath, onOpenMemo }) => {
           );
         }
         const timeLabel = refTimeLabel(tm.createdAt ?? '', tm.path, currentPath);
-        const preview = refPreview(tm.content, 30);
+        // 不限字数：容器整行宽 + CSS 单行省略号，用满可用空间再截
+        const preview = refPreview(tm.content);
         return (
           <span
             key={target}
             className="memo-ref-item"
-            title={preview || timeLabel}
+            title={refPreview(tm.content, 120) || timeLabel}
             onClick={() => onOpenMemo(tm)}
           >
             ↗ {timeLabel}· {preview}

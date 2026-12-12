@@ -329,9 +329,8 @@
 // 输入框引用目标提示条（多引用 = 多 chip；ellipsis 防顶到发送按钮）
 [data-type='memos_view'] .memo-ref-target {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 6px;
+  align-items: flex-start;
+  gap: 6px;
   width: calc(100% - 20px);
   margin: 0 10px 6px;
   padding: 4px 10px;
@@ -345,32 +344,42 @@
     width: 14px;
     height: 14px;
     flex-shrink: 0;
+    margin-top: 4px; // 与首行胶囊垂直居中
     fill: var(--memo-accent);
   }
 
-  > .ref-chip {
-    display: inline-flex;
+  > .ref-chip-list {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
-    max-width: 100%;
-    padding: 1px 6px 1px 8px;
-    border-radius: 999px;
-    background: var(--memo-bg);
-    border: 1px solid var(--memo-border);
+    gap: 4px 6px;
+    flex: 1;
+    min-width: 0;
 
-    > .ref-chip-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    > .ref-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      padding: 1px 6px 1px 8px;
+      border-radius: 999px;
+      background: var(--memo-bg);
+      border: 1px solid var(--memo-border);
 
-    > .ref-chip-clear {
-      cursor: pointer;
-      flex-shrink: 0;
-      line-height: 1;
+      > .ref-chip-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
 
-      &:hover {
-        color: var(--memo-text);
+      > .ref-chip-clear {
+        cursor: pointer;
+        flex-shrink: 0;
+        line-height: 1;
+
+        &:hover {
+          color: var(--memo-text);
+        }
       }
     }
   }

@@ -620,23 +620,27 @@ const MemoEditor: React.FC<Props> = () => {
       {markMemos.length > 0 && (
         <div className="memo-ref-target">
           <Reply className="icon-img" />
-          {markMemos.map((mm) => (
-            <span key={mm.id} className="ref-chip">
-              <span className="ref-chip-text">
-                {(mm.createdAt ?? '').slice(2, 16)} · {refPreview(mm.content, 18)}
+          {/* 图标独占一列，胶囊统一从第二列起点换行，避免首行缩进导致错位 */}
+          <div className="ref-chip-list">
+            {markMemos.map((mm) => (
+              <span key={mm.id} className="ref-chip">
+                <span className="ref-chip-text">
+                  {/* 不限字数：短引用保持小胶囊，长引用撑满一行后由 CSS 在行尾省略 */}
+                  {(mm.createdAt ?? '').slice(2, 16)} · {refPreview(mm.content)}
+                </span>
+                <span
+                  className="ref-chip-clear"
+                  title={t('Cancel')}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    globalStateService.setMarkMemoId(mm.id); // toggle 移除该目标
+                  }}
+                >
+                  ✕
+                </span>
               </span>
-              <span
-                className="ref-chip-clear"
-                title={t('Cancel')}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  globalStateService.setMarkMemoId(mm.id); // toggle 移除该目标
-                }}
-              >
-                ✕
-              </span>
-            </span>
-          ))}
+            ))}
+          </div>
         </div>
       )}
       {!showEditStatus && targetDate && (

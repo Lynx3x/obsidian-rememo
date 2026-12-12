@@ -40,12 +40,13 @@ export function hasMemoReferences(content: string): boolean {
   return content.match(MEMO_LINK_REG) !== null;
 }
 
-/** 引用条展示文本：剥引用标记与 <br> 后取前 max 字，截断处补省略号 */
-export function refPreview(content: string, max = 30): string {
+/** 引用条展示文本：剥引用标记与 <br> 并压成单行；给了 max 才按字数截断（省略号），不给则全文返回、交给 CSS 按容器实际宽度省略 */
+export function refPreview(content: string, max?: number): string {
   const cleaned = stripMemoLinks(content)
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  if (max == null) return cleaned;
   return cleaned.length > max ? `${cleaned.slice(0, Math.max(max - 1, 1)).trimEnd()}…` : cleaned;
 }
 
