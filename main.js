@@ -1737,20 +1737,6 @@ var en = {
   welcome: "Welcome to the Memos",
   ribbonIconTitle: "Rememo",
   to: "to",
-  months: [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December"
-  ],
   monthsShort: ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."],
   weekDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   weekDaysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -1833,7 +1819,7 @@ var en = {
   TAG: "TAG",
   MEMO: "MEMO",
   DAY: "DAY",
-  QUERY: "QUERY",
+  QUERY: "FILTERS",
   EDIT: "EDIT",
   PIN: "PIN",
   UNPIN: "UNPIN",
@@ -1854,6 +1840,13 @@ var en = {
   "The first day of each column in the heat map. Sunday by default.": "The first day of each column in the heat map. Sunday by default.",
   "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.": "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.",
   "DELETE FOREVER?": "DELETE FOREVER?",
+  "Delete memo": "Delete memo",
+  "This memo has {count} references.": "This memo has {count} references.",
+  "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.": "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.",
+  "Delete memo + {count} references": "Delete memo + {count} references",
+  "Delete only this memo": "Delete only this memo",
+  "Deleted memos can be restored from the recycle bin.": "Deleted memos can be restored from the recycle bin.",
+  "Recycle bin is off: this cannot be undone.": "Recycle bin is off: this cannot be undone.",
   "Audit data": "Audit data",
   "About Me": "About Me",
   "Fetching data...": "Fetching data...",
@@ -1875,8 +1868,43 @@ var en = {
   "Noooop!": "Noooop!",
   "All Data is Loaded \u{1F389}": "All caught up \u{1F389}",
   "Quick filter": "Quick filter",
+  "Open mode": "Open mode",
+  "Filter list": "Filter list",
+  "Random mode": "Random mode",
+  "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.": "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.",
+  Shuffle: "Shuffle",
+  "True random": "True random",
+  "Random sound": "Random sound",
+  "Play a dice sound when drawing a random memo.": "Play a dice sound when drawing a random memo.",
+  "Task & switch sounds": "Task & switch sounds",
+  "Play sounds when checking tasks and switching between list and task mode.": "Play sounds when checking tasks and switching between list and task mode.",
+  "Task sound volume": "Task sound volume",
+  "Volume of the task check and uncheck sounds.": "Volume of the task check and uncheck sounds.",
+  "Switch sound volume": "Switch sound volume",
+  "Volume of the sound when switching between list and task mode.": "Volume of the sound when switching between list and task mode.",
+  AND: "AND",
+  OR: "OR",
+  Calendar: "Calendar",
+  "Display in": "Display in",
+  Sidebar: "Sidebar",
+  "No quick filters yet": "No quick filters yet",
+  "Has references": "Has references",
+  "Has images": "Has images",
+  "Has links": "Has links",
+  "Has wiki links": "Has wiki links",
+  "No tags": "No tags",
+  "Open tasks": "Open tasks",
+  "Done tasks": "Done tasks",
+  "Date range": "Date range",
+  Today: "Today",
+  "Last 7 days": "Last 7 days",
+  "This month": "This month",
+  "Filter this month": "Filter this month",
+  "Filter this year": "Filter this year",
   TYPE: "TYPE",
   LINKED: "LINKED",
+  SORT_DESC: "Newest first",
+  SORT_ASC: "Oldest first",
   "NO TAGS": "NO TAGS",
   "HAS LINKS": "HAS LINKS",
   "HAS IMAGES": "HAS IMAGES",
@@ -1889,17 +1917,15 @@ var en = {
   "ADD FILTER TERMS": "ADD FILTER TERMS",
   FILTER: "FILTER",
   TITLE: "TITLE",
-  "CREATE QUERY": "CREATE QUERY",
-  "EDIT QUERY": "EDIT QUERY",
+  "CREATE QUERY": "NEW FILTER",
+  "EDIT QUERY": "EDIT FILTER",
   MATCH: "MATCH",
   TIMES: "TIMES",
   "Share Memo Image": "Share Memo Image",
   "\u2197Click the button to save": "\u2197Click the button to save",
   "Image is generating...": "Image is generating...",
   "Image is loading...": "Image is loading...",
-  "Loading...": "Loading...",
   "\u{1F61F} Cannot load image, image link maybe broken": "\u{1F61F} Cannot load image, image link maybe broken",
-  "Daily Memos": "Daily Memos",
   "CANCEL EDIT": "CANCEL EDIT",
   "Write to date": "Write to date",
   "Write on": "Write on",
@@ -2050,20 +2076,6 @@ var es = {};
 var fr = {
   welcome: "Bienvenue dans M\xE9mo !",
   ribbonIconTitle: "M\xE9mos",
-  months: [
-    "Janvier",
-    "F\xE9vrier",
-    "Mars",
-    "Avril",
-    "Mai",
-    "Juin",
-    "Juillet",
-    "Aout",
-    "Septembre",
-    "Octobre",
-    "Novembre",
-    "D\xE9cembre"
-  ],
   monthsShort: ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."],
   weekDays: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
   weekDaysShort: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
@@ -2128,7 +2140,7 @@ var fr = {
   TAG: "TAG",
   MEMO: "MEMO",
   DAY: "JOUR",
-  QUERY: "RECHERCHE",
+  QUERY: "FILTRES",
   EDIT: "EDITER",
   PIN: "PIN",
   UNPIN: "\xC9PINGLER",
@@ -2149,6 +2161,13 @@ var fr = {
   "The first day of each column in the heat map. Sunday by default.": "Premier jour de chaque colonne de la carte de chaleur. Dimanche par d\xE9faut.",
   "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.": "Lorsque cette option est d\xE9sactiv\xE9e, supprimer un m\xE9mo le retire d\xE9finitivement au lieu de le d\xE9placer dans la corbeille. Les m\xE9mos d\xE9j\xE0 dans la corbeille sont conserv\xE9s et r\xE9apparaissent lorsque cette option est r\xE9activ\xE9e.",
   "DELETE FOREVER?": "SUPPRIMER D\xC9FINITIVEMENT ?",
+  "Delete memo": "Supprimer le m\xE9mo",
+  "This memo has {count} references.": "Ce m\xE9mo a {count} r\xE9f\xE9rences.",
+  "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.": "Si vous supprimez uniquement ce m\xE9mo, ses r\xE9f\xE9rences restent dans vos notes quotidiennes mais disparaissent de la liste. Les supprimer ensemble les retire aussi.",
+  "Delete memo + {count} references": "Supprimer le m\xE9mo + {count} r\xE9f\xE9rences",
+  "Delete only this memo": "Supprimer uniquement ce m\xE9mo",
+  "Deleted memos can be restored from the recycle bin.": "Les m\xE9mos supprim\xE9s peuvent \xEAtre restaur\xE9s depuis la corbeille.",
+  "Recycle bin is off: this cannot be undone.": "La corbeille est d\xE9sactiv\xE9e : cette action est irr\xE9versible.",
   "About Me": "\xC0 propos de moi",
   "Fetching data...": "R\xE9cup\xE9ration des donn\xE9es...",
   "Here is No Zettels.": "Il n'y a pas de Zettels.",
@@ -2165,8 +2184,24 @@ var fr = {
   "Noooop!": "Noooop!",
   "All Data is Loaded \u{1F389}": "C\u2019est tout \u{1F389}",
   "Quick filter": "Filtre rapide",
+  "Open mode": "Mode d\u2019ouverture",
+  "Filter list": "Filtrer la liste",
+  "Random mode": "Mode al\xE9atoire",
+  "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.": "M\xE9langer : tirage sans r\xE9p\xE9tition jusqu\u2019\xE0 \xE9puisement, puis nouveau m\xE9lange. Al\xE9atoire pur : chaque tirage est ind\xE9pendant et des r\xE9p\xE9titions sont possibles.",
+  Shuffle: "M\xE9langer",
+  "True random": "Al\xE9atoire pur",
+  "Random sound": "Son al\xE9atoire",
+  "Play a dice sound when drawing a random memo.": "Lance un son de d\xE9 quand vous tirez un m\xE9mo al\xE9atoire.",
+  "Task & switch sounds": "Sons de t\xE2che et de bascule",
+  "Play sounds when checking tasks and switching between list and task mode.": "Joue un son lors du cochage des t\xE2ches et du passage entre les modes liste et t\xE2che.",
+  "Task sound volume": "Volume du son de t\xE2che",
+  "Volume of the task check and uncheck sounds.": "Volume des sons de cochage et de d\xE9cochage des t\xE2ches.",
+  "Switch sound volume": "Volume du son de bascule",
+  "Volume of the sound when switching between list and task mode.": "Volume du son lors du passage entre les modes liste et t\xE2che.",
   TYPE: "TYPE",
   LINKED: "LIEN",
+  SORT_DESC: "Plus r\xE9cents",
+  SORT_ASC: "Plus anciens",
   "NO TAGS": "PAS DE TAGS",
   "HAS LINKS": "A DES LIENS",
   "HAS IMAGES": "A DES IMAGES",
@@ -2187,9 +2222,7 @@ var fr = {
   "\u2197Click the button to save": "\u2197Clique pour sauvegarder",
   "Image is generating...": "G\xE9n\xE9ration de l'image...",
   "Image is loading...": "Image en chargement...",
-  "Loading...": "Chargement...",
   "\u{1F61F} Cannot load image, image link maybe broken": "\u{1F61F} Impossible de charger l'image, le lien peut \xEAtre bris\xE9",
-  "Daily Memos": "M\xE9mo quotidien",
   "CANCEL EDIT": "ANNULER L'\xC9DITION",
   "LINK TO THE": "LIENS \xC0",
   "Mobile Options": "Options mobile",
@@ -2288,20 +2321,6 @@ var pl = {};
 var pt = {
   welcome: "Bem-vindo ao Memos!",
   ribbonIconTitle: "Rememo",
-  months: [
-    "Janeiro",
-    "Fevereiro",
-    "Mar\xE7o",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro"
-  ],
   monthsShort: ["Jan.", "Fev.", "Mar.", "Abr.", "Maio", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."],
   weekDays: ["Domingo", "Segunda", "Ter\xE7a", "Quarta", "Quinta", "Sexta", "S\xE1bado"],
   weekDaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "S\xE1b"],
@@ -2367,7 +2386,7 @@ var pt = {
   TAG: "TAG",
   MEMO: "MEMO",
   DAY: "DIA",
-  QUERY: "QUERY",
+  QUERY: "FILTROS",
   EDIT: "EDITAR",
   PIN: "FIXAR",
   UNPIN: "DESAFIXAR",
@@ -2388,6 +2407,13 @@ var pt = {
   "The first day of each column in the heat map. Sunday by default.": "Primeiro dia de cada coluna do mapa de calor. Domingo por padr\xE3o.",
   "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.": "Quando desativada, excluir um memo o remove permanentemente em vez de mov\xEA-lo para a lixeira. Os memos j\xE1 na lixeira s\xE3o mantidos e voltam quando esta op\xE7\xE3o \xE9 reativada.",
   "DELETE FOREVER?": "EXCLUIR PERMANENTEMENTE?",
+  "Delete memo": "Excluir memo",
+  "This memo has {count} references.": "Este memo tem {count} refer\xEAncias.",
+  "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.": "Se voc\xEA excluir apenas este memo, as refer\xEAncias permanecem nas notas di\xE1rias, mas somem da lista. Exclu\xED-las junto tamb\xE9m as remove.",
+  "Delete memo + {count} references": "Excluir memo + {count} refer\xEAncias",
+  "Delete only this memo": "Excluir apenas este memo",
+  "Deleted memos can be restored from the recycle bin.": "Memos exclu\xEDdos podem ser restaurados da lixeira.",
+  "Recycle bin is off: this cannot be undone.": "A lixeira est\xE1 desativada: isto n\xE3o pode ser desfeito.",
   "About Me": "Acerca de mim",
   "Fetching data...": "A obter dados...",
   "Here is No Zettels.": "N\xE3o existem Zettels.",
@@ -2404,8 +2430,24 @@ var pt = {
   "Noooop!": "Noooop!",
   "All Data is Loaded \u{1F389}": "\xC9 s\xF3 isso \u{1F389}",
   "Quick filter": "Filtro r\xE1pido",
+  "Open mode": "Modo de abertura",
+  "Filter list": "Filtrar lista",
+  "Random mode": "Modo aleat\xF3rio",
+  "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.": "Embaralhar: sorteia sem repetir at\xE9 esgotar o conjunto e depois embaralha novamente. Aleat\xF3rio puro: cada sorteio \xE9 independente e pode repetir.",
+  Shuffle: "Embaralhar",
+  "True random": "Aleat\xF3rio puro",
+  "Random sound": "Som aleat\xF3rio",
+  "Play a dice sound when drawing a random memo.": "Reproduz um som de dado ao sortear um memo aleat\xF3rio.",
+  "Task & switch sounds": "Sons de tarefa e altern\xE2ncia",
+  "Play sounds when checking tasks and switching between list and task mode.": "Reproduz sons ao marcar tarefas e ao alternar entre os modos lista e tarefa.",
+  "Task sound volume": "Volume do som de tarefa",
+  "Volume of the task check and uncheck sounds.": "Volume dos sons de marcar e desmarcar tarefas.",
+  "Switch sound volume": "Volume do som de altern\xE2ncia",
+  "Volume of the sound when switching between list and task mode.": "Volume do som ao alternar entre os modos lista e tarefa.",
   TYPE: "TIPO",
   LINKED: "LINKED",
+  SORT_DESC: "Mais recentes",
+  SORT_ASC: "Mais antigos",
   "NO TAGS": "SEM TAGS",
   "HAS LINKS": "TEM LINKS",
   "HAS IMAGES": "TEM IMAGENS",
@@ -2426,9 +2468,7 @@ var pt = {
   "\u2197Click the button to save": "\u2197Clique no bot\xE3o para guardar",
   "Image is generating...": "A gerar Imagem..",
   "Image is loading...": "A carregar Imagem...",
-  "Loading...": "Carregando...",
   "\u{1F61F} Cannot load image, image link maybe broken": "\u{1F61F} N\xE3o \xE9 poss\xEDvel carregar a imagem, o link da imagem pode estar incorrecto",
-  "Daily Memos": "Memos Di\xE1rios",
   "CANCEL EDIT": "CANCELAR EDI\xC7\xC3O",
   "LINK TO THE": "LINK PARA O",
   "Mobile Options": "Op\xE7\xF5es M\xF3veis",
@@ -2556,20 +2596,6 @@ var pt = {
 var ptBR = {
   welcome: "Bem-vindo ao Memos!",
   ribbonIconTitle: "Rememo",
-  months: [
-    "Janeiro",
-    "Fevereiro",
-    "Mar\xE7o",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro"
-  ],
   monthsShort: ["Jan.", "Fev.", "Mar.", "Abr.", "Maio", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."],
   weekDays: ["Domingo", "Segunda", "Ter\xE7a", "Quarta", "Quinta", "Sexta", "S\xE1bado"],
   weekDaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "S\xE1b"],
@@ -2635,7 +2661,7 @@ var ptBR = {
   TAG: "TAG",
   MEMO: "MEMO",
   DAY: "DIA",
-  QUERY: "QUERY",
+  QUERY: "FILTROS",
   EDIT: "EDITAR",
   PIN: "FIXAR",
   UNPIN: "DESAFIXAR",
@@ -2656,6 +2682,13 @@ var ptBR = {
   "The first day of each column in the heat map. Sunday by default.": "Primeiro dia de cada coluna do mapa de calor. Domingo por padr\xE3o.",
   "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.": "Quando desativada, excluir um memo o remove permanentemente em vez de mov\xEA-lo para a lixeira. Os memos j\xE1 na lixeira s\xE3o mantidos e voltam quando esta op\xE7\xE3o \xE9 reativada.",
   "DELETE FOREVER?": "EXCLUIR PERMANENTEMENTE?",
+  "Delete memo": "Excluir memo",
+  "This memo has {count} references.": "Este memo tem {count} refer\xEAncias.",
+  "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.": "Se voc\xEA excluir apenas este memo, as refer\xEAncias permanecem nas notas di\xE1rias, mas somem da lista. Exclu\xED-las junto tamb\xE9m as remove.",
+  "Delete memo + {count} references": "Excluir memo + {count} refer\xEAncias",
+  "Delete only this memo": "Excluir apenas este memo",
+  "Deleted memos can be restored from the recycle bin.": "Memos exclu\xEDdos podem ser restaurados da lixeira.",
+  "Recycle bin is off: this cannot be undone.": "A lixeira est\xE1 desativada: isto n\xE3o pode ser desfeito.",
   "About Me": "Acerca de mim",
   "Fetching data...": "A obter dados...",
   "Here is No Zettels.": "N\xE3o existem Zettels.",
@@ -2672,8 +2705,24 @@ var ptBR = {
   "Noooop!": "Noooop!",
   "All Data is Loaded \u{1F389}": "\xC9 s\xF3 isso \u{1F389}",
   "Quick filter": "Filtro r\xE1pido",
+  "Open mode": "Modo de abertura",
+  "Filter list": "Filtrar lista",
+  "Random mode": "Modo aleat\xF3rio",
+  "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.": "Embaralhar: sorteia sem repetir at\xE9 esgotar o conjunto e depois embaralha novamente. Aleat\xF3rio puro: cada sorteio \xE9 independente e pode repetir.",
+  Shuffle: "Embaralhar",
+  "True random": "Aleat\xF3rio puro",
+  "Random sound": "Som aleat\xF3rio",
+  "Play a dice sound when drawing a random memo.": "Reproduz um som de dado ao sortear um memo aleat\xF3rio.",
+  "Task & switch sounds": "Sons de tarefa e altern\xE2ncia",
+  "Play sounds when checking tasks and switching between list and task mode.": "Reproduz sons ao marcar tarefas e ao alternar entre os modos lista e tarefa.",
+  "Task sound volume": "Volume do som de tarefa",
+  "Volume of the task check and uncheck sounds.": "Volume dos sons de marcar e desmarcar tarefas.",
+  "Switch sound volume": "Volume do som de altern\xE2ncia",
+  "Volume of the sound when switching between list and task mode.": "Volume do som ao alternar entre os modos lista e tarefa.",
   TYPE: "TIPO",
   LINKED: "LINKED",
+  SORT_DESC: "Mais recentes",
+  SORT_ASC: "Mais antigos",
   "NO TAGS": "SEM TAGS",
   "HAS LINKS": "TEM LINKS",
   "HAS IMAGES": "TEM IMAGENS",
@@ -2694,9 +2743,7 @@ var ptBR = {
   "\u2197Click the button to save": "\u2197Clique no bot\xE3o para guardar",
   "Image is generating...": "A gerar Imagem..",
   "Image is loading...": "A carregar Imagem...",
-  "Loading...": "Carregando...",
   "\u{1F61F} Cannot load image, image link maybe broken": "\u{1F61F} N\xE3o \xE9 poss\xEDvel carregar a imagem, o link da imagem pode estar incorrecto",
-  "Daily Memos": "Memos Di\xE1rios",
   "CANCEL EDIT": "CANCELAR EDI\xC7\xC3O",
   "LINK TO THE": "LINK PARA O",
   "Mobile Options": "Op\xE7\xF5es M\xF3veis",
@@ -2827,7 +2874,6 @@ var tr = {};
 var zhCN = {
   welcome: "\u6B22\u8FCE\u4F7F\u7528 Memos ",
   ribbonIconTitle: "Rememo",
-  months: ["\u4E00\u6708", "\u4E8C\u6708", "\u4E09\u6708", "\u56DB\u6708", "\u4E94\u6708", "\u516D\u6708", "\u4E03\u6708", "\u516B\u6708", "\u4E5D\u6708", "\u5341\u6708", "\u5341\u4E00\u6708", "\u5341\u4E8C\u6708"],
   monthsShort: [null, null, null, null, null, null, null, null, null, null, null, null],
   weekDays: ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"],
   weekDaysShort: ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"],
@@ -2911,13 +2957,13 @@ var zhCN = {
   TAG: "\u6807\u7B7E",
   MEMO: "MEMO",
   DAY: "\u5929",
-  QUERY: "\u68C0\u7D22\u5F0F",
+  QUERY: "\u7B5B\u9009",
   EDIT: "\u7F16\u8F91",
   PIN: "\u7F6E\u9876",
   UNPIN: "\u53D6\u6D88\u7F6E\u9876",
   DELETE: "\u5220\u9664",
   "CONFIRM\uFF01": "\u786E\u5B9A\u5220\u9664",
-  "CREATE FILTER": "\u521B\u5EFA\u68C0\u7D22\u5F0F",
+  "CREATE FILTER": "\u521B\u5EFA\u7B5B\u9009",
   Settings: "\u8BBE\u7F6E",
   "Recycle bin": "\u56DE\u6536\u7AD9",
   "Enable Recycle Bin": "\u542F\u7528\u56DE\u6536\u7AD9",
@@ -2932,6 +2978,13 @@ var zhCN = {
   "The first day of each column in the heat map. Sunday by default.": "\u70ED\u529B\u56FE\u6BCF\u5217\u4EE5\u5468\u51E0\u5F00\u59CB\u3002\u9ED8\u8BA4\u5468\u65E5\u3002",
   "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled.": "\u5173\u95ED\u540E\uFF0C\u5220\u9664\u95EA\u5FF5\u4F1A\u76F4\u63A5\u6C38\u4E45\u79FB\u9664\uFF0C\u4E0D\u518D\u79FB\u5165\u56DE\u6536\u7AD9\u3002\u5DF2\u5728\u56DE\u6536\u7AD9\u4E2D\u7684\u95EA\u5FF5\u4F1A\u4FDD\u7559\uFF0C\u91CD\u65B0\u6253\u5F00\u6B64\u5F00\u5173\u540E\u6062\u590D\u3002",
   "DELETE FOREVER?": "\u6C38\u4E45\u5220\u9664?",
+  "Delete memo": "\u5220\u9664 memo",
+  "This memo has {count} references.": "\u8FD9\u6761 memo \u6709 {count} \u6761\u5F15\u7528\uFF08\u8BC4\u8BBA\uFF09\u3002",
+  "If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.": "\u53EA\u5220\u9664\u6B64\u6761\u65F6\uFF0C\u5F15\u7528\u5B83\u7684\u8BC4\u8BBA\u4F1A\u7559\u5728\u65E5\u8BB0\u91CC\uFF0C\u4F46\u4E0D\u518D\u51FA\u73B0\u5728\u5217\u8868\u4E2D\uFF1B\u4E00\u5E76\u5220\u9664\u5219\u4F1A\u628A\u8BC4\u8BBA\u4E00\u8D77\u79FB\u9664\u3002",
+  "Delete memo + {count} references": "\u540C\u65F6\u5220\u9664 {count} \u6761\u5F15\u7528",
+  "Delete only this memo": "\u4EC5\u5220\u9664\u6B64\u6761",
+  "Deleted memos can be restored from the recycle bin.": "\u5DF2\u5220\u9664\u7684 memo \u53EF\u5728\u56DE\u6536\u7AD9\u4E2D\u6062\u590D\u3002",
+  "Recycle bin is off: this cannot be undone.": "\u56DE\u6536\u7AD9\u5DF2\u5173\u95ED\uFF0C\u5220\u9664\u540E\u65E0\u6CD5\u6062\u590D\u3002",
   "Audit data": "\u6570\u636E\u4F53\u68C0",
   "About Me": "\u5173\u4E8E",
   "Fetching data...": "\u83B7\u53D6\u6570\u636E\u4E2D...",
@@ -2953,8 +3006,43 @@ var zhCN = {
   "Noooop!": "\u5565\u90FD\u6CA1\u6709\uFF01",
   "All Data is Loaded \u{1F389}": "\u5C31\u8FD9\u4E9B\u5566 \u{1F389}",
   "Quick filter": "\u5FEB\u901F\u7B5B\u9009",
+  "Open mode": "\u6253\u5F00\u65B9\u5F0F",
+  "Filter list": "\u7B5B\u9009\u5217\u8868",
+  "Random mode": "\u968F\u673A\u65B9\u5F0F",
+  "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo.": "\u6D17\u724C\uFF1A\u62BD\u8FC7\u7684\u4E0D\u518D\u51FA\u73B0\uFF0C\u62BD\u5B8C\u4E00\u8F6E\u81EA\u52A8\u91CD\u6D17\uFF1B\u771F\u968F\u673A\uFF1A\u6BCF\u6B21\u72EC\u7ACB\u62BD\u53D6\uFF0C\u53EF\u80FD\u91CD\u590D\u3002",
+  Shuffle: "\u6D17\u724C\u968F\u673A",
+  "True random": "\u771F\u968F\u673A",
+  "Random sound": "\u968F\u673A\u97F3\u6548",
+  "Play a dice sound when drawing a random memo.": "\u62BD\u53D6\u968F\u673A memo \u65F6\u64AD\u653E\u9AB0\u5B50\u97F3\u6548\u3002",
+  "Task & switch sounds": "\u4EFB\u52A1\u4E0E\u5207\u6362\u97F3\u6548",
+  "Play sounds when checking tasks and switching between list and task mode.": "\u4EFB\u52A1\u52FE\u9009/\u53D6\u6D88\u52FE\u9009\u4E0E\u300C\u5217\u8868/\u4EFB\u52A1\u300D\u5207\u6362\u65F6\u64AD\u653E\u97F3\u6548\u3002",
+  "Task sound volume": "\u4EFB\u52A1\u97F3\u6548\u97F3\u91CF",
+  "Volume of the task check and uncheck sounds.": "\u52FE\u9009/\u53D6\u6D88\u52FE\u9009\u4EFB\u52A1\u65F6\u7684\u97F3\u6548\u97F3\u91CF\u3002",
+  "Switch sound volume": "\u5207\u6362\u97F3\u6548\u97F3\u91CF",
+  "Volume of the sound when switching between list and task mode.": "\u300C\u5217\u8868/\u4EFB\u52A1\u300D\u5207\u6362\u65F6\u7684\u97F3\u6548\u97F3\u91CF\u3002",
+  AND: "\u5E76\u4E14",
+  OR: "\u6216\u8005",
+  Calendar: "\u65E5\u5386",
+  "Display in": "\u663E\u793A\u4F4D\u7F6E",
+  Sidebar: "\u4FA7\u680F",
+  "No quick filters yet": "\u6682\u65E0\u5FEB\u901F\u7B5B\u9009",
+  "Has references": "\u6709\u5F15\u7528",
+  "Has images": "\u6709\u56FE\u7247",
+  "Has links": "\u6709\u94FE\u63A5",
+  "Has wiki links": "\u6709\u53CC\u94FE",
+  "No tags": "\u65E0\u6807\u7B7E",
+  "Open tasks": "\u672A\u5B8C\u6210\u4EFB\u52A1",
+  "Done tasks": "\u5DF2\u5B8C\u6210\u4EFB\u52A1",
+  "Date range": "\u533A\u95F4",
+  Today: "\u4ECA\u5929",
+  "Last 7 days": "\u6700\u8FD1 7 \u5929",
+  "This month": "\u672C\u6708",
+  "Filter this month": "\u7B5B\u9009\u6574\u6708",
+  "Filter this year": "\u7B5B\u9009\u6574\u5E74",
   TYPE: "\u7C7B\u578B",
   LINKED: "\u94FE\u63A5",
+  SORT_DESC: "\u5012\u5E8F",
+  SORT_ASC: "\u6B63\u5E8F",
   "NO TAGS": "\u65E0\u6807\u7B7E",
   "HAS LINKS": "\u6709\u8D85\u94FE\u63A5",
   "HAS IMAGES": "\u6709\u56FE\u7247",
@@ -2964,11 +3052,11 @@ var zhCN = {
   IS: "\u662F",
   ISNOT: "\u4E0D\u662F",
   SELECT: "\u9009\u62E9",
-  "ADD FILTER TERMS": "\u6DFB\u52A0\u68C0\u7D22\u6761\u4EF6",
-  FILTER: "\u68C0\u7D22\u5668",
+  "ADD FILTER TERMS": "\u6DFB\u52A0\u7B5B\u9009\u6761\u4EF6",
+  FILTER: "\u7B5B\u9009\u6761\u4EF6",
   TITLE: "\u6807\u9898",
-  "CREATE QUERY": "\u521B\u5EFA\u68C0\u7D22\u5F0F",
-  "EDIT QUERY": "\u7F16\u8F91\u68C0\u7D22\u5F0F",
+  "CREATE QUERY": "\u65B0\u5EFA\u7B5B\u9009",
+  "EDIT QUERY": "\u7F16\u8F91\u7B5B\u9009",
   MATCH: "\u5339\u914D",
   TIMES: "\u6B21",
   "Share Memo Image": "\u5206\u4EAB Memo \u56FE\u7247",
@@ -2976,8 +3064,6 @@ var zhCN = {
   "Image is generating...": "\u56FE\u7247\u6B63\u5728\u751F\u6210\u4E2D...",
   "Image is loading...": "\u56FE\u7247\u6B63\u5728\u52A0\u8F7D\u4E2D...",
   "\u{1F61F} Cannot load image, image link maybe broken": "\u{1F61F} \u65E0\u6CD5\u52A0\u8F7D\u56FE\u7247\uFF0C\u56FE\u7247\u94FE\u63A5\u4E5F\u8BB8\u4E0D\u5B58\u5728",
-  "Loading...": "\u52AA\u529B\u52A0\u8F7D\u4E2D...",
-  "Daily Memos": "\u6BCF\u65E5 Memos",
   "CANCEL EDIT": "\u53D6\u6D88\u7F16\u8F91",
   "Write to date": "\u8BBE\u7F6E\u5199\u5165\u65E5\u671F",
   "Write on": "\u5199\u5165",
@@ -3149,11 +3235,11 @@ const localeMap = {
   "zh-tw": zhTW
 };
 const locale = localeMap[require$$0.moment.locale()];
-function t$2(str) {
+function t$1(str) {
   return locale && locale[str] || en[str] || str;
 }
 function tf$1(str, vars) {
-  const template = t$2(str);
+  const template = t$1(str);
   return typeof template === "string" ? template.replace(/\{(\w+)\}/g, (_, k) => {
     var _a;
     return String((_a = vars[k]) != null ? _a : "");
@@ -3260,7 +3346,7 @@ async function getMemosFromDailyNote(dailyNote, allMemos, onLegacyCount) {
   }
   const { vault } = appStore.getState().dailyNotesState.app;
   let fileContents = await vault.read(dailyNote);
-  let fileLines = getAllLinesFromFile$5(fileContents);
+  let fileLines = getAllLinesFromFile(fileContents);
   const baseDate = getDateFromFile_1(dailyNote, "day");
   parseMemosFromNote(fileLines, dailyNote, allMemos, baseDate, onLegacyCount);
   return allMemos;
@@ -3389,7 +3475,7 @@ async function getMemos(onBatch) {
   const { vault } = appStore.getState().dailyNotesState.app;
   const folder = getDailyNotePath();
   if (folder === "" || folder === void 0) {
-    new require$$0.Notice(t$2("Please check your daily note plugin OR periodic notes plugin settings"));
+    new require$$0.Notice(t$1("Please check your daily note plugin OR periodic notes plugin settings"));
     return memos;
   }
   const dailyNotesFolder = vault.getAbstractFileByPath(require$$0.normalizePath(folder));
@@ -3412,7 +3498,7 @@ async function getMemos(onBatch) {
   }
   return memos;
 }
-const getAllLinesFromFile$5 = (cache) => cache.split(/\r?\n/);
+const getAllLinesFromFile = (cache) => cache.split(/\r?\n/);
 class MemoService {
   constructor() {
     this.initialized = false;
@@ -3488,7 +3574,7 @@ class MemoService {
       }
       if (cleaned > 0) {
         new require$$0.Notice(
-          t$2("Auto-cleaned {N} expired memos from the recycle bin").replace("{N}", String(cleaned)),
+          t$1("Auto-cleaned {N} expired memos from the recycle bin").replace("{N}", String(cleaned)),
           8e3
         );
       }
@@ -3893,309 +3979,201 @@ class GlobalStateService {
   }
 }
 const globalStateService = new GlobalStateService();
-const findQuery = async () => {
-  const { metadataCache, vault } = appStore.getState().dailyNotesState.app;
-  const queryList2 = [];
-  const filePath = getDailyNotePath();
-  const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-  const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-  if (queryFile instanceof require$$0.TFile) {
-    const fileContents = await vault.read(queryFile);
-    const fileLines = getAllLinesFromFile$4(fileContents);
-    if (fileLines && fileLines.length != 0) {
-      for (let i = 0; i < fileLines.length; i++) {
-        if (fileLines[i] === "")
-          continue;
-        const createdDateString = getCreatedDateFromLine(fileLines[i]);
-        const createdDate = require$$0.moment(createdDateString, "YYYYMMDDHHmmss").format("YYYY/MM/DD HH:mm:ss");
-        const updatedDate = createdDate;
-        const id2 = createdDateString + getIDFromLine$1(fileLines[i]);
-        const querystring = getStringFromLine(fileLines[i]);
-        const title = getTitleFromLine(fileLines[i]);
-        let pinnedDate;
-        if (/^(.+)pinnedAt(.+)$/.test(fileLines[i])) {
-          pinnedDate = require$$0.moment(getPinnedDateFromLine$1(fileLines[i]), "YYYYMMDDHHmmss");
-          queryList2.push({
-            createdAt: createdDate,
-            id: id2,
-            pinnedAt: pinnedDate.format("YYYY/MM/DD HH:mm:ss"),
-            querystring,
-            title,
-            updatedAt: updatedDate,
-            userId: ""
-          });
-        } else if (/^(.+)\[\](.+)?$/.test(fileLines[i])) {
-          queryList2.push({
-            createdAt: createdDate,
-            id: id2,
-            pinnedAt: "",
-            querystring: "",
-            title,
-            updatedAt: updatedDate,
-            userId: ""
-          });
-        } else {
-          queryList2.push({
-            createdAt: createdDate,
-            id: id2,
-            pinnedAt: "",
-            querystring,
-            title,
-            updatedAt: updatedDate,
-            userId: ""
-          });
-        }
-      }
-    }
+const PLUGIN_ID = "rememo";
+const FILTERS_JSON_NAME = "filters.json";
+const LEGACY_QUERY_JSON_NAME = "query.json";
+const PRESETS_VERSION = 2;
+const nowString = () => require$$0.moment().format("YYYY/MM/DD HH:mm:ss");
+const getPluginDir = (app2) => {
+  var _a, _b, _c;
+  const plugins = app2.plugins;
+  const dir = (_c = (_b = (_a = plugins == null ? void 0 : plugins.plugins) == null ? void 0 : _a[PLUGIN_ID]) == null ? void 0 : _b.manifest) == null ? void 0 : _c.dir;
+  return dir ? require$$0.normalizePath(dir) : require$$0.normalizePath(`${app2.vault.configDir}/plugins/obsidian-rememo`);
+};
+const getFiltersJsonPath = (app2) => require$$0.normalizePath(`${getPluginDir(app2)}/${FILTERS_JSON_NAME}`);
+const getLegacyQueryJsonPath = (app2) => require$$0.normalizePath(`${getPluginDir(app2)}/${LEGACY_QUERY_JSON_NAME}`);
+const sanitize = (raw) => {
+  if (!Array.isArray(raw))
+    return [];
+  return raw.filter((q2) => {
+    return !!q2 && typeof q2 === "object" && typeof q2.id === "string" && typeof q2.title === "string" && typeof q2.querystring === "string";
+  });
+};
+const readJsonState = async (app2) => {
+  const adapter = app2.vault.adapter;
+  const path = getFiltersJsonPath(app2);
+  const legacyPath = getLegacyQueryJsonPath(app2);
+  let readPath = path;
+  if (!await adapter.exists(path)) {
+    if (!await adapter.exists(legacyPath))
+      return null;
+    readPath = legacyPath;
   }
-  return queryList2;
-};
-const getAllLinesFromFile$4 = (cache) => cache.split(/\r?\n/);
-const getCreatedDateFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})/.exec(line)) == null ? void 0 : _a[1];
-};
-const getIDFromLine$1 = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s/.exec(line)) == null ? void 0 : _a[2];
-};
-const getStringFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)?\])/.exec(line)) == null ? void 0 : _a[4];
-};
-const getTitleFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)\])/.exec(line)) == null ? void 0 : _a[3];
-};
-const getPinnedDateFromLine$1 = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)\])\s(pinnedAt: (\d{14}))/.exec(line)) == null ? void 0 : _a[7];
-};
-async function deleteQueryForever(queryID) {
-  const { vault, metadataCache } = appStore.getState().dailyNotesState.app;
-  if (/\d{14,}/.test(queryID)) {
-    const filePath = getDailyNotePath();
-    const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-    const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-    if (queryFile instanceof require$$0.TFile) {
-      let fileContents = await vault.read(queryFile);
-      let fileLines = getAllLinesFromFile$3(fileContents);
-      if (fileLines.length === 0) {
-        return;
-      } else {
-        const lineNum = parseInt(queryID.slice(14));
-        const line = fileLines[lineNum - 1];
-        if (/^\d{14,}(.+)$/.test(line)) {
-          const newFileContent = fileContents.replace(line, "");
-          await vault.modify(queryFile, newFileContent);
-        }
-      }
-    }
-  }
-}
-const getAllLinesFromFile$3 = (cache) => cache.split(/\r?\n/);
-const createObsidianQuery = async (title, querystring) => {
-  const { metadataCache, vault } = appStore.getState().dailyNotesState.app;
-  const filePath = getDailyNotePath();
-  const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-  const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-  if (queryFile instanceof require$$0.TFile) {
-    const fileContents = await vault.read(queryFile);
-    const fileLines = getAllLinesFromFile$2(fileContents);
-    const date = require$$0.moment();
-    const createdDate = date.format("YYYY/MM/DD HH:mm:ss");
-    const updatedDate = createdDate;
-    let lineNum;
-    if (fileLines.length === 1 && fileLines[0] === "") {
-      lineNum = 1;
-    } else {
-      lineNum = fileLines.length + 1;
-    }
-    const id2 = date.format("YYYYMMDDHHmmss") + lineNum;
-    await createQueryInFile(queryFile, fileContents, id2, title, querystring);
-    return [
-      {
-        createdAt: createdDate,
-        id: id2,
-        pinnedAt: "",
-        querystring,
-        title,
-        updatedAt: updatedDate,
-        userId: ""
-      }
-    ];
-  } else {
-    const queryFilePath = require$$0.normalizePath(absolutePath);
-    const file = await createQueryFile(queryFilePath);
-    const fileContents = await vault.read(file);
-    const date = require$$0.moment();
-    const createdDate = date.format("YYYY/MM/DD HH:mm:ss");
-    const updatedDate = createdDate;
-    const id2 = date.format("YYYYMMDDHHmmss") + 1;
-    await createQueryInFile(file, fileContents, id2, title, querystring);
-    return [
-      {
-        createdAt: createdDate,
-        id: id2,
-        pinnedAt: "",
-        querystring,
-        title,
-        updatedAt: updatedDate,
-        userId: ""
-      }
-    ];
-  }
-};
-const createQueryInFile = async (file, fileContent, id2, title, queryString) => {
-  const { vault } = appStore.getState().dailyNotesState.app;
-  let newContent;
-  if (fileContent === "") {
-    newContent = id2 + " " + title + " " + queryString;
-  } else {
-    newContent = fileContent + "\n" + id2 + " " + title + " " + queryString;
-  }
-  await vault.modify(file, newContent);
-  return true;
-};
-const createQueryFile = async (path) => {
-  const { vault } = appStore.getState().dailyNotesState.app;
   try {
-    const createdFile = await vault.create(path, "");
-    return createdFile;
-  } catch (err) {
-    console.error(`Failed to create file: '${path}'`, err);
-    new require$$0.Notice(t("Unable to create new file."));
-  }
-};
-const getAllLinesFromFile$2 = (cache) => cache.split(/\r?\n/);
-const updateObsidianQuery = async (queryId, title, queryString) => {
-  const { metadataCache, vault } = appStore.getState().dailyNotesState.app;
-  const filePath = getDailyNotePath();
-  const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-  const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-  if (queryFile instanceof require$$0.TFile) {
-    const fileContents = await vault.read(queryFile);
-    const fileLines = getAllLinesFromFile$1(fileContents);
-    let lineID;
-    if (/^\d{1,3}$/.test(queryId)) {
-      lineID = queryId;
+    const raw = await adapter.read(readPath);
+    const parsed = JSON.parse(raw);
+    let state;
+    if (Array.isArray(parsed)) {
+      state = { version: 1, queries: sanitize(parsed) };
+    } else if (parsed && typeof parsed === "object") {
+      const obj = parsed;
+      state = {
+        version: typeof obj.version === "number" ? obj.version : 1,
+        queries: sanitize(obj.queries)
+      };
     } else {
-      lineID = getIDFromLine(queryId);
+      state = { version: 0, queries: [] };
     }
-    const lineNum = parseInt(lineID) - 1;
-    if (fileLines && fileLines.length != 0) {
-      const oldContent = fileLines[lineNum];
-      const date = require$$0.moment();
-      const updatedDateString = date.format("YYYYMMDDHHmmss");
-      const updatedDate = date.format("YYYY/MM/DD HH:mm:ss");
-      const newLineNum = lineNum + 1;
-      const id2 = updatedDateString + newLineNum;
-      if (/^(.+)pinnedAt(.+)$/.test(oldContent)) {
-        const pinnedString = getPinnedStringFromLine(oldContent);
-        const pinnedDateString = getPinnedDateFromLine(oldContent);
-        const newContent = id2 + " " + title + " " + queryString + " " + pinnedString;
-        const pinnedAtDate = require$$0.moment(pinnedDateString, "YYYYMMDDHHmmss").format("YYYY/MM/DD HH:mm:ss");
-        const newFileContents = fileContents.replace(oldContent, newContent);
-        await vault.modify(queryFile, newFileContents);
-        return [
-          {
-            createdAt: updatedDate,
-            id: id2,
-            pinnedAt: pinnedAtDate,
-            querystring: queryString,
-            title,
-            updatedAt: updatedDate,
-            userId: ""
-          }
-        ];
-      } else {
-        const newContent = id2 + " " + title + " " + queryString;
-        const newFileContents = fileContents.replace(oldContent, newContent);
-        await vault.modify(queryFile, newFileContents);
-        return [
-          {
-            createdAt: updatedDate,
-            id: id2,
-            pinnedAt: "",
-            querystring: queryString,
-            title,
-            updatedAt: updatedDate,
-            userId: ""
-          }
-        ];
+    if (readPath === legacyPath) {
+      try {
+        await adapter.write(path, raw);
+        await adapter.remove(legacyPath);
+      } catch (migrationError) {
+        console.error("[rememo] failed to migrate query.json \u2192 filters.json", migrationError);
       }
     }
+    return state;
+  } catch (e) {
+    console.error("[rememo] failed to read filters.json", e);
+    return { version: 0, queries: [] };
   }
 };
-const getAllLinesFromFile$1 = (cache) => cache.split(/\r?\n/);
-const getIDFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})/.exec(line)) == null ? void 0 : _a[2];
+const readQueries = async (app2) => {
+  var _a, _b;
+  return (_b = (_a = await readJsonState(app2)) == null ? void 0 : _a.queries) != null ? _b : [];
 };
-const getPinnedStringFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)\])\s(pinnedAt: (\d{14})\d+)/.exec(line)) == null ? void 0 : _a[6];
+const writeQueries = async (app2, queries) => {
+  const state = { version: PRESETS_VERSION, queries };
+  await app2.vault.adapter.write(getFiltersJsonPath(app2), JSON.stringify(state, null, 2));
 };
-const getPinnedDateFromLine = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)\])\s(pinnedAt: (\d{14})\d+)/.exec(line)) == null ? void 0 : _a[7];
+const parseLegacyLine = (line) => {
+  const m2 = /^(\d{14})(\d+)\s(.+)\s(\[[\s\S]*\])(?:\spinnedAt:\s(\d{14,}))?\s*$/.exec(line.trim());
+  if (!m2)
+    return null;
+  const [, dateStr, idTail, title, querystring, pinnedRaw] = m2;
+  const createdAt = require$$0.moment(dateStr, "YYYYMMDDHHmmss").format("YYYY/MM/DD HH:mm:ss");
+  return {
+    id: dateStr + idTail,
+    title: title.trim(),
+    querystring,
+    pinnedAt: pinnedRaw ? require$$0.moment(pinnedRaw.slice(0, 14), "YYYYMMDDHHmmss").format("YYYY/MM/DD HH:mm:ss") : "",
+    createdAt,
+    updatedAt: createdAt,
+    showIn: "sidebar"
+  };
 };
-const pinQueryInFile = async (queryID) => {
-  const { metadataCache, vault } = appStore.getState().dailyNotesState.app;
-  if (/\d{14,}/.test(queryID)) {
-    const filePath = getDailyNotePath();
-    const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-    const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-    if (!(queryFile instanceof require$$0.TFile)) {
-      return;
+const readLegacyQueries = async (app2) => {
+  const folder = getDailyNotePath();
+  if (!folder)
+    return [];
+  const path = require$$0.normalizePath(`${folder}/${QUERY_FILE_NAME}.md`);
+  const adapter = app2.vault.adapter;
+  if (!await adapter.exists(path))
+    return [];
+  try {
+    const raw = await adapter.read(path);
+    return raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map(parseLegacyLine).filter((q2) => q2 !== null);
+  } catch (e) {
+    console.error("[rememo] failed to migrate legacy query.md", e);
+    return [];
+  }
+};
+const basePreset = (id2, title, querystring) => ({
+  id: id2,
+  title,
+  querystring,
+  pinnedAt: "",
+  createdAt: nowString(),
+  updatedAt: nowString(),
+  showIn: "quick"
+});
+const preset = (id2, title, typeValue) => basePreset(
+  id2,
+  title,
+  JSON.stringify([{ type: "TYPE", value: { operator: "IS", value: typeValue }, relation: "AND" }])
+);
+const datePreset = (id2, title, operator) => basePreset(id2, title, JSON.stringify([{ type: "DATE", value: { operator, value: "" }, relation: "AND" }]));
+const buildPresets = () => [
+  preset("q-preset-references", t$1("Has references"), "CONNECTED"),
+  preset("q-preset-images", t$1("Has images"), "IMAGED"),
+  preset("q-preset-links", t$1("Has links"), "LINKED"),
+  preset("q-preset-wikilinks", t$1("Has wiki links"), "WIKI_LINKED"),
+  preset("q-preset-untagged", t$1("No tags"), "NOT_TAGGED"),
+  preset("q-preset-open-tasks", t$1("Open tasks"), "TASK_TODO"),
+  datePreset("q-preset-last-7", t$1("Last 7 days"), "LAST_7")
+];
+const loadQueries = async (app2) => {
+  const state = await readJsonState(app2);
+  if (state === null) {
+    const migrated = await readLegacyQueries(app2);
+    const presets = buildPresets().filter((p2) => !migrated.some((q2) => q2.id === p2.id));
+    const queries = [...presets, ...migrated];
+    await writeQueries(app2, queries);
+    return queries;
+  }
+  if (state.version < PRESETS_VERSION) {
+    const missing = buildPresets().filter((p2) => !state.queries.some((q2) => q2.id === p2.id));
+    if (missing.length > 0) {
+      const queries = [...missing, ...state.queries];
+      await writeQueries(app2, queries);
+      return queries;
     }
-    const fileContents = await vault.read(queryFile);
-    const fileLines = getAllLinesFromFile(fileContents);
-    const date = require$$0.moment();
-    const originalLineNum = parseInt(queryID.slice(14));
-    const originalContent = fileLines[originalLineNum - 1];
-    const pinnedAtDate = date.format("YYYY/MM/DD HH:mm:ss");
-    let lineNum;
-    if (fileLines.length === 1 && fileLines[0] === "") {
-      lineNum = 1;
-    } else {
-      lineNum = fileLines.length + 1;
-    }
-    const pinnedAtDateID = date.format("YYYYMMDDHHmmss") + lineNum;
-    const newQuery = originalContent + " pinnedAt: " + pinnedAtDateID;
-    const newContent = fileContents.replace(originalContent, newQuery);
-    await vault.modify(queryFile, newContent);
-    return pinnedAtDate;
+    await writeQueries(app2, state.queries);
   }
+  return state.queries;
 };
-const unpinQueryInFile = async (queryID) => {
-  const { metadataCache, vault } = appStore.getState().dailyNotesState.app;
-  const filePath = getDailyNotePath();
-  const absolutePath = filePath + "/" + QUERY_FILE_NAME + ".md";
-  const queryFile = metadataCache.getFirstLinkpathDest("", absolutePath);
-  if (!(queryFile instanceof require$$0.TFile)) {
-    return;
-  }
-  const fileContents = await vault.read(queryFile);
-  const fileLines = getAllLinesFromFile(fileContents);
-  const originalLineNum = parseInt(queryID.slice(14));
-  const originalContent = fileLines[originalLineNum - 1];
-  const pinnedAtString = extractPinnedAtfromText(originalContent);
-  const newFileContents = fileContents.replace(pinnedAtString, "");
-  await vault.modify(queryFile, newFileContents);
-  return;
+const addQuery = async (app2, title, querystring, showIn, random = false) => {
+  const queries = await readQueries(app2);
+  const now = nowString();
+  const query = {
+    id: require$$0.moment().format("YYYYMMDDHHmmss") + String(queries.length + 1),
+    title,
+    querystring,
+    pinnedAt: "",
+    createdAt: now,
+    updatedAt: now,
+    showIn,
+    random
+  };
+  await writeQueries(app2, [...queries, query]);
+  return query;
 };
-const getAllLinesFromFile = (cache) => cache.split(/\r?\n/);
-const extractPinnedAtfromText = (line) => {
-  var _a;
-  return (_a = /^(\d{14})(\d{1,})\s(.+)\s(\[(.+)\])(\spinnedAt: (\d{14,}))$/.exec(line)) == null ? void 0 : _a[6];
+const updateQuery = async (app2, id2, patch) => {
+  const queries = await readQueries(app2);
+  const index = queries.findIndex((q2) => q2.id === id2);
+  if (index < 0)
+    throw new Error("Query not found");
+  const updated = { ...queries[index], ...patch, updatedAt: nowString() };
+  queries[index] = updated;
+  await writeQueries(app2, queries);
+  return updated;
+};
+const setQueryPinned = async (app2, id2, pinned) => {
+  const queries = await readQueries(app2);
+  const index = queries.findIndex((q2) => q2.id === id2);
+  if (index < 0)
+    return "";
+  const pinnedAt = pinned ? nowString() : "";
+  queries[index] = { ...queries[index], pinnedAt };
+  await writeQueries(app2, queries);
+  return pinnedAt;
+};
+const deleteQuery = async (app2, id2) => {
+  const queries = await readQueries(app2);
+  await writeQueries(
+    app2,
+    queries.filter((q2) => q2.id !== id2)
+  );
 };
 class QueryService {
   getState() {
     return appStore.getState().queryState;
   }
+  get app() {
+    return appStore.getState().dailyNotesState.app;
+  }
   async getMyAllQueries() {
-    const data = await findQuery();
+    const data = await loadQueries(this.app);
     appStore.dispatch({
       type: "SET_QUERIES",
       payload: {
@@ -4228,7 +4206,7 @@ class QueryService {
     });
   }
   async deleteQuery(queryId) {
-    await deleteQueryForever(queryId);
+    await deleteQuery(this.app, queryId);
     appStore.dispatch({
       type: "DELETE_QUERY_BY_ID",
       payload: {
@@ -4236,19 +4214,17 @@ class QueryService {
       }
     });
   }
-  async createQuery(title, querystring) {
-    const data = await createObsidianQuery(title, querystring);
-    return data;
+  async createQuery(title, querystring, showIn = "sidebar", random = false) {
+    return addQuery(this.app, title, querystring, showIn, random);
   }
-  async updateQuery(queryId, title, querystring) {
-    const data = await updateObsidianQuery(queryId, title, querystring);
-    return data;
+  async updateQuery(queryId, title, querystring, showIn, random) {
+    return updateQuery(this.app, queryId, { title, querystring, showIn, random });
   }
   async pinQuery(queryId) {
-    await pinQueryInFile(queryId);
+    return setQueryPinned(this.app, queryId, true);
   }
   async unpinQuery(queryId) {
-    await unpinQueryInFile(queryId);
+    return setQueryPinned(this.app, queryId, false);
   }
 }
 const queryService = new QueryService();
@@ -4352,12 +4328,12 @@ function targetOf(settings) {
 }
 let cachedKey = "";
 let cachedBlobUrl = "";
-let cachedAudio = null;
+let cachedAudio$1 = null;
 let warnedKey = "";
-async function ensureAudio(target) {
+async function ensureAudio$1(target) {
   var _a, _b, _c;
-  if (cachedKey === target.key && cachedAudio)
-    return cachedAudio;
+  if (cachedKey === target.key && cachedAudio$1)
+    return cachedAudio$1;
   let url = (_a = target.uri) != null ? _a : "";
   if (!url && target.vaultPath) {
     const { app: app2 } = dailyNotesService.getState();
@@ -4375,14 +4351,14 @@ async function ensureAudio(target) {
   audio.preload = "auto";
   audio.load();
   cachedKey = target.key;
-  cachedAudio = audio;
+  cachedAudio$1 = audio;
   return audio;
 }
 function preloadSendSound(settings) {
   const target = targetOf(settings);
   if (!target)
     return;
-  void ensureAudio(target).catch((error) => {
+  void ensureAudio$1(target).catch((error) => {
     console.error("[rememo] send sound preload failed:", target.key, error);
   });
 }
@@ -4391,7 +4367,7 @@ async function playSendSound(settings, options) {
   if (!target)
     return false;
   try {
-    const audio = await ensureAudio(target);
+    const audio = await ensureAudio$1(target);
     const volume = settings.SendSoundVolume;
     audio.volume = Math.max(0, Math.min(1, (typeof volume === "number" ? volume : 100) / 100));
     if (audio.readyState > 0)
@@ -4400,7 +4376,7 @@ async function playSendSound(settings, options) {
     return true;
   } catch (error) {
     if ((options == null ? void 0 : options.manual) || warnedKey !== target.key) {
-      new require$$0.Notice(t$2("Failed to play the sound: ") + errorMessage(error), 8e3);
+      new require$$0.Notice(t$1("Failed to play the sound: ") + errorMessage(error), 8e3);
       warnedKey = target.key;
     }
     console.error("[rememo] send sound failed:", target.key, error);
@@ -4423,6 +4399,12 @@ const DEFAULT_SETTINGS = {
   FocusOnEditor: true,
   HideDoneTasks: false,
   HideRefMemosInList: true,
+  RandomMode: "shuffle",
+  RandomSound: true,
+  RandomSoundVolume: 25,
+  UiSound: true,
+  TaskSoundVolume: 25,
+  ModeSoundVolume: 25,
   EnableRecycleBin: true,
   RecycleBinRetention: "never",
   TagListView: "flat",
@@ -4469,9 +4451,9 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
     await this.plugin.loadSettings();
     const { containerEl } = this;
     this.containerEl.empty();
-    new require$$0.Setting(containerEl).setName(t$2("Memo")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Memo heading")).setDesc(
-      t$2(
+    new require$$0.Setting(containerEl).setName(t$1("Memo")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Memo heading")).setDesc(
+      t$1(
         "New memos are written below this heading, and only entries below it are read. If the heading is missing, it will be created automatically. Default: ## Memo"
       )
     ).addText(
@@ -4480,15 +4462,15 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Default prefix")).setDesc(t$2("Set the default prefix when create memo, 'List' by default.")).addDropdown(async (d) => {
-      d.addOption("List", t$2("List"));
-      d.addOption("Task", t$2("Task"));
+    new require$$0.Setting(containerEl).setName(t$1("Default prefix")).setDesc(t$1("Set the default prefix when create memo, 'List' by default.")).addDropdown(async (d) => {
+      d.addOption("List", t$1("List"));
+      d.addOption("Task", t$1("Task"));
       d.setValue(this.plugin.settings.DefaultPrefix).onChange(async (value) => {
         this.plugin.settings.DefaultPrefix = value;
         this.applySettingsUpdate();
       });
     });
-    new require$$0.Setting(containerEl).setName(t$2("Time display format")).setDesc(t$2("Time display format description")).addDropdown(async (d) => {
+    new require$$0.Setting(containerEl).setName(t$1("Time display format")).setDesc(t$1("Time display format description")).addDropdown(async (d) => {
       for (const opt of TIME_FORMAT_OPTIONS)
         d.addOption(opt.value, opt.label);
       d.setValue(this.plugin.settings.TimeFormat).onChange(async (value) => {
@@ -4496,8 +4478,8 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       });
     });
-    new require$$0.Setting(containerEl).setName(t$2("Content font size")).setDesc(t$2("Font size of memo content inside Rememo only. Does not affect your notes.")).addDropdown(async (d) => {
-      d.addOption("", t$2("Follow Obsidian"));
+    new require$$0.Setting(containerEl).setName(t$1("Content font size")).setDesc(t$1("Font size of memo content inside Rememo only. Does not affect your notes.")).addDropdown(async (d) => {
+      d.addOption("", t$1("Follow Obsidian"));
       for (const size of ["14", "15", "16", "17", "18", "20"]) {
         d.addOption(size, `${size}px`);
       }
@@ -4506,16 +4488,16 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       });
     });
-    new require$$0.Setting(containerEl).setName(t$2("Send memo by Enter key")).setDesc(t$2("When enabled, pressing Enter sends the memo and Ctrl/Cmd+Enter inserts a new line. Off by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Send memo by Enter key")).setDesc(t$1("When enabled, pressing Enter sends the memo and Ctrl/Cmd+Enter inserts a new line. Off by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.EnterToSend).onChange(async (value) => {
         this.plugin.settings.EnterToSend = value;
         this.applySettingsUpdate();
       })
     );
-    const sendSoundRow = new require$$0.Setting(containerEl).setName(t$2("Send sound")).setDesc(t$2("Play a sound when a new memo is sent. Choose the bundled sound or your own audio file.")).addDropdown((d) => {
-      d.addOption("builtin", t$2("Built-in (card deal)"));
-      d.addOption("custom", t$2("Custom path"));
-      d.addOption("none", t$2("Not played"));
+    const sendSoundRow = new require$$0.Setting(containerEl).setName(t$1("Send sound")).setDesc(t$1("Play a sound when a new memo is sent. Choose the bundled sound or your own audio file.")).addDropdown((d) => {
+      d.addOption("builtin", t$1("Built-in (card deal)"));
+      d.addOption("custom", t$1("Custom path"));
+      d.addOption("none", t$1("Not played"));
       d.setValue(this.plugin.settings.SendSoundSource).onChange(
         async (value) => {
           this.plugin.settings.SendSoundSource = value;
@@ -4533,7 +4515,7 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
       );
     }
     if (this.plugin.settings.SendSoundSource === "custom") {
-      new require$$0.Setting(containerEl).setName(t$2("Sound file path")).setDesc(t$2("Enter a vault-relative path (e.g. assets/send.mp3).")).addText((text) => {
+      new require$$0.Setting(containerEl).setName(t$1("Sound file path")).setDesc(t$1("Enter a vault-relative path (e.g. assets/send.mp3).")).addText((text) => {
         text.setPlaceholder("assets/send.mp3").setValue(this.plugin.settings.SendSoundPath).onChange(async (value) => {
           this.plugin.settings.SendSoundPath = value;
           this.applySettingsUpdate();
@@ -4544,21 +4526,21 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
           this.applySettingsUpdate();
         });
       }).addExtraButton(
-        (button) => button.setIcon("play").setTooltip(t$2("Preview")).onClick(async () => {
+        (button) => button.setIcon("play").setTooltip(t$1("Preview")).onClick(async () => {
           await playSendSound(this.plugin.settings, { manual: true });
         })
       );
     }
-    new require$$0.Setting(containerEl).setName(t$2("Focus on editor when open memos")).setDesc(t$2("Focus on editor when open memos. Focus by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Focus on editor when open memos")).setDesc(t$1("Focus on editor when open memos. Focus by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.FocusOnEditor).onChange(async (value) => {
         this.plugin.settings.FocusOnEditor = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("List & Sidebar")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Tag position")).setDesc(t$2("Show tags at the bottom of the card, or keep them where they appear in the text.")).addDropdown((d) => {
-      d.addOption("bottom", t$2("Bottom"));
-      d.addOption("inline", t$2("In place"));
+    new require$$0.Setting(containerEl).setName(t$1("List & Sidebar")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Tag position")).setDesc(t$1("Show tags at the bottom of the card, or keep them where they appear in the text.")).addDropdown((d) => {
+      d.addOption("bottom", t$1("Bottom"));
+      d.addOption("inline", t$1("In place"));
       d.setValue(this.plugin.settings.TagRenderPosition).onChange(
         async (value) => {
           this.plugin.settings.TagRenderPosition = value;
@@ -4566,14 +4548,14 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         }
       );
     });
-    new require$$0.Setting(containerEl).setName(t$2("Hide done tasks in Memo list")).setDesc(t$2("Hide all done tasks in Memo list. Show done tasks by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Hide done tasks in Memo list")).setDesc(t$1("Hide all done tasks in Memo list. Show done tasks by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.HideDoneTasks).onChange(async (value) => {
         this.plugin.settings.HideDoneTasks = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Hide Memos With References In List")).setDesc(
-      t$2(
+    new require$$0.Setting(containerEl).setName(t$1("Hide Memos With References In List")).setDesc(
+      t$1(
         "Hide referenced memos in the main list (they are shown under the memo they reference). They still appear when searching/filtering. True by default."
       )
     ).addToggle(
@@ -4582,29 +4564,70 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Show Heat Map")).setDesc(t$2("Whether to show the usage heat map in the sidebar. True by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Random mode")).setDesc(
+      t$1(
+        "Shuffle draws without repeats until the pool is exhausted, then reshuffles. True random may repeat the same memo."
+      )
+    ).addDropdown((d) => {
+      d.addOption("shuffle", t$1("Shuffle"));
+      d.addOption("random", t$1("True random"));
+      d.setValue(this.plugin.settings.RandomMode).onChange(async (value) => {
+        this.plugin.settings.RandomMode = value;
+        this.applySettingsUpdate();
+      });
+    });
+    new require$$0.Setting(containerEl).setName(t$1("Random sound")).setDesc(t$1("Play a dice sound when drawing a random memo.")).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.RandomSound).onChange(async (value) => {
+        this.plugin.settings.RandomSound = value;
+        this.applySettingsUpdate();
+      })
+    ).addSlider(
+      (slider) => slider.setLimits(0, 100, 5).setValue(this.plugin.settings.RandomSoundVolume).setDynamicTooltip().onChange(async (value) => {
+        this.plugin.settings.RandomSoundVolume = value;
+        this.applySettingsUpdate();
+      })
+    );
+    new require$$0.Setting(containerEl).setName(t$1("Task & switch sounds")).setDesc(t$1("Play sounds when checking tasks and switching between list and task mode.")).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.UiSound).onChange(async (value) => {
+        this.plugin.settings.UiSound = value;
+        this.applySettingsUpdate();
+      })
+    );
+    new require$$0.Setting(containerEl).setName(t$1("Task sound volume")).setDesc(t$1("Volume of the task check and uncheck sounds.")).addSlider(
+      (slider) => slider.setLimits(0, 100, 5).setValue(this.plugin.settings.TaskSoundVolume).setDynamicTooltip().onChange(async (value) => {
+        this.plugin.settings.TaskSoundVolume = value;
+        this.applySettingsUpdate();
+      })
+    );
+    new require$$0.Setting(containerEl).setName(t$1("Switch sound volume")).setDesc(t$1("Volume of the sound when switching between list and task mode.")).addSlider(
+      (slider) => slider.setLimits(0, 100, 5).setValue(this.plugin.settings.ModeSoundVolume).setDynamicTooltip().onChange(async (value) => {
+        this.plugin.settings.ModeSoundVolume = value;
+        this.applySettingsUpdate();
+      })
+    );
+    new require$$0.Setting(containerEl).setName(t$1("Show Heat Map")).setDesc(t$1("Whether to show the usage heat map in the sidebar. True by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.ShowHeatMap).onChange(async (value) => {
         this.plugin.settings.ShowHeatMap = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Start day of week")).setDesc(t$2("The first day of each column in the heat map. Sunday by default.")).addDropdown(async (d) => {
-      d.addOption("sunday", t$2("weekDays")[0]);
-      d.addOption("monday", t$2("weekDays")[1]);
+    new require$$0.Setting(containerEl).setName(t$1("Start day of week")).setDesc(t$1("The first day of each column in the heat map. Sunday by default.")).addDropdown(async (d) => {
+      d.addOption("sunday", t$1("weekDays")[0]);
+      d.addOption("monday", t$1("weekDays")[1]);
       d.setValue(this.plugin.settings.HeatMapStartDay).onChange(async (value) => {
         this.plugin.settings.HeatMapStartDay = value;
         this.applySettingsUpdate();
       });
     });
-    new require$$0.Setting(containerEl).setName(t$2("Always Show Leaf Sidebar on PC")).setDesc(t$2("Show left sidebar on PC even when the leaf width is less than 875px. False by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Always Show Leaf Sidebar on PC")).setDesc(t$1("Show left sidebar on PC even when the leaf width is less than 875px. False by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.ShowLeftSideBar).onChange(async (value) => {
         this.plugin.settings.ShowLeftSideBar = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Recycle bin")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Enable Recycle Bin")).setDesc(
-      t$2(
+    new require$$0.Setting(containerEl).setName(t$1("Recycle bin")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Enable Recycle Bin")).setDesc(
+      t$1(
         "When turned off, deleting a memo removes it permanently instead of moving it to the recycle bin. Memos already in the recycle bin are kept and come back when this is re-enabled."
       )
     ).addToggle(
@@ -4615,16 +4638,16 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
       })
     );
     if (this.plugin.settings.EnableRecycleBin) {
-      new require$$0.Setting(containerEl).setName(t$2("Auto-clean Recycle Bin")).setDesc(
-        t$2(
+      new require$$0.Setting(containerEl).setName(t$1("Auto-clean Recycle Bin")).setDesc(
+        t$1(
           "Permanently deletes memos that have been in the recycle bin longer than the retention period. This cannot be undone."
         )
       ).addDropdown(async (d) => {
-        d.addOption("never", t$2("Never delete"));
-        d.addOption("7", t$2("7 days"));
-        d.addOption("30", t$2("30 days"));
-        d.addOption("90", t$2("90 days"));
-        d.addOption("180", t$2("180 days"));
+        d.addOption("never", t$1("Never delete"));
+        d.addOption("7", t$1("7 days"));
+        d.addOption("30", t$1("30 days"));
+        d.addOption("90", t$1("90 days"));
+        d.addOption("180", t$1("180 days"));
         d.setValue(this.plugin.settings.RecycleBinRetention).onChange(
           async (value) => {
             this.plugin.settings.RecycleBinRetention = value;
@@ -4633,16 +4656,16 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         );
       });
     }
-    new require$$0.Setting(containerEl).setName(t$2("Startup & Opening")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Open Memos when obsidian opens")).setDesc(t$2("When enable this, Memos will open when Obsidian opens. False by default.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Startup & Opening")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Open Memos when obsidian opens")).setDesc(t$1("When enable this, Memos will open when Obsidian opens. False by default.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.OpenMemosAutomatically).onChange(async (value) => {
         this.plugin.settings.OpenMemosAutomatically = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Share Options")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Share Memos Image Footer Start")).setDesc(
-      t$2(
+    new require$$0.Setting(containerEl).setName(t$1("Share Options")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Share Memos Image Footer Start")).setDesc(
+      t$1(
         "Set anything you want here, use {MemosNum} to display Number of memos, {UsedDay} for days. '{MemosNum} Memos {UsedDay} Days' By default"
       )
     ).addText(
@@ -4651,48 +4674,48 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Share Memos Image Footer End")).setDesc(t$2("Set anything you want here. '\u270D\uFE0F Rememo' By default")).addText(
+    new require$$0.Setting(containerEl).setName(t$1("Share Memos Image Footer End")).setDesc(t$1("Set anything you want here. '\u270D\uFE0F Rememo' By default")).addText(
       (text) => text.setPlaceholder(DEFAULT_SETTINGS.ShareFooterEnd).setValue(this.plugin.settings.ShareFooterEnd).onChange(async (value) => {
         this.plugin.settings.ShareFooterEnd = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Background Image in Light Theme")).setDesc(t$2('Set background image in light theme. Set something like "Daily/one.png"')).addText(
+    new require$$0.Setting(containerEl).setName(t$1("Background Image in Light Theme")).setDesc(t$1('Set background image in light theme. Set something like "Daily/one.png"')).addText(
       (text) => text.setPlaceholder(DEFAULT_SETTINGS.DefaultLightBackgroundImage).setValue(this.plugin.settings.DefaultLightBackgroundImage).onChange(async (value) => {
         this.plugin.settings.DefaultLightBackgroundImage = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Background Image in Dark Theme")).setDesc(t$2('Set background image in dark theme. Set something like "Daily/one.png"')).addText(
+    new require$$0.Setting(containerEl).setName(t$1("Background Image in Dark Theme")).setDesc(t$1('Set background image in dark theme. Set something like "Daily/one.png"')).addText(
       (text) => text.setPlaceholder(DEFAULT_SETTINGS.DefaultDarkBackgroundImage).setValue(this.plugin.settings.DefaultDarkBackgroundImage).onChange(async (value) => {
         this.plugin.settings.DefaultDarkBackgroundImage = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Mobile Options")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Default editor position on mobile")).setDesc(t$2("Set the default editor position on Mobile, 'Top' by default.")).addDropdown(async (d) => {
-      d.addOption("Top", t$2("Top"));
-      d.addOption("Bottom", t$2("Bottom"));
+    new require$$0.Setting(containerEl).setName(t$1("Mobile Options")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Default editor position on mobile")).setDesc(t$1("Set the default editor position on Mobile, 'Top' by default.")).addDropdown(async (d) => {
+      d.addOption("Top", t$1("Top"));
+      d.addOption("Bottom", t$1("Bottom"));
       d.setValue(this.plugin.settings.DefaultEditorLocation).onChange(async (value) => {
         this.plugin.settings.DefaultEditorLocation = value;
         this.applySettingsUpdate();
       });
     });
-    new require$$0.Setting(containerEl).setName(t$2("Use button to show editor on mobile")).setDesc(t$2("Set a float button to call editor on mobile. Only when editor located at the bottom works.")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Use button to show editor on mobile")).setDesc(t$1("Set a float button to call editor on mobile. Only when editor located at the bottom works.")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.UseButtonToShowEditor).onChange(async (value) => {
         this.plugin.settings.UseButtonToShowEditor = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Save Shared Image To Folder For Mobile")).setDesc(t$2("Save image to folder for mobile. False by Default")).addToggle(
+    new require$$0.Setting(containerEl).setName(t$1("Save Shared Image To Folder For Mobile")).setDesc(t$1("Save image to folder for mobile. False by Default")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.AutoSaveWhenOnMobile).onChange(async (value) => {
         this.plugin.settings.AutoSaveWhenOnMobile = value;
         this.applySettingsUpdate();
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Data tools")).setHeading();
-    new require$$0.Setting(containerEl).setName(t$2("Data Audit")).setDesc(t$2("Open the audit page to inspect and migrate memo data in daily notes.")).addButton(
-      (bt) => bt.setButtonText(t$2("Audit data")).onClick(async () => {
+    new require$$0.Setting(containerEl).setName(t$1("Data tools")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Data Audit")).setDesc(t$1("Open the audit page to inspect and migrate memo data in daily notes.")).addButton(
+      (bt) => bt.setButtonText(t$1("Audit data")).onClick(async () => {
         const leaves = this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE);
         if (leaves.length === 0) {
           await this.plugin.openMemos();
@@ -4702,13 +4725,13 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         locationService.pushHistory("/audit");
       })
     );
-    new require$$0.Setting(containerEl).setName(t$2("Say Thank You")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Say Thank You")).setHeading();
     const donateLinks = [
-      [t$2("Afdian"), DONATE_AFDIAN_URL],
+      [t$1("Afdian"), DONATE_AFDIAN_URL],
       ["Ko-fi", DONATE_KOFI_URL]
     ].filter(([, url]) => url !== "");
     if (donateLinks.length > 0) {
-      const donateSetting = new require$$0.Setting(containerEl).setName(t$2("Donate")).setDesc(t$2("If you like this plugin, consider donating to support continued development:"));
+      const donateSetting = new require$$0.Setting(containerEl).setName(t$1("Donate")).setDesc(t$1("If you like this plugin, consider donating to support continued development:"));
       for (const [label2, url] of donateLinks) {
         donateSetting.addButton((bt) => bt.setButtonText(label2).onClick(() => window.open(url, "_blank")));
       }
@@ -4797,7 +4820,7 @@ var l = objectAssign, n$1 = 60103, p$1 = 60106;
 react_production_min.Fragment = 60107;
 react_production_min.StrictMode = 60108;
 react_production_min.Profiler = 60114;
-var q$1 = 60109, r$1 = 60110, t$1 = 60112;
+var q$1 = 60109, r$1 = 60110, t = 60112;
 react_production_min.Suspense = 60113;
 var u = 60115, v = 60116;
 if ("function" === typeof Symbol && Symbol.for) {
@@ -4809,7 +4832,7 @@ if ("function" === typeof Symbol && Symbol.for) {
   react_production_min.Profiler = w("react.profiler");
   q$1 = w("react.provider");
   r$1 = w("react.context");
-  t$1 = w("react.forward_ref");
+  t = w("react.forward_ref");
   react_production_min.Suspense = w("react.suspense");
   u = w("react.memo");
   v = w("react.lazy");
@@ -5035,7 +5058,7 @@ react_production_min.createRef = function() {
   return { current: null };
 };
 react_production_min.forwardRef = function(a) {
-  return { $$typeof: t$1, render: a };
+  return { $$typeof: t, render: a };
 };
 react_production_min.isValidElement = L;
 react_production_min.lazy = function(a) {
@@ -11628,172 +11651,660 @@ const appContext = react.exports.createContext(appStore.getState());
   }
 })();
 var global = "";
-const cachedResourceMap = /* @__PURE__ */ new Map();
-const convertResourceToDataURL = async (url, useCache = true) => {
-  const { vault } = dailyNotesService.getState().app;
-  if (useCache && cachedResourceMap.has(url)) {
-    return Promise.resolve(cachedResourceMap.get(url));
-  }
-  if (!/(http|https)/g.test(url)) {
-    if (await vault.adapter.exists(url)) {
-      const buffer = await vault.adapter.readBinary(url);
-      const arr = new Uint8Array(buffer);
-      const blob = new Blob([arr], { type: "image/png" });
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64Url = reader.result;
-          cachedResourceMap.set(url, base64Url);
-          resolve(base64Url);
-        };
-        reader.readAsDataURL(blob);
-      });
-    }
-  } else {
-    try {
-      const buffer = (await downloadFile(url)).buffer;
-      const blob = new Blob([buffer], { type: "image/png" });
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64Url = reader.result;
-          cachedResourceMap.set(url, base64Url);
-          resolve(base64Url);
-        };
-        reader.readAsDataURL(blob);
-      });
-    } catch (error) {
-      console.error("convertResourceToDataURL failed:", url, error);
-    }
-  }
-};
-const downloadFile = async (url) => {
-  try {
-    const response = await require$$0.requestUrl({ url });
-    if (response.status !== 200) {
-      return {
-        ok: false,
-        msg: String(response.status)
-      };
-    }
-    return {
-      ok: true,
-      msg: "ok",
-      buffer: response.arrayBuffer
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      msg: err
-    };
-  }
-};
-const getCloneStyledElement = async (element) => {
-  const clonedElementContainer = createEl(element.tagName);
-  clonedElementContainer.append(...Array.from(element.childNodes, (node) => node.cloneNode(true)));
-  const applyStyles2 = async (sourceElement, clonedElement) => {
+var userBanner = "";
+const AnimatedNumber = ({
+  value
+}) => {
+  const [display, setDisplay] = react.exports.useState(0);
+  const prevRef = react.exports.useRef(0);
+  const spanRef = react.exports.useRef(null);
+  react.exports.useEffect(() => {
     var _a;
-    if (!sourceElement || !clonedElement) {
+    const from = prevRef.current;
+    const to = value;
+    prevRef.current = to;
+    if (from === to) {
       return;
     }
-    const sourceStyles = window.getComputedStyle(sourceElement);
-    if (sourceElement.tagName === "IMG") {
-      try {
-        const url = await convertResourceToDataURL(
-          (_a = sourceElement.getAttribute("path")) != null ? _a : sourceElement.getAttribute("src")
-        );
-        clonedElement.src = url;
-      } catch {
+    if ((_a = window.matchMedia) == null ? void 0 : _a.call(window, "(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(to);
+      return;
+    }
+    const duration = 420;
+    const start2 = performance.now();
+    let raf = 0;
+    const tick = (now) => {
+      const p2 = Math.min(1, (now - start2) / duration);
+      const eased = 1 - Math.pow(1 - p2, 3);
+      setDisplay(Math.round(from + (to - from) * eased));
+      if (p2 < 1) {
+        raf = window.requestAnimationFrame(tick);
+      } else if (spanRef.current) {
+        spanRef.current.animate([{
+          transform: "translateY(0)"
+        }, {
+          transform: "translateY(-2px)"
+        }, {
+          transform: "translateY(0)"
+        }], {
+          duration: 160,
+          easing: "ease-out"
+        });
       }
-    } else if (sourceElement.className === "property-image") {
-      try {
-        const imageUrl = sourceElement.style.backgroundImage;
-        const url = await convertResourceToDataURL(imageUrl);
-        clonedElement.style.backgroundImage = url;
-      } catch {
-      }
-    }
-    for (const item of sourceStyles) {
-      clonedElement.style.setProperty(
-        item,
-        sourceStyles.getPropertyValue(item),
-        sourceStyles.getPropertyPriority(item)
-      );
-    }
-    for (let i = 0; i < clonedElement.childElementCount; i++) {
-      await applyStyles2(sourceElement.children[i], clonedElement.children[i]);
-    }
-  };
-  await applyStyles2(element, clonedElementContainer);
-  return clonedElementContainer;
-};
-const getElementSize = (element) => {
-  const { width, height } = window.getComputedStyle(element);
-  return {
-    width: parseInt(width.replace("px", "")),
-    height: parseInt(height.replace("px", ""))
-  };
-};
-const convertSVGToDataURL = (svg) => {
-  const xml = new XMLSerializer().serializeToString(svg);
-  const url = encodeURIComponent(xml);
-  return `data:image/svg+xml;charset=utf-8,${url}`;
-};
-const generateSVGElement = (width, height, element) => {
-  const xmlNS = "http://www.w3.org/2000/svg";
-  const svgElement = document.createElementNS(xmlNS, "svg");
-  svgElement.setAttribute("width", `${width}`);
-  svgElement.setAttribute("height", `${height}`);
-  svgElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  const foreignObject = document.createElementNS(xmlNS, "foreignObject");
-  foreignObject.setAttribute("width", "100%");
-  foreignObject.setAttribute("height", "100%");
-  foreignObject.setAttribute("x", "0");
-  foreignObject.setAttribute("y", "0");
-  foreignObject.setAttribute("externalResourcesRequired", "true");
-  foreignObject.appendChild(element);
-  svgElement.appendChild(foreignObject);
-  return svgElement;
-};
-const toSVG = async (element, options) => {
-  const { width, height } = getElementSize(element);
-  const clonedElement = await getCloneStyledElement(element);
-  if (options == null ? void 0 : options.backgroundColor) {
-    clonedElement.setCssStyles({ backgroundColor: options.backgroundColor });
-  }
-  const svg = generateSVGElement(width, height, clonedElement);
-  const url = convertSVGToDataURL(svg);
-  return url;
-};
-const toCanvas = async (element, options) => {
-  const url = await toSVG(element, options);
-  const imageEl = new Image();
-  imageEl.src = url;
-  const ratio = (options == null ? void 0 : options.pixelRatio) || 1;
-  const { width, height } = getElementSize(element);
-  const canvas = createEl("canvas");
-  const context = canvas.getContext("2d");
-  if (!context) {
-    return Promise.reject(new Error("Canvas error"));
-  }
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  canvas.style.width = `${width}`;
-  canvas.style.height = `${height}`;
-  if ((options == null ? void 0 : options.backgroundColor) || document.body.classList.contains("theme-dark")) {
-    context.fillStyle = options.backgroundColor || "#1f1f1f";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  return new Promise((resolve) => {
-    imageEl.onload = () => {
-      context.drawImage(imageEl, 0, 0, canvas.width, canvas.height);
-      resolve(canvas);
     };
+    raf = window.requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return /* @__PURE__ */ jsx("span", {
+    className: "amount-text",
+    ref: spanRef,
+    children: display
   });
 };
-const toImage = async (element, options) => {
-  const canvas = await toCanvas(element, options);
-  return canvas.toDataURL();
+const UserBanner = () => {
+  const {
+    memoState: {
+      memos,
+      tags
+    }
+  } = react.exports.useContext(appContext);
+  const visibleMemos = memos.filter((m2) => !m2.isDeleted && !m2.linkId);
+  let createdDays;
+  if (visibleMemos.length) {
+    createdDays = Math.ceil((Date.now() - utils$1.getTimeStampByDate(visibleMemos[visibleMemos.length - 1].createdAt)) / 1e3 / 3600 / 24) + 1;
+  }
+  return /* @__PURE__ */ jsx("div", {
+    className: "user-banner-container",
+    children: /* @__PURE__ */ jsxs("div", {
+      className: "status-text-container",
+      children: [/* @__PURE__ */ jsxs("div", {
+        className: "status-text memos-text",
+        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
+          value: visibleMemos.length
+        }), /* @__PURE__ */ jsx("span", {
+          className: "type-text",
+          children: t$1("MEMO")
+        })]
+      }), /* @__PURE__ */ jsxs("div", {
+        className: "status-text tags-text",
+        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
+          value: tags.length
+        }), /* @__PURE__ */ jsx("span", {
+          className: "type-text",
+          children: t$1("TAG")
+        })]
+      }), /* @__PURE__ */ jsxs("div", {
+        className: "status-text duration-text",
+        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
+          value: createdDays != null ? createdDays : 0
+        }), /* @__PURE__ */ jsx("span", {
+          className: "type-text",
+          children: t$1("DAY")
+        })]
+      })]
+    })
+  });
+};
+const relationConsts = [
+  { text: t$1("AND"), value: "AND" },
+  { text: t$1("OR"), value: "OR" }
+];
+const filterConsts = {
+  TAG: {
+    value: "TAG",
+    text: t$1("TAG"),
+    operators: [
+      {
+        text: t$1("INCLUDE"),
+        value: "CONTAIN"
+      },
+      {
+        text: t$1("EXCLUDE"),
+        value: "NOT_CONTAIN"
+      }
+    ]
+  },
+  TYPE: {
+    value: "TYPE",
+    text: t$1("TYPE"),
+    operators: [
+      {
+        value: "IS",
+        text: t$1("IS")
+      },
+      {
+        value: "IS_NOT",
+        text: t$1("ISNOT")
+      }
+    ],
+    values: [
+      {
+        value: "CONNECTED",
+        text: t$1("Has references")
+      },
+      {
+        value: "NOT_TAGGED",
+        text: t$1("No tags")
+      },
+      {
+        value: "LINKED",
+        text: t$1("Has links")
+      },
+      {
+        value: "WIKI_LINKED",
+        text: t$1("Has wiki links")
+      },
+      {
+        value: "IMAGED",
+        text: t$1("Has images")
+      },
+      {
+        value: "TASK_TODO",
+        text: t$1("Open tasks")
+      },
+      {
+        value: "TASK_DONE",
+        text: t$1("Done tasks")
+      }
+    ]
+  },
+  TEXT: {
+    value: "TEXT",
+    text: t$1("TEXT"),
+    operators: [
+      {
+        value: "CONTAIN",
+        text: t$1("INCLUDE")
+      },
+      {
+        value: "NOT_CONTAIN",
+        text: t$1("EXCLUDE")
+      }
+    ]
+  },
+  DATE: {
+    value: "DATE",
+    text: t$1("DATE"),
+    operators: [
+      {
+        value: "NOT_CONTAIN",
+        text: t$1("BEFORE")
+      },
+      {
+        value: "CONTAIN",
+        text: t$1("AFTER")
+      }
+    ]
+  }
+};
+const memoSpecialTypes = filterConsts["TYPE"].values;
+const getTextWithMemoType = (type) => {
+  for (const t2 of memoSpecialTypes) {
+    if (t2.value === type) {
+      return t2.text;
+    }
+  }
+  return "";
+};
+const relativeDateModes = [
+  { value: "RANGE", text: t$1("Date range") },
+  { value: "TODAY", text: t$1("Today") },
+  { value: "LAST_7", text: t$1("Last 7 days") },
+  { value: "THIS_MONTH", text: t$1("This month") }
+];
+const hasUrlLink = (content) => {
+  const withoutImages = content.replace(MARKDOWN_URL_REG, "").replace(WIKI_IMAGE_URL_REG, "");
+  return /(?:https?|ftp):\/\/[^\s<>"')\]]+/i.test(withoutImages);
+};
+const hasWikiLink = (content) => /(^|[^!])\[\[[^\]]+\]\]/.test(content);
+const getDefaultQueryTitle = (filters) => {
+  const parts = [];
+  filters.forEach((filter) => {
+    var _a, _b;
+    const { operator, value, from, to } = filter.value;
+    let text = "";
+    if (filter.type === "TAG") {
+      if (!value)
+        return;
+      text = `${operator === "NOT_CONTAIN" ? `${t$1("EXCLUDE")} ` : ""}#${value}`;
+    } else if (filter.type === "TYPE") {
+      if (!value)
+        return;
+      text = `${operator === "IS_NOT" ? `${t$1("ISNOT")} ` : ""}${getTextWithMemoType(value)}`;
+    } else if (filter.type === "TEXT") {
+      if (!value)
+        return;
+      text = `${operator === "NOT_CONTAIN" ? `${t$1("EXCLUDE")} ` : ""}\u201C${value}\u201D`;
+    } else if (filter.type === "DATE") {
+      if (operator === "RANGE") {
+        if (!from && !to)
+          return;
+        text = `${from || "\u2026"} ~ ${to || "\u2026"}`;
+      } else if (relativeDateModes.some((m2) => m2.value === operator)) {
+        text = (_b = (_a = relativeDateModes.find((m2) => m2.value === operator)) == null ? void 0 : _a.text) != null ? _b : "";
+      } else {
+        if (!value)
+          return;
+        text = value;
+      }
+    }
+    if (parts.length === 0) {
+      parts.push(text);
+    } else {
+      parts.push(`${filter.relation === "OR" ? t$1("OR") : t$1("AND")} ${text}`);
+    }
+  });
+  return parts.join(" ");
+};
+const getDefaultFilter = () => {
+  return {
+    type: "TAG",
+    value: {
+      operator: "CONTAIN",
+      value: ""
+    },
+    relation: "AND"
+  };
+};
+const checkShouldShowMemoWithFilters = (memo2, filters) => {
+  let shouldShow = true;
+  for (const f2 of filters) {
+    const { relation } = f2;
+    const r2 = checkShouldShowMemo(memo2, f2);
+    if (relation === "OR") {
+      shouldShow = shouldShow || r2;
+    } else {
+      shouldShow = shouldShow && r2;
+    }
+  }
+  return shouldShow;
+};
+const checkShouldShowMemo = (memo2, filter) => {
+  var _a, _b;
+  const {
+    type,
+    value: { operator, value, from, to }
+  } = filter;
+  const isRelativeDate = operator === "TODAY" || operator === "LAST_7" || operator === "THIS_MONTH";
+  const isEmpty = type === "DATE" ? operator === "RANGE" ? !from && !to : !isRelativeDate && value === "" : value === "";
+  if (isEmpty) {
+    return true;
+  }
+  let shouldShow = true;
+  if (type === "TAG") {
+    let contained = true;
+    const tagsSet = /* @__PURE__ */ new Set();
+    for (const t2 of Array.from((_a = memo2.content.match(TAG_REG)) != null ? _a : [])) {
+      const tag = t2.replace(TAG_REG, "$1").trim();
+      const items = tag.split("/");
+      let temp = "";
+      for (const i of items) {
+        temp += i;
+        tagsSet.add(temp);
+        temp += "/";
+      }
+    }
+    for (const t2 of Array.from((_b = memo2.content.match(NOP_FIRST_TAG_REG)) != null ? _b : [])) {
+      const tag = t2.replace(NOP_FIRST_TAG_REG, "$1").trim();
+      const items = tag.split("/");
+      let temp = "";
+      for (const i of items) {
+        temp += i;
+        tagsSet.add(temp);
+        temp += "/";
+      }
+    }
+    if (!tagsSet.has(value)) {
+      contained = false;
+    }
+    if (operator === "NOT_CONTAIN") {
+      contained = !contained;
+    }
+    shouldShow = contained;
+  } else if (type === "TYPE") {
+    let matched = false;
+    if (value === "NOT_TAGGED" && memo2.content.match(TAG_REG) === null) {
+      matched = true;
+    } else if (value === "LINKED" && hasUrlLink(memo2.content)) {
+      matched = true;
+    } else if (value === "WIKI_LINKED" && hasWikiLink(memo2.content)) {
+      matched = true;
+    } else if (value === "IMAGED" && memo2.content.match(IMAGE_URL_REG) !== null) {
+      matched = true;
+    } else if (value === "CONNECTED" && memo2.content.match(MEMO_LINK_REG) !== null) {
+      matched = true;
+    } else if (value === "TASK_TODO" && memo2.memoType === "TASK-TODO") {
+      matched = true;
+    } else if (value === "TASK_DONE" && memo2.memoType === "TASK-DONE") {
+      matched = true;
+    }
+    if (operator === "IS_NOT") {
+      matched = !matched;
+    }
+    shouldShow = matched;
+  } else if (type === "TEXT") {
+    let contained = memo2.content.toLowerCase().includes(value.toLowerCase());
+    if (operator === "NOT_CONTAIN") {
+      contained = !contained;
+    }
+    shouldShow = contained;
+  } else if (type === "DATE") {
+    if (operator === "RANGE" || operator === "TODAY" || operator === "LAST_7" || operator === "THIS_MONTH") {
+      let from2 = -Infinity;
+      let to2 = Infinity;
+      if (operator === "RANGE") {
+        from2 = filter.value.from ? require$$0.moment(filter.value.from).startOf("day").valueOf() : -Infinity;
+        to2 = filter.value.to ? require$$0.moment(filter.value.to).endOf("day").valueOf() : Infinity;
+      } else if (operator === "TODAY") {
+        from2 = require$$0.moment().startOf("day").valueOf();
+        to2 = require$$0.moment().endOf("day").valueOf();
+      } else if (operator === "LAST_7") {
+        from2 = require$$0.moment().subtract(6, "days").startOf("day").valueOf();
+        to2 = require$$0.moment().endOf("day").valueOf();
+      } else if (operator === "THIS_MONTH") {
+        from2 = require$$0.moment().startOf("month").valueOf();
+        to2 = require$$0.moment().endOf("month").valueOf();
+      }
+      const timestamp = utils$1.getTimeStampByDate(memo2.createdAt);
+      shouldShow = timestamp >= from2 && timestamp <= to2;
+    } else {
+      const app2 = appStore.getState().dailyNotesState.app;
+      if (!app2.plugins.enabledPlugins.has("nldates-obsidian")) {
+        new require$$0.Notice(t$1("OBSIDIAN_NLDATES_PLUGIN_NOT_ENABLED"));
+      } else {
+        const nldatesPlugin = app2.plugins.getPlugin("nldates-obsidian");
+        const parsedResult = nldatesPlugin.parseDate(value);
+        let contained;
+        if (parsedResult.date !== null) {
+          contained = parsedResult.moment.isBefore(require$$0.moment(memo2.createdAt), "day");
+        }
+        if (operator === "NOT_CONTAIN") {
+          contained = !contained;
+        }
+        shouldShow = contained;
+      }
+    }
+  }
+  shouldShow = memo2.linkId === "" ? shouldShow : false;
+  return shouldShow;
+};
+const BUILTIN_DICE_SOUND_URI = "data:audio/wav;base64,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zv/P/8//0P/R/9H/0v/T/9T/1f/W/9f/2f/a/9v/3f/e/+D/4f/j/+T/5v/o/+n/6//t/+7/8P/y//T/9f/3//n/+//8//7/AAAAAAIAAwAFAAYACAAJAAoADAANAA4ADwAQABEAEgATABQAFAAVABYAFgAXABcAGAAYABgAGQAZABkAGQAZABkAGQAZABkAGQAYABgAGAAYABcAFwAXABYAFgAWABUAFQAUABQAFAATABMAEgASABEAEQAQABAADwAPAA8ADgAOAA0ADQANAAwADAALAAsACwAKAAoACgAJAAkACQAIAAgACAAIAAcABwAHAAYABgAGAAUABQAFAAQABAAEAAMAAwADAAIAAgACAAEAAQABAAAAAAAAAAAAAAD////////+//7//f/9//3//P/8//v/+//7//r/+v/6//n/+f/5//j/+P/4//j/9//3//f/9//3//b/9v/2//b/9v/2//b/9v/2//b/9v/2//b/9v/2//b/9v/3//f/9//3//f/+P/4//j/+P/5//n/+f/6//r/+v/7//v/+//8//z//P/9//3//f/9//7//v/+////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+let cachedAudio = null;
+function ensureAudio() {
+  if (!cachedAudio) {
+    cachedAudio = new Audio(BUILTIN_DICE_SOUND_URI);
+    cachedAudio.preload = "auto";
+    cachedAudio.load();
+  }
+  return cachedAudio;
+}
+function preloadDiceSound() {
+  ensureAudio();
+}
+async function playDiceSound(settings) {
+  if (!settings.RandomSound)
+    return false;
+  try {
+    const audio = ensureAudio();
+    const volume = typeof settings.RandomSoundVolume === "number" ? settings.RandomSoundVolume : 25;
+    audio.volume = Math.max(0, Math.min(1, volume / 100));
+    if (audio.readyState > 0)
+      audio.currentTime = 0;
+    await audio.play();
+    return true;
+  } catch (error) {
+    console.error("[rememo] dice sound failed:", error);
+    return false;
+  }
+}
+const MemoRefBar = ({
+  content,
+  currentPath,
+  onOpenMemo
+}) => {
+  const refTargets = extractLinkTargets(content);
+  if (refTargets.length === 0)
+    return null;
+  return /* @__PURE__ */ jsx("div", {
+    className: "memo-ref-bar",
+    children: refTargets.map((target) => {
+      var _a;
+      const tm = memoService.getMemoByLinkTarget(target);
+      if (!tm) {
+        return /* @__PURE__ */ jsxs("span", {
+          className: "memo-ref-item missing",
+          children: ["\u2197 ", t$1("Reference target deleted")]
+        }, target);
+      }
+      const timeLabel = refTimeLabel((_a = tm.createdAt) != null ? _a : "", tm.path, currentPath);
+      const preview = refPreview(tm.content);
+      return /* @__PURE__ */ jsxs("span", {
+        className: "memo-ref-item",
+        title: refPreview(tm.content, 120) || timeLabel,
+        onClick: () => onOpenMemo(tm),
+        children: ["\u2197 ", timeLabel, "\xB7 ", preview]
+      }, target);
+    })
+  });
+};
+var react_1 = react.exports;
+var isFunction = function(setStateAction) {
+  return typeof setStateAction === "function";
+};
+var useStateRef = function(initialState) {
+  var _a = react_1.useState(initialState), state = _a[0], setState = _a[1];
+  var ref = react_1.useRef(state);
+  var dispatch = react_1.useCallback(function(setStateAction) {
+    ref.current = isFunction(setStateAction) ? setStateAction(ref.current) : setStateAction;
+    setState(ref.current);
+  }, []);
+  return [state, dispatch, ref];
+};
+var dist = useStateRef;
+const BOLD_TEXT_REG = /\*\*(.+?)\*\*/g;
+const MARK_TEXT_REG = /==([^=\n]+?)==/g;
+const EM_TEXT_REG = /\*(.+?)\*/g;
+const CODE_INLINE_REG = /(^|[^`])`([^`\n]+?)`([^`]|$)/g;
+const INTERNAL_MD_REG = /\[\[([^\]]+)\]\]/g;
+const EXRERNAL_MD_REG = /\[([^\]]+)\]\((([^\]]+).md)\)/g;
+const PLACEHOLDER = "\0";
+const parseCodePlaceholder = (line) => {
+  const head = `${PLACEHOLDER}CODE`;
+  if (!line.startsWith(head) || !line.endsWith(PLACEHOLDER))
+    return null;
+  const num = line.slice(head.length, line.length - PLACEHOLDER.length);
+  return /^\d+$/.test(num) ? Number(num) : null;
+};
+const encodeHtml = (htmlStr) => {
+  const t2 = createDiv();
+  t2.textContent = htmlStr;
+  return t2.innerHTML;
+};
+function renderMemoContentLines(src) {
+  const text = src.replace(/<br\s*\/?>/gi, "\n").replace(/&lt;br\s*\/?&gt;/gi, "\n");
+  const codeBlocks = [];
+  const masked = text.replace(/```[ \t]*\w*[ \t]*\r?\n?([\s\S]*?)```/g, (m2, code) => {
+    const langMatch = /^```(\w*)/.exec(m2);
+    const lang = langMatch ? langMatch[1] : "";
+    codeBlocks.push(`<pre lang='${lang}'>${encodeHtml(code.replace(/\n+$/, "").replace(/^\n/, ""))}</pre>`);
+    return `${PLACEHOLDER}CODE${codeBlocks.length - 1}${PLACEHOLDER}`;
+  });
+  const out = [];
+  let para = [];
+  const flushPara = () => {
+    if (para.length > 0) {
+      out.push(`<p>${para.map((s) => encodeHtml(s)).join("<br>")}</p>`);
+      para = [];
+    }
+  };
+  let quoteRows = [];
+  const buildQuoteHtml = (rows) => {
+    let html = "";
+    let depth = 0;
+    let inP = false;
+    const closeP = () => {
+      if (inP) {
+        html += "</p>";
+        inP = false;
+      }
+    };
+    for (const row of rows) {
+      if (row.text === "") {
+        closeP();
+        continue;
+      }
+      while (depth < row.depth) {
+        closeP();
+        html += "<blockquote>";
+        depth++;
+      }
+      while (depth > row.depth) {
+        closeP();
+        html += "</blockquote>";
+        depth--;
+      }
+      if (!inP) {
+        html += "<p>";
+        inP = true;
+      } else {
+        html += "<br>";
+      }
+      html += encodeHtml(row.text);
+    }
+    closeP();
+    while (depth > 0) {
+      html += "</blockquote>";
+      depth--;
+    }
+    return html;
+  };
+  const flushQuote = () => {
+    if (quoteRows.length > 0) {
+      out.push(buildQuoteHtml(quoteRows));
+      quoteRows = [];
+    }
+  };
+  const indentWidth = (line) => line.length - line.trimStart().length;
+  for (const line of masked.split("\n")) {
+    const codeIdx = parseCodePlaceholder(line);
+    if (codeIdx !== null) {
+      flushPara();
+      flushQuote();
+      out.push(codeBlocks[codeIdx]);
+      continue;
+    }
+    if (line.trim() === "") {
+      flushPara();
+      flushQuote();
+      continue;
+    }
+    const t2 = line.trim();
+    const pad = indentWidth(line);
+    if (t2.startsWith(">")) {
+      flushPara();
+      let rest = t2;
+      let depth = 0;
+      while (rest.startsWith(">")) {
+        depth++;
+        rest = rest.slice(1).trimStart();
+      }
+      quoteRows.push({ depth, text: rest });
+      continue;
+    }
+    const task = /^[-*]\s\[(.)\]\s+/.exec(t2);
+    const bullet = /^[-*]\s+/.exec(t2);
+    const num = /^(\d+)[.)]\s+/.exec(t2);
+    if (task || bullet || num) {
+      flushQuote();
+      flushPara();
+      let prefix;
+      let body;
+      if (task) {
+        const checked = /[xX]/.test(task[1]);
+        prefix = `<span class='todo-block' data-type='${checked ? "done" : "todo"}'>${checked ? "\u2705" : "\u2B1C"}</span>`;
+        body = t2.slice(task[0].length);
+      } else if (bullet) {
+        prefix = "<span class='counter-block'>\u2022</span>";
+        body = t2.slice(bullet[0].length);
+      } else {
+        prefix = `<span class='counter-block'>${num[1]}.</span>`;
+        body = t2.slice(num[0].length);
+      }
+      out.push(`<p class='memo-md-line' style='padding-left:${Math.min(pad * 9, 63)}px'>${prefix} ${encodeHtml(body)}</p>`);
+      continue;
+    }
+    flushQuote();
+    para.push(t2);
+  }
+  flushPara();
+  flushQuote();
+  return out.join("\n");
+}
+const parseMarkedToHtml = (htmlStr, memoid) => {
+  var _a, _b;
+  const pres = [];
+  const masked = htmlStr.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, (m2) => {
+    pres.push(m2);
+    return `${PLACEHOLDER}PRE${pres.length - 1}${PLACEHOLDER}`;
+  });
+  let text = masked.replace(BOLD_TEXT_REG, "<strong>$1</strong>").replace(MARK_TEXT_REG, "<mark>$1</mark>").replace(EM_TEXT_REG, "<em>$1</em>").replace(CODE_INLINE_REG, "$1<code>$2</code>$3").replace(/&amp;/g, "&");
+  if (memoid) {
+    if (INTERNAL_MD_REG.test(text)) {
+      const internalMD = text.match(INTERNAL_MD_REG);
+      for (let i = 0; i < ((_a = internalMD == null ? void 0 : internalMD.length) != null ? _a : 0); i++) {
+        const raw = internalMD[i];
+        if (!/(jpeg|jpg|gif|png|svg|bmp|webp)/g.test(raw)) {
+          const internalContent = getContentFromInternalLink(raw);
+          if (/\|/g.test(internalContent)) {
+            const [link, label2] = internalContent.split("|");
+            text = text.replace(raw, replaceMd(link, label2));
+          } else {
+            text = text.replace(raw, replaceMd(internalContent, ""));
+          }
+        }
+      }
+    }
+    if (EXRERNAL_MD_REG.test(text)) {
+      const externalMD = text.match(EXRERNAL_MD_REG);
+      for (let i = 0; i < ((_b = externalMD == null ? void 0 : externalMD.length) != null ? _b : 0); i++) {
+        const raw = externalMD[i];
+        if (!/(jpeg|jpg|gif|png|svg|bmp|webp)/g.test(raw)) {
+          const link = getContentFromExternalLink(raw);
+          const label2 = getLabelFromExternalLink(raw);
+          text = text.replace(raw, replaceMd(link, label2));
+        }
+      }
+    }
+  }
+  for (let i = 0; i < pres.length; i++) {
+    text = text.replace(`${PLACEHOLDER}PRE${i}${PLACEHOLDER}`, pres[i]);
+  }
+  return text;
+};
+const replaceMd = (internalLink, label2) => {
+  const { metadataCache } = appStore.getState().dailyNotesState.app;
+  const file = metadataCache.getFirstLinkpathDest(decodeURIComponent(internalLink), "");
+  if (file instanceof require$$0.TFile) {
+    if (label2) {
+      return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link">${label2}</a>`;
+    }
+    return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link">${internalLink}</a>`;
+  } else if (label2) {
+    return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link is-unresolved">${label2}</a>`;
+  }
+  return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link is-unresolved">${internalLink}</a>`;
+};
+const getContentFromInternalLink = (line) => {
+  var _a;
+  return (_a = /\[\[([^\]]+)\]\]/g.exec(line)) == null ? void 0 : _a[1];
+};
+const getLabelFromExternalLink = (line) => {
+  var _a;
+  return (_a = EXRERNAL_MD_REG.exec(line)) == null ? void 0 : _a[1];
+};
+const getContentFromExternalLink = (line) => {
+  var _a;
+  return (_a = /\[([^\]]+)\]\((([^\]]+).md)\)/g.exec(line)) == null ? void 0 : _a[3];
 };
 function useToggle(initialState = false) {
   const [state, setState] = react.exports.useState(initialState);
@@ -11805,36 +12316,6 @@ function useToggle(initialState = false) {
     }
   }, []);
   return [state, toggle];
-}
-function useLoading(initialState = true) {
-  const [state, setState] = react.exports.useState({ isLoading: initialState, isFailed: false, isSucceed: false });
-  return {
-    ...state,
-    setLoading: () => {
-      setState({
-        ...state,
-        isLoading: true,
-        isFailed: false,
-        isSucceed: false
-      });
-    },
-    setFinish: () => {
-      setState({
-        ...state,
-        isLoading: false,
-        isFailed: false,
-        isSucceed: true
-      });
-    },
-    setError: () => {
-      setState({
-        ...state,
-        isLoading: false,
-        isFailed: true,
-        isSucceed: false
-      });
-    }
-  };
 }
 var dialog = "";
 const BaseDialog = (props) => {
@@ -11907,6 +12388,248 @@ function showDialog(config, DialogComponent, props) {
   }
   ReactDOM.render(Fragment2, tempDiv);
   return cbs;
+}
+var deleteMemoDialog = "";
+function SvgClose(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    fill: "#37352f",
+    viewBox: "0 0 24 24",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    fill: "none",
+    d: "M0 0h24v24H0V0z"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+  }));
+}
+function SvgDelete(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    height: "20px",
+    viewBox: "0 0 24 24",
+    width: "20px",
+    fill: "#37352f",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+  }));
+}
+const ARM_SECONDS = 3;
+const DeleteMemoDialog = (props) => {
+  const {
+    memo: memo2,
+    linkedMemos,
+    destroy,
+    onDeleted
+  } = props;
+  const recycleEnabled = appStore.getState().settingsState.settings.EnableRecycleBin;
+  const [armSeconds, setArmSeconds] = react.exports.useState(ARM_SECONDS);
+  const [busy, setBusy] = react.exports.useState(false);
+  react.exports.useEffect(() => {
+    if (armSeconds <= 0) {
+      return;
+    }
+    const timer = window.setTimeout(() => setArmSeconds((seconds) => seconds - 1), 1e3);
+    return () => window.clearTimeout(timer);
+  }, [armSeconds]);
+  react.exports.useEffect(() => {
+    const {
+      workspace
+    } = appStore.getState().dailyNotesState.app;
+    const handleActiveLeafChange = () => {
+      var _a;
+      const view = (_a = workspace.getMostRecentLeaf()) == null ? void 0 : _a.view;
+      if (view && view.getViewType() !== MEMOS_VIEW_TYPE) {
+        destroy();
+      }
+    };
+    const ref = workspace.on("active-leaf-change", handleActiveLeafChange);
+    return () => workspace.offref(ref);
+  }, [destroy]);
+  const handleDelete = react.exports.useCallback(async (withLinked) => {
+    if (busy || armSeconds > 0) {
+      return;
+    }
+    setBusy(true);
+    try {
+      if (withLinked) {
+        for (const linked of linkedMemos) {
+          if (recycleEnabled) {
+            await memoService.hideMemoById(linked.id, linked.hasId, linked.path);
+          } else {
+            await memoService.deleteMemoById(linked.id, linked.hasId, linked.path);
+          }
+        }
+      }
+      if (recycleEnabled) {
+        await memoService.hideMemoById(memo2.id, memo2.hasId, memo2.path);
+      } else {
+        await memoService.deleteMemoById(memo2.id, memo2.hasId, memo2.path);
+      }
+      destroy();
+      onDeleted == null ? void 0 : onDeleted();
+    } catch (error) {
+      new require$$0.Notice(t$1("Failed to save: ") + (error instanceof Error ? error.message : "Unknown error"), 8e3);
+      setBusy(false);
+    }
+  }, [busy, armSeconds, linkedMemos, recycleEnabled, memo2, destroy, onDeleted]);
+  const locked = busy || armSeconds > 0;
+  const countdown = armSeconds > 0 ? ` (${armSeconds})` : "";
+  return /* @__PURE__ */ jsxs(Fragment, {
+    children: [/* @__PURE__ */ jsxs("div", {
+      className: "dialog-header-container",
+      children: [/* @__PURE__ */ jsxs("p", {
+        className: "title-text",
+        children: [/* @__PURE__ */ jsx(SvgDelete, {
+          className: "icon-img"
+        }), t$1("Delete memo")]
+      }), /* @__PURE__ */ jsx("button", {
+        className: "btn close-btn",
+        onClick: () => !busy && destroy(),
+        children: /* @__PURE__ */ jsx(SvgClose, {
+          className: "icon-img"
+        })
+      })]
+    }), /* @__PURE__ */ jsxs("div", {
+      className: "dialog-content-container",
+      children: [/* @__PURE__ */ jsx("p", {
+        className: "danger-title",
+        children: tf$1("This memo has {count} references.", {
+          count: linkedMemos.length
+        })
+      }), /* @__PURE__ */ jsx("p", {
+        className: "danger-desc",
+        children: t$1("If you delete only this memo, its references remain in your daily notes but disappear from the list. Deleting them together removes them as well.")
+      }), /* @__PURE__ */ jsx("p", {
+        className: "danger-note",
+        children: recycleEnabled ? t$1("Deleted memos can be restored from the recycle bin.") : t$1("Recycle bin is off: this cannot be undone.")
+      })]
+    }), /* @__PURE__ */ jsxs("div", {
+      className: "dialog-footer-container",
+      children: [/* @__PURE__ */ jsxs("button", {
+        className: "btn delete-with-refs-btn",
+        disabled: locked,
+        onClick: () => void handleDelete(true),
+        children: [tf$1("Delete memo + {count} references", {
+          count: linkedMemos.length
+        }), countdown]
+      }), /* @__PURE__ */ jsxs("button", {
+        className: "btn delete-only-btn",
+        disabled: locked,
+        onClick: () => void handleDelete(false),
+        children: [t$1("Delete only this memo"), countdown]
+      }), /* @__PURE__ */ jsx("button", {
+        className: "btn cancel-btn",
+        disabled: busy,
+        onClick: destroy,
+        children: t$1("Cancel")
+      })]
+    })]
+  });
+};
+function showDeleteMemoDialog(memo2, linkedMemos, onDeleted) {
+  return showDialog({
+    className: "delete-memo-dialog"
+  }, DeleteMemoDialog, {
+    memo: memo2,
+    linkedMemos,
+    onDeleted
+  });
+}
+var memoCardDialog = "";
+function SvgEdit(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    height: "20px",
+    viewBox: "0 0 24 24",
+    width: "20px",
+    fill: "#37352f",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"
+  }));
+}
+const getPathOfImage = (vault, image2) => vault.getResourcePath(image2);
+const urlOnly = (raw) => {
+  const at = raw.search(/https?:\/\//);
+  return at >= 0 ? raw.slice(at) : raw.trim();
+};
+const resolveFilePath = (app2, rawName, altText) => {
+  const file = app2.metadataCache.getFirstLinkpathDest(decodeURIComponent(rawName), "");
+  if (file === null) {
+    return null;
+  }
+  const asFile = file;
+  return {
+    linkText: rawName,
+    altText: altText || "",
+    path: getPathOfImage(app2.vault, asFile),
+    filepath: asFile.path
+  };
+};
+const resolveWikiInternalLink = (app2, linkText) => {
+  const m2 = new RegExp(WIKI_IMAGE_URL_REG.source).exec(linkText);
+  if (!m2) {
+    return null;
+  }
+  return resolveFilePath(app2, m2[1] || "", m2[5] || "");
+};
+const resolveMDInternalLink = (app2, linkText) => {
+  const m2 = new RegExp(MARKDOWN_URL_REG.source).exec(linkText);
+  if (!m2) {
+    return null;
+  }
+  return resolveFilePath(app2, m2[5] || "", m2[2] || "");
+};
+function parseMemoImages(content, app2) {
+  const external = [];
+  const internal = [];
+  const webReg = new RegExp(MARKDOWN_WEB_URL_REG.source, "g");
+  let webMatch;
+  while ((webMatch = webReg.exec(content)) !== null) {
+    const url = urlOnly(webMatch[0]);
+    if (url && !external.includes(url)) {
+      external.push(url);
+    }
+  }
+  const mdReg = new RegExp(MARKDOWN_URL_REG.source, "g");
+  let mdMatch;
+  while ((mdMatch = mdReg.exec(content)) !== null) {
+    const link = mdMatch[0];
+    const target = mdMatch[5] || "";
+    if (/^https?:\/\//.test(target.trim())) {
+      if (!external.includes(target.trim())) {
+        external.push(target.trim());
+      }
+    } else {
+      const resolved = resolveMDInternalLink(app2, link);
+      if (resolved) {
+        internal.push(resolved);
+      }
+    }
+  }
+  const wikiReg = new RegExp(WIKI_IMAGE_URL_REG.source, "g");
+  let wikiMatch;
+  while ((wikiMatch = wikiReg.exec(content)) !== null) {
+    const resolved = resolveWikiInternalLink(app2, wikiMatch[0]);
+    if (resolved) {
+      internal.push(resolved);
+    }
+  }
+  const all = [
+    ...external.map((src) => ({ src })),
+    ...internal.map((l2) => ({ src: l2.path, filepath: l2.filepath }))
+  ];
+  return { external, internal, all };
 }
 const MODULE_CAROUSEL = "carousel";
 const MODULE_CONTROLLER = "controller";
@@ -13949,10 +14672,10 @@ const LightboxHost = ({
     },
     render: {
       iconLoading: () => /* @__PURE__ */ jsx("div", {
-        children: t$2("Image is loading...")
+        children: t$1("Image is loading...")
       }),
       iconError: () => /* @__PURE__ */ jsx("div", {
-        children: t$2("\u{1F61F} Cannot load image, image link maybe broken")
+        children: t$1("\u{1F61F} Cannot load image, image link maybe broken")
       }),
       buttonPrev: hasMultipleImages ? void 0 : () => null,
       buttonNext: hasMultipleImages ? void 0 : () => null
@@ -13989,374 +14712,6 @@ function showPreviewImageDialog(imgUrl, filepath, allImages, startIndex = 0) {
     startIndex,
     onClose: cleanup2
   }), host);
-}
-const getPathOfImage = (vault, image2) => vault.getResourcePath(image2);
-const urlOnly = (raw) => {
-  const at = raw.search(/https?:\/\//);
-  return at >= 0 ? raw.slice(at) : raw.trim();
-};
-const resolveFilePath = (app2, rawName, altText) => {
-  const file = app2.metadataCache.getFirstLinkpathDest(decodeURIComponent(rawName), "");
-  if (file === null) {
-    return null;
-  }
-  const asFile = file;
-  return {
-    linkText: rawName,
-    altText: altText || "",
-    path: getPathOfImage(app2.vault, asFile),
-    filepath: asFile.path
-  };
-};
-const resolveWikiInternalLink = (app2, linkText) => {
-  const m2 = new RegExp(WIKI_IMAGE_URL_REG.source).exec(linkText);
-  if (!m2) {
-    return null;
-  }
-  return resolveFilePath(app2, m2[1] || "", m2[5] || "");
-};
-const resolveMDInternalLink = (app2, linkText) => {
-  const m2 = new RegExp(MARKDOWN_URL_REG.source).exec(linkText);
-  if (!m2) {
-    return null;
-  }
-  return resolveFilePath(app2, m2[5] || "", m2[2] || "");
-};
-function parseMemoImages(content, app2) {
-  const external = [];
-  const internal = [];
-  const webReg = new RegExp(MARKDOWN_WEB_URL_REG.source, "g");
-  let webMatch;
-  while ((webMatch = webReg.exec(content)) !== null) {
-    const url = urlOnly(webMatch[0]);
-    if (url && !external.includes(url)) {
-      external.push(url);
-    }
-  }
-  const mdReg = new RegExp(MARKDOWN_URL_REG.source, "g");
-  let mdMatch;
-  while ((mdMatch = mdReg.exec(content)) !== null) {
-    const link = mdMatch[0];
-    const target = mdMatch[5] || "";
-    if (/^https?:\/\//.test(target.trim())) {
-      if (!external.includes(target.trim())) {
-        external.push(target.trim());
-      }
-    } else {
-      const resolved = resolveMDInternalLink(app2, link);
-      if (resolved) {
-        internal.push(resolved);
-      }
-    }
-  }
-  const wikiReg = new RegExp(WIKI_IMAGE_URL_REG.source, "g");
-  let wikiMatch;
-  while ((wikiMatch = wikiReg.exec(content)) !== null) {
-    const resolved = resolveWikiInternalLink(app2, wikiMatch[0]);
-    if (resolved) {
-      internal.push(resolved);
-    }
-  }
-  const all = [
-    ...external.map((src) => ({ src })),
-    ...internal.map((l2) => ({ src: l2.path, filepath: l2.filepath }))
-  ];
-  return { external, internal, all };
-}
-const MemoRefBar = ({
-  content,
-  currentPath,
-  onOpenMemo
-}) => {
-  const refTargets = extractLinkTargets(content);
-  if (refTargets.length === 0)
-    return null;
-  return /* @__PURE__ */ jsx("div", {
-    className: "memo-ref-bar",
-    children: refTargets.map((target) => {
-      var _a;
-      const tm = memoService.getMemoByLinkTarget(target);
-      if (!tm) {
-        return /* @__PURE__ */ jsxs("span", {
-          className: "memo-ref-item missing",
-          children: ["\u2197 ", t$2("Reference target deleted")]
-        }, target);
-      }
-      const timeLabel = refTimeLabel((_a = tm.createdAt) != null ? _a : "", tm.path, currentPath);
-      const preview = refPreview(tm.content);
-      return /* @__PURE__ */ jsxs("span", {
-        className: "memo-ref-item",
-        title: refPreview(tm.content, 120) || timeLabel,
-        onClick: () => onOpenMemo(tm),
-        children: ["\u2197 ", timeLabel, "\xB7 ", preview]
-      }, target);
-    })
-  });
-};
-var react_1 = react.exports;
-var isFunction = function(setStateAction) {
-  return typeof setStateAction === "function";
-};
-var useStateRef = function(initialState) {
-  var _a = react_1.useState(initialState), state = _a[0], setState = _a[1];
-  var ref = react_1.useRef(state);
-  var dispatch = react_1.useCallback(function(setStateAction) {
-    ref.current = isFunction(setStateAction) ? setStateAction(ref.current) : setStateAction;
-    setState(ref.current);
-  }, []);
-  return [state, dispatch, ref];
-};
-var dist = useStateRef;
-const BOLD_TEXT_REG = /\*\*(.+?)\*\*/g;
-const MARK_TEXT_REG = /==([^=\n]+?)==/g;
-const EM_TEXT_REG = /\*(.+?)\*/g;
-const CODE_INLINE_REG = /(^|[^`])`([^`\n]+?)`([^`]|$)/g;
-const INTERNAL_MD_REG = /\[\[([^\]]+)\]\]/g;
-const EXRERNAL_MD_REG = /\[([^\]]+)\]\((([^\]]+).md)\)/g;
-const PLACEHOLDER = "\0";
-const parseCodePlaceholder = (line) => {
-  const head = `${PLACEHOLDER}CODE`;
-  if (!line.startsWith(head) || !line.endsWith(PLACEHOLDER))
-    return null;
-  const num = line.slice(head.length, line.length - PLACEHOLDER.length);
-  return /^\d+$/.test(num) ? Number(num) : null;
-};
-const encodeHtml = (htmlStr) => {
-  const t2 = createDiv();
-  t2.textContent = htmlStr;
-  return t2.innerHTML;
-};
-function renderMemoContentLines(src) {
-  const text = src.replace(/<br\s*\/?>/gi, "\n").replace(/&lt;br\s*\/?&gt;/gi, "\n");
-  const codeBlocks = [];
-  const masked = text.replace(/```[ \t]*\w*[ \t]*\r?\n?([\s\S]*?)```/g, (m2, code) => {
-    const langMatch = /^```(\w*)/.exec(m2);
-    const lang = langMatch ? langMatch[1] : "";
-    codeBlocks.push(`<pre lang='${lang}'>${encodeHtml(code.replace(/\n+$/, "").replace(/^\n/, ""))}</pre>`);
-    return `${PLACEHOLDER}CODE${codeBlocks.length - 1}${PLACEHOLDER}`;
-  });
-  const out = [];
-  let para = [];
-  const flushPara = () => {
-    if (para.length > 0) {
-      out.push(`<p>${para.map((s) => encodeHtml(s)).join("<br>")}</p>`);
-      para = [];
-    }
-  };
-  let quoteRows = [];
-  const buildQuoteHtml = (rows) => {
-    let html = "";
-    let depth = 0;
-    let inP = false;
-    const closeP = () => {
-      if (inP) {
-        html += "</p>";
-        inP = false;
-      }
-    };
-    for (const row of rows) {
-      if (row.text === "") {
-        closeP();
-        continue;
-      }
-      while (depth < row.depth) {
-        closeP();
-        html += "<blockquote>";
-        depth++;
-      }
-      while (depth > row.depth) {
-        closeP();
-        html += "</blockquote>";
-        depth--;
-      }
-      if (!inP) {
-        html += "<p>";
-        inP = true;
-      } else {
-        html += "<br>";
-      }
-      html += encodeHtml(row.text);
-    }
-    closeP();
-    while (depth > 0) {
-      html += "</blockquote>";
-      depth--;
-    }
-    return html;
-  };
-  const flushQuote = () => {
-    if (quoteRows.length > 0) {
-      out.push(buildQuoteHtml(quoteRows));
-      quoteRows = [];
-    }
-  };
-  const indentWidth = (line) => line.length - line.trimStart().length;
-  for (const line of masked.split("\n")) {
-    const codeIdx = parseCodePlaceholder(line);
-    if (codeIdx !== null) {
-      flushPara();
-      flushQuote();
-      out.push(codeBlocks[codeIdx]);
-      continue;
-    }
-    if (line.trim() === "") {
-      flushPara();
-      flushQuote();
-      continue;
-    }
-    const t2 = line.trim();
-    const pad = indentWidth(line);
-    if (t2.startsWith(">")) {
-      flushPara();
-      let rest = t2;
-      let depth = 0;
-      while (rest.startsWith(">")) {
-        depth++;
-        rest = rest.slice(1).trimStart();
-      }
-      quoteRows.push({ depth, text: rest });
-      continue;
-    }
-    const task = /^[-*]\s\[(.)\]\s+/.exec(t2);
-    const bullet = /^[-*]\s+/.exec(t2);
-    const num = /^(\d+)[.)]\s+/.exec(t2);
-    if (task || bullet || num) {
-      flushQuote();
-      flushPara();
-      let prefix;
-      let body;
-      if (task) {
-        const checked = /[xX]/.test(task[1]);
-        prefix = `<span class='todo-block' data-type='${checked ? "done" : "todo"}'>${checked ? "\u2705" : "\u2B1C"}</span>`;
-        body = t2.slice(task[0].length);
-      } else if (bullet) {
-        prefix = "<span class='counter-block'>\u2022</span>";
-        body = t2.slice(bullet[0].length);
-      } else {
-        prefix = `<span class='counter-block'>${num[1]}.</span>`;
-        body = t2.slice(num[0].length);
-      }
-      out.push(`<p class='memo-md-line' style='padding-left:${Math.min(pad * 9, 63)}px'>${prefix} ${encodeHtml(body)}</p>`);
-      continue;
-    }
-    flushQuote();
-    para.push(t2);
-  }
-  flushPara();
-  flushQuote();
-  return out.join("\n");
-}
-const parseMarkedToHtml = (htmlStr, memoid) => {
-  var _a, _b;
-  const pres = [];
-  const masked = htmlStr.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, (m2) => {
-    pres.push(m2);
-    return `${PLACEHOLDER}PRE${pres.length - 1}${PLACEHOLDER}`;
-  });
-  let text = masked.replace(BOLD_TEXT_REG, "<strong>$1</strong>").replace(MARK_TEXT_REG, "<mark>$1</mark>").replace(EM_TEXT_REG, "<em>$1</em>").replace(CODE_INLINE_REG, "$1<code>$2</code>$3").replace(/&amp;/g, "&");
-  if (memoid) {
-    if (INTERNAL_MD_REG.test(text)) {
-      const internalMD = text.match(INTERNAL_MD_REG);
-      for (let i = 0; i < ((_a = internalMD == null ? void 0 : internalMD.length) != null ? _a : 0); i++) {
-        const raw = internalMD[i];
-        if (!/(jpeg|jpg|gif|png|svg|bmp|webp)/g.test(raw)) {
-          const internalContent = getContentFromInternalLink(raw);
-          if (/\|/g.test(internalContent)) {
-            const [link, label2] = internalContent.split("|");
-            text = text.replace(raw, replaceMd(link, label2));
-          } else {
-            text = text.replace(raw, replaceMd(internalContent, ""));
-          }
-        }
-      }
-    }
-    if (EXRERNAL_MD_REG.test(text)) {
-      const externalMD = text.match(EXRERNAL_MD_REG);
-      for (let i = 0; i < ((_b = externalMD == null ? void 0 : externalMD.length) != null ? _b : 0); i++) {
-        const raw = externalMD[i];
-        if (!/(jpeg|jpg|gif|png|svg|bmp|webp)/g.test(raw)) {
-          const link = getContentFromExternalLink(raw);
-          const label2 = getLabelFromExternalLink(raw);
-          text = text.replace(raw, replaceMd(link, label2));
-        }
-      }
-    }
-  }
-  for (let i = 0; i < pres.length; i++) {
-    text = text.replace(`${PLACEHOLDER}PRE${i}${PLACEHOLDER}`, pres[i]);
-  }
-  return text;
-};
-const replaceMd = (internalLink, label2) => {
-  const { metadataCache } = appStore.getState().dailyNotesState.app;
-  const file = metadataCache.getFirstLinkpathDest(decodeURIComponent(internalLink), "");
-  if (file instanceof require$$0.TFile) {
-    if (label2) {
-      return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link">${label2}</a>`;
-    }
-    return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link">${internalLink}</a>`;
-  } else if (label2) {
-    return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link is-unresolved">${label2}</a>`;
-  }
-  return `<a data-href="${internalLink}" data-type="link" data-filepath="${internalLink}" class="internal-link is-unresolved">${internalLink}</a>`;
-};
-const getContentFromInternalLink = (line) => {
-  var _a;
-  return (_a = /\[\[([^\]]+)\]\]/g.exec(line)) == null ? void 0 : _a[1];
-};
-const getLabelFromExternalLink = (line) => {
-  var _a;
-  return (_a = EXRERNAL_MD_REG.exec(line)) == null ? void 0 : _a[1];
-};
-const getContentFromExternalLink = (line) => {
-  var _a;
-  return (_a = /\[([^\]]+)\]\((([^\]]+).md)\)/g.exec(line)) == null ? void 0 : _a[3];
-};
-var memoCardDialog = "";
-function SvgClose(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    width: 24,
-    height: 24,
-    fill: "#37352f",
-    viewBox: "0 0 24 24",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    fill: "none",
-    d: "M0 0h24v24H0V0z"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
-  }));
-}
-function SvgEdit(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    height: "20px",
-    viewBox: "0 0 24 24",
-    width: "20px",
-    fill: "#37352f",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M0 0h24v24H0V0z",
-    fill: "none"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"
-  }));
-}
-function SvgDelete(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    height: "20px",
-    viewBox: "0 0 24 24",
-    width: "20px",
-    fill: "#37352f",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M0 0h24v24H0V0z",
-    fill: "none"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-  }));
 }
 function SvgImage(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {
@@ -14427,7 +14782,7 @@ const Image$1 = (props) => {
       })
     }), loadState === "error" && /* @__PURE__ */ jsx("span", {
       className: "image-placeholder",
-      children: t$2("Image load failed")
+      children: t$1("Image load failed")
     })]
   });
 };
@@ -14486,7 +14841,26 @@ const MemoImage = (props) => {
     }, idx))
   });
 };
+function tryOpenInternalLink(e, sourcePath, closeDialog) {
+  const anchor = e.target instanceof Element ? e.target.closest("a.internal-link") : null;
+  if (!anchor) {
+    return false;
+  }
+  e.preventDefault();
+  const linkText = anchor.getAttribute("data-href");
+  if (linkText) {
+    closeDialog == null ? void 0 : closeDialog();
+    const {
+      workspace
+    } = appStore.getState().dailyNotesState.app;
+    void workspace.openLinkText(linkText, sourcePath, !require$$0.Platform.isMobile);
+  }
+  return true;
+}
 const MemoCardDialog = (props) => {
+  const {
+    destroy
+  } = props;
   const showSeconds = appStore.getState().settingsState.settings.TimeFormat !== "HH:mm";
   const [memo2, setMemo] = react.exports.useState({
     ...props.memo,
@@ -14494,6 +14868,29 @@ const MemoCardDialog = (props) => {
   });
   const [linkMemos, setLinkMemos] = react.exports.useState([]);
   const [linkedMemos, setLinkedMemos] = react.exports.useState([]);
+  const [refSortOrder, setRefSortOrder] = react.exports.useState("desc");
+  react.exports.useEffect(() => {
+    const {
+      workspace
+    } = appStore.getState().dailyNotesState.app;
+    const handleActiveLeafChange = () => {
+      var _a;
+      const view = (_a = workspace.getMostRecentLeaf()) == null ? void 0 : _a.view;
+      if (view && view.getViewType() !== MEMOS_VIEW_TYPE) {
+        destroy();
+      }
+    };
+    const ref = workspace.on("active-leaf-change", handleActiveLeafChange);
+    return () => workspace.offref(ref);
+  }, [destroy]);
+  const sortedLinkedMemos = react.exports.useMemo(() => {
+    const items = [...linkedMemos];
+    items.sort((a, b) => {
+      const diff = utils$1.getTimeStampByDate(b.createdAt) - utils$1.getTimeStampByDate(a.createdAt);
+      return refSortOrder === "asc" ? -diff : diff;
+    });
+    return items;
+  }, [linkedMemos, refSortOrder]);
   react.exports.useEffect(() => {
     const fetchLinkedMemos = async () => {
       try {
@@ -14514,7 +14911,7 @@ const MemoCardDialog = (props) => {
         }
         setLinkMemos([...linkMemos2]);
         const linkedMemos2 = memoService.getLinkedMemos(memo2);
-        setLinkedMemos(linkedMemos2.sort((a, b) => utils$1.getTimeStampByDate(b.createdAt) - utils$1.getTimeStampByDate(a.createdAt)).map((m2) => ({
+        setLinkedMemos(linkedMemos2.map((m2) => ({
           ...m2,
           createdAtStr: utils$1.getDateTimeString(m2.createdAt, showSeconds),
           dateStr: utils$1.getDateString(m2.createdAt)
@@ -14525,10 +14922,13 @@ const MemoCardDialog = (props) => {
     void fetchLinkedMemos();
   }, [memo2.id]);
   const handleMemoContentClick = react.exports.useCallback(async (e) => {
-    var _a;
+    var _a, _b;
+    if (tryOpenInternalLink(e, (_a = memo2.path) != null ? _a : "", destroy)) {
+      return;
+    }
     const targetEl = e.target;
     if (targetEl.className === "memo-link-text") {
-      const nextMemoId = (_a = targetEl.dataset) == null ? void 0 : _a.value;
+      const nextMemoId = (_b = targetEl.dataset) == null ? void 0 : _b.value;
       const memoTemp = memoService.getMemoByLinkTarget(nextMemoId != null ? nextMemoId : "");
       if (memoTemp) {
         const nextMemo = {
@@ -14539,11 +14939,11 @@ const MemoCardDialog = (props) => {
         setLinkedMemos([]);
         setMemo(nextMemo);
       } else {
-        new require$$0.Notice(t$2("No memo found"));
+        new require$$0.Notice(t$1("No memo found"));
         targetEl.classList.remove("memo-link-text");
       }
     }
-  }, []);
+  }, [memo2.path, destroy]);
   const handleLinkedMemoClick = react.exports.useCallback((memo22) => {
     setLinkMemos([]);
     setLinkedMemos([]);
@@ -14557,6 +14957,17 @@ const MemoCardDialog = (props) => {
   const deleteTimerRef = react.exports.useRef(null);
   const handleDeleteMemoClick = react.exports.useCallback(async () => {
     var _a;
+    const linked = memoService.getLinkedMemos(memo2);
+    if (linked.length > 0) {
+      setShowConfirmDelete(false);
+      showDeleteMemoDialog(memo2, linked, () => {
+        if (globalStateService.getState().editMemoId === memo2.id) {
+          globalStateService.setEditMemoId("");
+        }
+        props.destroy();
+      });
+      return;
+    }
     if (!showConfirmDelete) {
       setShowConfirmDelete(true);
       if (deleteTimerRef.current)
@@ -14578,105 +14989,118 @@ const MemoCardDialog = (props) => {
       new require$$0.Notice((_a = error == null ? void 0 : error.message) != null ? _a : error);
     }
   }, [memo2, showConfirmDelete]);
-  return /* @__PURE__ */ jsxs(Fragment, {
+  return /* @__PURE__ */ jsxs("div", {
+    className: "memo-card-container",
     children: [/* @__PURE__ */ jsxs("div", {
-      className: "memo-card-container",
-      children: [/* @__PURE__ */ jsxs("div", {
-        className: "header-container",
-        children: [/* @__PURE__ */ jsx("p", {
-          className: "time-text",
-          children: memo2.createdAtStr
-        }), /* @__PURE__ */ jsxs("div", {
-          className: "btns-container",
-          children: [/* @__PURE__ */ jsx("button", {
-            className: `btn delete-btn ${showConfirmDelete ? "confirm" : ""}`,
-            title: showConfirmDelete ? appStore.getState().settingsState.settings.EnableRecycleBin ? t$2("CONFIRM\uFF01") : t$2("DELETE FOREVER?") : t$2("DELETE"),
-            onClick: handleDeleteMemoClick,
-            children: /* @__PURE__ */ jsx(SvgDelete, {
-              className: "icon-img"
-            })
-          }), /* @__PURE__ */ jsx("button", {
-            className: "btn edit-btn",
-            onClick: handleEditMemoBtnClick,
-            children: /* @__PURE__ */ jsx(SvgEdit, {
-              className: "icon-img"
-            })
-          }), /* @__PURE__ */ jsx("button", {
-            className: "btn close-btn",
-            onClick: props.destroy,
-            children: /* @__PURE__ */ jsx(SvgClose, {
-              className: "icon-img"
-            })
-          })]
-        })]
+      className: "header-container",
+      children: [/* @__PURE__ */ jsx("p", {
+        className: "time-text",
+        children: memo2.createdAtStr
       }), /* @__PURE__ */ jsxs("div", {
-        className: "memo-container",
-        children: [/* @__PURE__ */ jsx("div", {
-          className: "memo-content-text",
-          onClick: handleMemoContentClick,
-          dangerouslySetInnerHTML: {
-            __html: formatMemoContent(memo2.content, {
-              tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
-            })
-          }
-        }), /* @__PURE__ */ jsx(MemoImage, {
-          memo: memo2.content
+        className: "btns-container",
+        children: [/* @__PURE__ */ jsx("button", {
+          className: `btn delete-btn ${showConfirmDelete ? "confirm" : ""}`,
+          title: showConfirmDelete ? appStore.getState().settingsState.settings.EnableRecycleBin ? t$1("CONFIRM\uFF01") : t$1("DELETE FOREVER?") : t$1("DELETE"),
+          onClick: handleDeleteMemoClick,
+          children: /* @__PURE__ */ jsx(SvgDelete, {
+            className: "icon-img"
+          })
+        }), /* @__PURE__ */ jsx("button", {
+          className: "btn edit-btn",
+          onClick: handleEditMemoBtnClick,
+          children: /* @__PURE__ */ jsx(SvgEdit, {
+            className: "icon-img"
+          })
+        }), /* @__PURE__ */ jsx("button", {
+          className: "btn close-btn",
+          onClick: props.destroy,
+          children: /* @__PURE__ */ jsx(SvgClose, {
+            className: "icon-img"
+          })
+        })]
+      })]
+    }), /* @__PURE__ */ jsxs("div", {
+      className: "memo-container",
+      children: [/* @__PURE__ */ jsx("div", {
+        className: "memo-content-text",
+        onClick: handleMemoContentClick,
+        dangerouslySetInnerHTML: {
+          __html: formatMemoContent(memo2.content, {
+            memoid: memo2.id,
+            tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
+          })
+        }
+      }), /* @__PURE__ */ jsx(MemoImage, {
+        memo: memo2.content
+      })]
+    }), linkMemos.length > 0 ? /* @__PURE__ */ jsxs("section", {
+      className: "linked-memos-section",
+      children: [/* @__PURE__ */ jsx("div", {
+        className: "section-header",
+        children: /* @__PURE__ */ jsxs("span", {
+          className: "section-title",
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "section-count",
+            children: linkMemos.length
+          }), t$1("LINKED")]
+        })
+      }), /* @__PURE__ */ jsx("div", {
+        className: "section-list",
+        children: linkMemos.map((m2) => /* @__PURE__ */ jsxs("div", {
+          className: "linked-memo-container",
+          onClick: () => handleLinkedMemoClick(m2),
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "ref-comment-time",
+            children: m2.dateStr
+          }), /* @__PURE__ */ jsx("span", {
+            className: "linked-memo-preview",
+            children: refPreview(m2.content, 100)
+          })]
+        }, m2.id))
+      })]
+    }) : null, linkedMemos.length > 0 ? /* @__PURE__ */ jsxs("section", {
+      className: "linked-memos-section ref-comment-list",
+      children: [/* @__PURE__ */ jsxs("div", {
+        className: "section-header",
+        children: [/* @__PURE__ */ jsxs("span", {
+          className: "section-title",
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "section-count",
+            children: linkedMemos.length
+          }), t$1("REFS")]
+        }), /* @__PURE__ */ jsxs("button", {
+          type: "button",
+          className: "sort-toggle",
+          title: refSortOrder === "desc" ? t$1("SORT_ASC") : t$1("SORT_DESC"),
+          onClick: () => setRefSortOrder((order2) => order2 === "desc" ? "asc" : "desc"),
+          children: [refSortOrder === "desc" ? "\u2193" : "\u2191", " ", refSortOrder === "desc" ? t$1("SORT_DESC") : t$1("SORT_ASC")]
         })]
       }), /* @__PURE__ */ jsx("div", {
-        className: "layer-container"
-      }), linkMemos.map((_, idx) => {
-        if (idx < 4) {
-          return /* @__PURE__ */ jsx("div", {
-            className: "background-layer-container",
-            style: {
-              bottom: (idx + 1) * -3 + "px",
-              left: (idx + 1) * 5 + "px",
-              width: `calc(100% - ${(idx + 1) * 10}px)`,
-              zIndex: -idx - 1
+        className: "section-list",
+        children: sortedLinkedMemos.map((m2) => /* @__PURE__ */ jsxs("div", {
+          className: "ref-comment-item",
+          onClick: (e) => {
+            var _a;
+            if (tryOpenInternalLink(e, (_a = m2.path) != null ? _a : "", destroy))
+              return;
+            if (e.target.closest("a"))
+              return;
+            handleLinkedMemoClick(m2);
+          },
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "ref-comment-time",
+            children: m2.createdAtStr
+          }), /* @__PURE__ */ jsx("div", {
+            className: "ref-comment-content",
+            dangerouslySetInnerHTML: {
+              __html: formatMemoContent(m2.content, {
+                memoid: m2.id,
+                tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
+              })
             }
-          }, idx);
-        } else {
-          return null;
-        }
+          })]
+        }, m2.id))
       })]
-    }), linkMemos.length > 0 ? /* @__PURE__ */ jsxs("div", {
-      className: "linked-memos-wrapper ref-comment-list",
-      children: [/* @__PURE__ */ jsxs("p", {
-        className: "normal-text",
-        children: [linkMemos.length, " ", t$2("LINKED")]
-      }), linkMemos.map((m2) => /* @__PURE__ */ jsxs("div", {
-        className: "linked-memo-container",
-        onClick: () => handleLinkedMemoClick(m2),
-        children: [/* @__PURE__ */ jsxs("span", {
-          className: "time-text",
-          children: [m2.dateStr, " "]
-        }), refPreview(m2.content, 100)]
-      }, m2.id))]
-    }) : null, linkedMemos.length > 0 ? /* @__PURE__ */ jsxs("div", {
-      className: "linked-memos-wrapper ref-comment-list",
-      children: [/* @__PURE__ */ jsxs("p", {
-        className: "normal-text",
-        children: [linkedMemos.length, " ", t$2("REFS")]
-      }), linkedMemos.map((m2) => /* @__PURE__ */ jsxs("div", {
-        className: "ref-comment-item",
-        onClick: (e) => {
-          if (e.target.closest("a"))
-            return;
-          handleLinkedMemoClick(m2);
-        },
-        children: [/* @__PURE__ */ jsx("span", {
-          className: "ref-comment-time",
-          children: m2.createdAtStr
-        }), /* @__PURE__ */ jsx("div", {
-          className: "ref-comment-content",
-          dangerouslySetInnerHTML: {
-            __html: formatMemoContent(m2.content, {
-              memoid: m2.id,
-              tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
-            })
-          }
-        })]
-      }, m2.id))]
     }) : null]
   });
 };
@@ -14687,6 +15111,173 @@ function showMemoCardDialog(memo2) {
     memo: memo2
   });
 }
+const cachedResourceMap = /* @__PURE__ */ new Map();
+const convertResourceToDataURL = async (url, useCache = true) => {
+  const { vault } = dailyNotesService.getState().app;
+  if (useCache && cachedResourceMap.has(url)) {
+    return Promise.resolve(cachedResourceMap.get(url));
+  }
+  if (!/(http|https)/g.test(url)) {
+    if (await vault.adapter.exists(url)) {
+      const buffer = await vault.adapter.readBinary(url);
+      const arr = new Uint8Array(buffer);
+      const blob = new Blob([arr], { type: "image/png" });
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64Url = reader.result;
+          cachedResourceMap.set(url, base64Url);
+          resolve(base64Url);
+        };
+        reader.readAsDataURL(blob);
+      });
+    }
+  } else {
+    try {
+      const buffer = (await downloadFile(url)).buffer;
+      const blob = new Blob([buffer], { type: "image/png" });
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64Url = reader.result;
+          cachedResourceMap.set(url, base64Url);
+          resolve(base64Url);
+        };
+        reader.readAsDataURL(blob);
+      });
+    } catch (error) {
+      console.error("convertResourceToDataURL failed:", url, error);
+    }
+  }
+};
+const downloadFile = async (url) => {
+  try {
+    const response = await require$$0.requestUrl({ url });
+    if (response.status !== 200) {
+      return {
+        ok: false,
+        msg: String(response.status)
+      };
+    }
+    return {
+      ok: true,
+      msg: "ok",
+      buffer: response.arrayBuffer
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      msg: err
+    };
+  }
+};
+const getCloneStyledElement = async (element) => {
+  const clonedElementContainer = createEl(element.tagName);
+  clonedElementContainer.append(...Array.from(element.childNodes, (node) => node.cloneNode(true)));
+  const applyStyles2 = async (sourceElement, clonedElement) => {
+    var _a;
+    if (!sourceElement || !clonedElement) {
+      return;
+    }
+    const sourceStyles = window.getComputedStyle(sourceElement);
+    if (sourceElement.tagName === "IMG") {
+      try {
+        const url = await convertResourceToDataURL(
+          (_a = sourceElement.getAttribute("path")) != null ? _a : sourceElement.getAttribute("src")
+        );
+        clonedElement.src = url;
+      } catch {
+      }
+    } else if (sourceElement.className === "property-image") {
+      try {
+        const imageUrl = sourceElement.style.backgroundImage;
+        const url = await convertResourceToDataURL(imageUrl);
+        clonedElement.style.backgroundImage = url;
+      } catch {
+      }
+    }
+    for (const item of sourceStyles) {
+      clonedElement.style.setProperty(
+        item,
+        sourceStyles.getPropertyValue(item),
+        sourceStyles.getPropertyPriority(item)
+      );
+    }
+    for (let i = 0; i < clonedElement.childElementCount; i++) {
+      await applyStyles2(sourceElement.children[i], clonedElement.children[i]);
+    }
+  };
+  await applyStyles2(element, clonedElementContainer);
+  return clonedElementContainer;
+};
+const getElementSize = (element) => {
+  const { width, height } = window.getComputedStyle(element);
+  return {
+    width: parseInt(width.replace("px", "")),
+    height: parseInt(height.replace("px", ""))
+  };
+};
+const convertSVGToDataURL = (svg) => {
+  const xml = new XMLSerializer().serializeToString(svg);
+  const url = encodeURIComponent(xml);
+  return `data:image/svg+xml;charset=utf-8,${url}`;
+};
+const generateSVGElement = (width, height, element) => {
+  const xmlNS = "http://www.w3.org/2000/svg";
+  const svgElement = document.createElementNS(xmlNS, "svg");
+  svgElement.setAttribute("width", `${width}`);
+  svgElement.setAttribute("height", `${height}`);
+  svgElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  const foreignObject = document.createElementNS(xmlNS, "foreignObject");
+  foreignObject.setAttribute("width", "100%");
+  foreignObject.setAttribute("height", "100%");
+  foreignObject.setAttribute("x", "0");
+  foreignObject.setAttribute("y", "0");
+  foreignObject.setAttribute("externalResourcesRequired", "true");
+  foreignObject.appendChild(element);
+  svgElement.appendChild(foreignObject);
+  return svgElement;
+};
+const toSVG = async (element, options) => {
+  const { width, height } = getElementSize(element);
+  const clonedElement = await getCloneStyledElement(element);
+  if (options == null ? void 0 : options.backgroundColor) {
+    clonedElement.setCssStyles({ backgroundColor: options.backgroundColor });
+  }
+  const svg = generateSVGElement(width, height, clonedElement);
+  const url = convertSVGToDataURL(svg);
+  return url;
+};
+const toCanvas = async (element, options) => {
+  const url = await toSVG(element, options);
+  const imageEl = new Image();
+  imageEl.src = url;
+  const ratio = (options == null ? void 0 : options.pixelRatio) || 1;
+  const { width, height } = getElementSize(element);
+  const canvas = createEl("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) {
+    return Promise.reject(new Error("Canvas error"));
+  }
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  canvas.style.width = `${width}`;
+  canvas.style.height = `${height}`;
+  if ((options == null ? void 0 : options.backgroundColor) || document.body.classList.contains("theme-dark")) {
+    context.fillStyle = options.backgroundColor || "#1f1f1f";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  return new Promise((resolve) => {
+    imageEl.onload = () => {
+      context.drawImage(imageEl, 0, 0, canvas.width, canvas.height);
+      resolve(canvas);
+    };
+  });
+};
+const toImage = async (element, options) => {
+  const canvas = await toCanvas(element, options);
+  return canvas.toDataURL();
+};
 const OnlyWhen = (props) => {
   const {
     children,
@@ -14878,7 +15469,7 @@ const ShareMemoImageDialog = (props) => {
   };
   const handleImageOnLoad = (ev) => {
     if (ev.type === "error") {
-      new require$$0.Notice(t$2("Image load failed"));
+      new require$$0.Notice(t$1("Image load failed"));
       ev.target.remove();
     }
     setImgAmount((n2) => n2 - 1);
@@ -14891,7 +15482,7 @@ const ShareMemoImageDialog = (props) => {
         children: [/* @__PURE__ */ jsx("span", {
           className: "icon-text",
           children: "\u{1F970}"
-        }), t$2("Share Memo Image")]
+        }), t$1("Share Memo Image")]
       }), /* @__PURE__ */ jsxs("div", {
         className: "btn-group",
         children: [/* @__PURE__ */ jsx("button", {
@@ -14914,7 +15505,7 @@ const ShareMemoImageDialog = (props) => {
         className: `tip-words-container ${shortcutImgUrl ? "finish" : "loading"}`,
         children: /* @__PURE__ */ jsx("p", {
           className: "tip-text",
-          children: shortcutImgUrl ? t$2("\u2197Click the button to save") : t$2("Image is generating...")
+          children: shortcutImgUrl ? t$1("\u2197Click the button to save") : t$1("Image is generating...")
         })
       }), /* @__PURE__ */ jsxs("div", {
         className: "memo-container",
@@ -15072,6 +15663,78 @@ function SvgTask(props) {
     d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM17.99 9l-1.41-1.42-6.59 6.59-2.58-2.57-1.42 1.41 4 3.99z"
   }));
 }
+let audioCtx = null;
+function getContext() {
+  try {
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === "suspended") {
+      void audioCtx.resume();
+    }
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+function clampVolume(volume, fallback) {
+  const value = typeof volume === "number" ? volume : fallback;
+  return Math.max(0, Math.min(1, value / 100));
+}
+function scheduleNote(ctx, master, frequency, start2, duration, peak) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(frequency, start2);
+  gain.gain.setValueAtTime(1e-4, start2);
+  gain.gain.exponentialRampToValueAtTime(Math.max(peak, 1e-3), start2 + 0.01);
+  gain.gain.exponentialRampToValueAtTime(1e-4, start2 + duration);
+  osc.connect(gain);
+  gain.connect(master);
+  osc.start(start2);
+  osc.stop(start2 + duration + 0.02);
+}
+function playPair(freqA, freqB, duration, gap, peak, volume) {
+  const ctx = getContext();
+  if (!ctx) {
+    return;
+  }
+  const master = ctx.createGain();
+  master.gain.value = clampVolume(volume, 25);
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -8;
+  limiter.knee.value = 8;
+  limiter.ratio.value = 12;
+  limiter.attack.value = 2e-3;
+  limiter.release.value = 0.1;
+  master.connect(limiter);
+  limiter.connect(ctx.destination);
+  const start2 = ctx.currentTime + 5e-3;
+  scheduleNote(ctx, master, freqA, start2, duration, peak);
+  scheduleNote(ctx, master, freqB, start2 + gap, duration, peak * 0.9);
+}
+function playTaskToggleSound(done) {
+  const settings = appStore.getState().settingsState.settings;
+  if (!settings.UiSound) {
+    return;
+  }
+  if (done) {
+    playPair(660, 990, 0.13, 0.075, 1.2, settings.TaskSoundVolume);
+  } else {
+    playPair(990, 660, 0.13, 0.075, 1.1, settings.TaskSoundVolume);
+  }
+}
+function playModeSwitchSound(toTask) {
+  const settings = appStore.getState().settingsState.settings;
+  if (!settings.UiSound) {
+    return;
+  }
+  if (toTask) {
+    playPair(560, 840, 0.07, 0.05, 1.52, settings.ModeSoundVolume);
+  } else {
+    playPair(840, 560, 0.07, 0.05, 1.52, settings.ModeSoundVolume);
+  }
+}
 const Memo = (props) => {
   var _a;
   const {
@@ -15154,6 +15817,7 @@ const Memo = (props) => {
   const handleToggleTaskClick = react.exports.useCallback(async (e) => {
     e.stopPropagation();
     e.preventDefault();
+    playTaskToggleSound(propsMemo.memoType !== "TASK-DONE");
     try {
       await memoService.toggleMemoTask(propsMemo);
     } catch (error) {
@@ -15256,6 +15920,17 @@ const Memo = (props) => {
     });
   };
   const handleDeleteMemoClick = async () => {
+    const linkedMemos = memoService.getLinkedMemos(propsMemo);
+    if (linkedMemos.length > 0) {
+      setMenuOpen(false);
+      toggleConfirmDeleteBtn(false);
+      showDeleteMemoDialog(propsMemo, linkedMemos, () => {
+        if (globalStateService.getState().editMemoId === propsMemo.id) {
+          globalStateService.setEditMemoId("");
+        }
+      });
+      return;
+    }
     if (!showConfirmDeleteBtn) {
       toggleConfirmDeleteBtn();
       return;
@@ -15301,7 +15976,7 @@ const Memo = (props) => {
       if (memoTemp) {
         showMemoCardDialog(memoTemp);
       } else {
-        new require$$0.Notice(t$2("No memo found"));
+        new require$$0.Notice(t$1("No memo found"));
         targetEl.classList.remove("memo-link-text");
       }
     } else if (targetEl.className === "todo-block")
@@ -15332,7 +16007,7 @@ const Memo = (props) => {
           children: utils$1.getDateTimeString(propsMemo.createdAt, settings.TimeFormat !== "HH:mm")
         }), isTaskCard ? /* @__PURE__ */ jsx("span", {
           className: `memo-task-toggle ${propsMemo.memoType === "TASK-DONE" ? "done" : ""}`,
-          title: t$2(propsMemo.memoType === "TASK-DONE" ? "Mark as todo" : "Mark as done"),
+          title: t$1(propsMemo.memoType === "TASK-DONE" ? "Mark as todo" : "Mark as done"),
           onClick: handleToggleTaskClick,
           children: propsMemo.memoType === "TASK-DONE" ? /* @__PURE__ */ jsx(SvgTask, {}) : /* @__PURE__ */ jsx(SvgTaskBlank, {})
         }) : null]
@@ -15340,7 +16015,7 @@ const Memo = (props) => {
         className: "memo-top-right-wrapper",
         children: [/* @__PURE__ */ jsx("span", {
           className: `reply-button-wrapper ${markActive ? "active" : ""}`,
-          title: markActive ? t$2("Reply to this memo") : t$2("Reply"),
+          title: markActive ? t$1("Reply to this memo") : t$1("Reply"),
           onClick: handleMarkMemoClick,
           children: /* @__PURE__ */ jsx(SvgReply, {
             className: "icon-img"
@@ -15365,32 +16040,32 @@ const Memo = (props) => {
                 type: "button",
                 className: "btn",
                 onClick: handleShowMemoStoryDialog,
-                children: t$2("READ")
+                children: t$1("READ")
               }), /* @__PURE__ */ jsx("button", {
                 type: "button",
                 className: "btn",
                 onClick: handleGenMemoImageBtnClick,
-                children: t$2("SHARE")
+                children: t$1("SHARE")
               }), /* @__PURE__ */ jsx("button", {
                 type: "button",
                 className: "btn",
                 onClick: handleEditMemoClick,
-                children: t$2("EDIT")
+                children: t$1("EDIT")
               }), /* @__PURE__ */ jsx("button", {
                 type: "button",
                 className: "btn",
                 onClick: handleToggleTaskTypeClick,
-                children: isTaskCard ? t$2("TURN INTO MEMO") : t$2("TURN INTO TASK")
+                children: isTaskCard ? t$1("TURN INTO MEMO") : t$1("TURN INTO TASK")
               }), /* @__PURE__ */ jsx("button", {
                 type: "button",
                 className: "btn",
                 onClick: () => handleSourceMemoClick(propsMemo),
-                children: t$2("SOURCE")
+                children: t$1("SOURCE")
               }), /* @__PURE__ */ jsx("button", {
                 type: "button",
                 className: `btn delete-btn ${showConfirmDeleteBtn ? "final-confirm" : ""}`,
                 onClick: handleDeleteMemoClick,
-                children: showConfirmDeleteBtn ? settings.EnableRecycleBin ? t$2("CONFIRM\uFF01") : t$2("DELETE FOREVER?") : t$2("DELETE")
+                children: showConfirmDeleteBtn ? settings.EnableRecycleBin ? t$1("CONFIRM\uFF01") : t$1("DELETE FOREVER?") : t$1("DELETE")
               })]
             })
           })]
@@ -15414,11 +16089,11 @@ const Memo = (props) => {
       onOpenMemo: (tm) => showMemoCardDialog(tm)
     }), referenced.length > 0 && /* @__PURE__ */ jsxs("div", {
       className: "memo-referenced-bar",
-      title: `${referenced.length} ${t$2("REFS")}`,
+      title: `${referenced.length} ${t$1("REFS")}`,
       onClick: () => showMemoCardDialog(propsMemo),
       children: [/* @__PURE__ */ jsxs("span", {
         className: "memo-ref-count",
-        children: [referenced.length, " ", t$2("REFS")]
+        children: [referenced.length, " ", t$1("REFS")]
       }), referencedTop.map((m2) => {
         var _a2;
         return /* @__PURE__ */ jsxs("span", {
@@ -15479,481 +16154,6 @@ function formatMemoContent(content, options) {
   }
   return tempDivContainer.innerHTML;
 }
-var dailyMemo = "";
-const DailyMemo = (props) => {
-  const {
-    app: app2
-  } = appStore.getState().dailyNotesState;
-  const {
-    memo: propsMemo
-  } = props;
-  const showSeconds = appStore.getState().settingsState.settings.TimeFormat !== "HH:mm";
-  const memo2 = {
-    ...propsMemo,
-    createdAtStr: utils$1.getDateTimeString(propsMemo.createdAt, showSeconds),
-    timeStr: utils$1.getTimeString(propsMemo.createdAt, showSeconds)
-  };
-  const {
-    external,
-    internal
-  } = parseMemoImages(memo2.content, app2);
-  const allImages = [...external.map((u2) => ({
-    src: u2
-  })), ...internal.map((img) => ({
-    src: img.path,
-    filepath: img.filepath
-  }))];
-  return /* @__PURE__ */ jsxs("div", {
-    className: "daily-memo-wrapper",
-    children: [/* @__PURE__ */ jsx("div", {
-      className: "time-wrapper",
-      children: /* @__PURE__ */ jsx("span", {
-        className: "normal-text",
-        children: memo2.timeStr
-      })
-    }), /* @__PURE__ */ jsxs("div", {
-      className: "memo-content-container",
-      children: [/* @__PURE__ */ jsx("div", {
-        className: "memo-content-text",
-        dangerouslySetInnerHTML: {
-          __html: formatMemoContent(memo2.content, {
-            tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
-          })
-        }
-      }), /* @__PURE__ */ jsx(Only, {
-        when: external.length > 0,
-        children: /* @__PURE__ */ jsx("div", {
-          className: "images-container",
-          children: external.map((imgUrl, idx) => /* @__PURE__ */ jsx(Image$1, {
-            className: "memo-img",
-            imgUrl,
-            alt: "",
-            referrerPolicy: "no-referrer",
-            allImages,
-            index: idx
-          }, idx))
-        })
-      }), /* @__PURE__ */ jsx(Only, {
-        when: internal.length > 0,
-        children: /* @__PURE__ */ jsx("div", {
-          className: "images-container internal-embed image-embed is-loaded",
-          children: internal.map((imgUrl, idx) => /* @__PURE__ */ jsx(Image$1, {
-            className: "memo-img",
-            imgUrl: imgUrl.path,
-            alt: imgUrl.altText,
-            filepath: imgUrl.filepath,
-            allImages,
-            index: external.length + idx
-          }, idx))
-        })
-      })]
-    })]
-  });
-};
-var datePicker = "";
-function SvgArrowLeft(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    height: "24px",
-    viewBox: "0 0 24 24",
-    width: "24px",
-    fill: "#37352f",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M0 0h24v24H0V0z",
-    fill: "none"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59z"
-  }));
-}
-function SvgArrowRight(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    height: "24px",
-    viewBox: "0 0 24 24",
-    width: "24px",
-    fill: "#37352f",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M0 0h24v24H0V0z",
-    fill: "none"
-  }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6-6-6z"
-  }));
-}
-const DatePicker = (props) => {
-  var _a, _b;
-  const {
-    className,
-    datestamp,
-    handleDateStampChange
-  } = props;
-  const [currentDateStamp, setCurrentDateStamp] = react.exports.useState(getMonthFirstDayDateStamp(datestamp));
-  react.exports.useEffect(() => {
-    setCurrentDateStamp(getMonthFirstDayDateStamp(datestamp));
-  }, [datestamp]);
-  const firstDate = new Date(currentDateStamp);
-  const firstDateDay = firstDate.getDay() === 0 ? 7 : firstDate.getDay();
-  const dayList = [];
-  for (let i = 0; i < firstDateDay; i++) {
-    dayList.push({
-      date: 0,
-      datestamp: firstDate.getTime() - DAILY_TIMESTAMP * (7 - i)
-    });
-  }
-  const dayAmount = getMonthDayAmount(currentDateStamp);
-  for (let i = 1; i <= dayAmount; i++) {
-    dayList.push({
-      date: i,
-      datestamp: firstDate.getTime() + DAILY_TIMESTAMP * (i - 1)
-    });
-  }
-  const handleDateItemClick = (datestamp2) => {
-    handleDateStampChange(datestamp2);
-  };
-  const handleChangeMonthBtnClick = (i) => {
-    const year = firstDate.getFullYear();
-    const month = firstDate.getMonth() + 1;
-    let nextDateStamp;
-    if (month === 1 && i === -1) {
-      nextDateStamp = new Date(`${year - 1}/12/1`).getTime();
-    } else if (month === 12 && i === 1) {
-      nextDateStamp = new Date(`${year + 1}/1/1`).getTime();
-    } else {
-      nextDateStamp = new Date(`${year}/${month + i}/1`).getTime();
-    }
-    setCurrentDateStamp(getMonthFirstDayDateStamp(nextDateStamp));
-  };
-  return /* @__PURE__ */ jsxs("div", {
-    className: `date-picker-wrapper ${className}`,
-    children: [/* @__PURE__ */ jsxs("div", {
-      className: "date-picker-header",
-      children: [/* @__PURE__ */ jsx("span", {
-        className: "btn-text",
-        onClick: () => handleChangeMonthBtnClick(-1),
-        children: /* @__PURE__ */ jsx(SvgArrowLeft, {
-          className: "icon-img"
-        })
-      }), /* @__PURE__ */ jsxs("span", {
-        className: "normal-text",
-        children: [firstDate.getFullYear(), " ", t$2("year"), " ", (_a = t$2("monthsShort")[firstDate.getMonth()]) != null ? _a : firstDate.getMonth() + 1, " ", (_b = t$2("month")) != null ? _b : ""]
-      }), /* @__PURE__ */ jsx("span", {
-        className: "btn-text",
-        onClick: () => handleChangeMonthBtnClick(1),
-        children: /* @__PURE__ */ jsx(SvgArrowRight, {
-          className: "icon-img"
-        })
-      })]
-    }), /* @__PURE__ */ jsxs("div", {
-      className: "date-picker-day-container",
-      children: [/* @__PURE__ */ jsxs("div", {
-        className: "date-picker-day-header",
-        children: [/* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[0]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[1]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[2]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[3]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[4]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[5]
-        }), /* @__PURE__ */ jsx("span", {
-          className: "day-item",
-          children: t$2("weekDaysShort")[6]
-        })]
-      }), dayList.map((d) => {
-        if (d.date === 0) {
-          return /* @__PURE__ */ jsx("span", {
-            className: "day-item null",
-            children: ""
-          }, d.datestamp);
-        } else {
-          return /* @__PURE__ */ jsx("span", {
-            className: `day-item ${d.datestamp === datestamp ? "current" : ""}`,
-            onClick: () => handleDateItemClick(d.datestamp),
-            children: d.date
-          }, d.datestamp);
-        }
-      })]
-    })]
-  });
-};
-function getMonthDayAmount(datestamp) {
-  const dateTemp = new Date(datestamp);
-  const currentDate = new Date(`${dateTemp.getFullYear()}/${dateTemp.getMonth() + 1}/1`);
-  const nextMonthDate = currentDate.getMonth() === 11 ? new Date(`${currentDate.getFullYear() + 1}/1/1`) : new Date(`${currentDate.getFullYear()}/${currentDate.getMonth() + 2}/1`);
-  return (nextMonthDate.getTime() - currentDate.getTime()) / DAILY_TIMESTAMP;
-}
-function getMonthFirstDayDateStamp(timestamp) {
-  const dateTemp = new Date(timestamp);
-  const currentDate = new Date(`${dateTemp.getFullYear()}/${dateTemp.getMonth() + 1}/1`);
-  return currentDate.getTime();
-}
-var dailyMemoDiaryDialog = "";
-const DailyMemoDiaryDialog = (props) => {
-  const loadingState = useLoading();
-  const [memos, setMemos] = react.exports.useState([]);
-  const [currentDateStamp, setCurrentDateStamp] = react.exports.useState(utils$1.getDateStampByDate(utils$1.getDateString(props.currentDateStamp)));
-  const [showDatePicker, toggleShowDatePicker] = useToggle(false);
-  const memosElRef = react.exports.useRef(null);
-  const currentDate = new Date(currentDateStamp);
-  const {
-    vault
-  } = appStore.getState().dailyNotesState.app;
-  react.exports.useEffect(() => {
-    const setDailyMemos = () => {
-      const dailyMemos = memoService.getState().memos.filter((a) => utils$1.getTimeStampByDate(a.createdAt) >= currentDateStamp && utils$1.getTimeStampByDate(a.createdAt) < currentDateStamp + DAILY_TIMESTAMP).sort((a, b) => utils$1.getTimeStampByDate(a.createdAt) - utils$1.getTimeStampByDate(b.createdAt));
-      setMemos(dailyMemos);
-      loadingState.setFinish();
-    };
-    setDailyMemos();
-  }, [currentDateStamp]);
-  const convertBase64ToBlob = (base64, type) => {
-    let bytes = window.atob(base64);
-    let ab2 = new ArrayBuffer(bytes.length);
-    let ia2 = new Uint8Array(ab2);
-    for (let i = 0; i < bytes.length; i++) {
-      ia2[i] = bytes.charCodeAt(i);
-    }
-    return new Blob([ab2], {
-      type
-    });
-  };
-  const handleShareBtnClick = async () => {
-    toggleShowDatePicker(false);
-    window.setTimeout(() => {
-      if (!memosElRef.current) {
-        return;
-      }
-      toImage(memosElRef.current, {
-        backgroundColor: "#ffffff",
-        pixelRatio: window.devicePixelRatio * 2
-      }).then((url) => {
-        if (appStore.getState().settingsState.settings.AutoSaveWhenOnMobile && require$$0.Platform.isMobile) {
-          const myBase64 = url.split("base64,")[1];
-          const blobInput = convertBase64ToBlob(myBase64, "image/png");
-          void blobInput.arrayBuffer().then(async (buffer) => {
-            let aFile;
-            const ext = "png";
-            const dailyNotes = getAllDailyNotes_1();
-            for (const string in dailyNotes) {
-              if (dailyNotes[string] instanceof require$$0.TFile) {
-                aFile = dailyNotes[string];
-                break;
-              }
-            }
-            if (aFile !== void 0) {
-              await vault.createBinary(
-                await vault.getAvailablePathForAttachments(`Pasted Image ${require$$0.moment().format("YYYYMMDDHHmmss")}`, ext, aFile),
-                buffer
-              );
-            }
-          });
-        }
-        showPreviewImageDialog(url);
-      }).catch(() => {
-      });
-    }, 0);
-  };
-  const handleDataPickerChange = (datestamp) => {
-    setCurrentDateStamp(datestamp);
-    toggleShowDatePicker(false);
-  };
-  return /* @__PURE__ */ jsxs(Fragment, {
-    children: [/* @__PURE__ */ jsx("div", {
-      className: "dialog-header-container",
-      children: /* @__PURE__ */ jsxs("div", {
-        className: "header-wrapper",
-        children: [/* @__PURE__ */ jsx("p", {
-          className: "title-text",
-          children: t$2("Daily Memos")
-        }), /* @__PURE__ */ jsxs("div", {
-          className: "btns-container",
-          children: [/* @__PURE__ */ jsx("span", {
-            className: "btn-text",
-            onClick: () => setCurrentDateStamp(currentDateStamp - DAILY_TIMESTAMP),
-            children: /* @__PURE__ */ jsx(SvgArrowLeft, {
-              className: "icon-img"
-            })
-          }), /* @__PURE__ */ jsx("span", {
-            className: "btn-text",
-            onClick: () => setCurrentDateStamp(currentDateStamp + DAILY_TIMESTAMP),
-            children: /* @__PURE__ */ jsx(SvgArrowRight, {
-              className: "icon-img"
-            })
-          }), /* @__PURE__ */ jsx("span", {
-            className: "btn-text share-btn",
-            onClick: handleShareBtnClick,
-            children: /* @__PURE__ */ jsx(SvgShare, {
-              className: "icon-img"
-            })
-          }), /* @__PURE__ */ jsx("span", {
-            className: "btn-text",
-            onClick: () => props.destroy(),
-            children: /* @__PURE__ */ jsx(SvgClose, {
-              className: "icon-img"
-            })
-          })]
-        })]
-      })
-    }), /* @__PURE__ */ jsxs("div", {
-      className: "dialog-content-container",
-      ref: memosElRef,
-      children: [/* @__PURE__ */ jsxs("div", {
-        className: "date-card-container",
-        onClick: () => toggleShowDatePicker(),
-        children: [/* @__PURE__ */ jsx("div", {
-          className: "year-text",
-          children: currentDate.getFullYear()
-        }), /* @__PURE__ */ jsxs("div", {
-          className: "date-container",
-          children: [/* @__PURE__ */ jsx("div", {
-            className: "month-text",
-            children: t$2("months")[currentDate.getMonth()]
-          }), /* @__PURE__ */ jsx("div", {
-            className: "date-text",
-            children: currentDate.getDate()
-          }), /* @__PURE__ */ jsx("div", {
-            className: "day-text",
-            children: t$2("weekDays")[currentDate.getDay()]
-          })]
-        })]
-      }), /* @__PURE__ */ jsx(DatePicker, {
-        className: `date-picker ${showDatePicker ? "" : "hidden"}`,
-        datestamp: currentDateStamp,
-        handleDateStampChange: handleDataPickerChange
-      }), loadingState.isLoading ? /* @__PURE__ */ jsx("div", {
-        className: "tip-container",
-        children: /* @__PURE__ */ jsx("p", {
-          className: "tip-text",
-          children: t$2("Loading...")
-        })
-      }) : memos.length === 0 ? /* @__PURE__ */ jsx("div", {
-        className: "tip-container",
-        children: /* @__PURE__ */ jsx("p", {
-          className: "tip-text",
-          children: t$2("Noooop!")
-        })
-      }) : /* @__PURE__ */ jsx("div", {
-        className: "dailymemos-wrapper",
-        children: memos.map((memo2) => /* @__PURE__ */ jsx(DailyMemo, {
-          memo: memo2
-        }, `${memo2.id}-${memo2.updatedAt}`))
-      })]
-    })]
-  });
-};
-function showDailyMemoDiaryDialog(datestamp = Date.now()) {
-  showDialog({
-    className: "daily-memo-diary-dialog"
-  }, DailyMemoDiaryDialog, {
-    currentDateStamp: datestamp
-  });
-}
-var userBanner = "";
-const AnimatedNumber = ({
-  value
-}) => {
-  const [display, setDisplay] = react.exports.useState(0);
-  const prevRef = react.exports.useRef(0);
-  const spanRef = react.exports.useRef(null);
-  react.exports.useEffect(() => {
-    var _a;
-    const from = prevRef.current;
-    const to = value;
-    prevRef.current = to;
-    if (from === to) {
-      return;
-    }
-    if ((_a = window.matchMedia) == null ? void 0 : _a.call(window, "(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(to);
-      return;
-    }
-    const duration = 420;
-    const start2 = performance.now();
-    let raf = 0;
-    const tick = (now) => {
-      const p2 = Math.min(1, (now - start2) / duration);
-      const eased = 1 - Math.pow(1 - p2, 3);
-      setDisplay(Math.round(from + (to - from) * eased));
-      if (p2 < 1) {
-        raf = window.requestAnimationFrame(tick);
-      } else if (spanRef.current) {
-        spanRef.current.animate([{
-          transform: "translateY(0)"
-        }, {
-          transform: "translateY(-2px)"
-        }, {
-          transform: "translateY(0)"
-        }], {
-          duration: 160,
-          easing: "ease-out"
-        });
-      }
-    };
-    raf = window.requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [value]);
-  return /* @__PURE__ */ jsx("span", {
-    className: "amount-text",
-    ref: spanRef,
-    children: display
-  });
-};
-const UserBanner = () => {
-  const {
-    memoState: {
-      memos,
-      tags
-    }
-  } = react.exports.useContext(appContext);
-  const visibleMemos = memos.filter((m2) => !m2.isDeleted && !m2.linkId);
-  let createdDays;
-  if (visibleMemos.length) {
-    createdDays = Math.ceil((Date.now() - utils$1.getTimeStampByDate(visibleMemos[visibleMemos.length - 1].createdAt)) / 1e3 / 3600 / 24) + 1;
-  }
-  return /* @__PURE__ */ jsx("div", {
-    className: "user-banner-container",
-    children: /* @__PURE__ */ jsxs("div", {
-      className: "status-text-container",
-      children: [/* @__PURE__ */ jsxs("div", {
-        className: "status-text memos-text",
-        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
-          value: visibleMemos.length
-        }), /* @__PURE__ */ jsx("span", {
-          className: "type-text",
-          children: t$2("MEMO")
-        })]
-      }), /* @__PURE__ */ jsxs("div", {
-        className: "status-text tags-text",
-        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
-          value: tags.length
-        }), /* @__PURE__ */ jsx("span", {
-          className: "type-text",
-          children: t$2("TAG")
-        })]
-      }), /* @__PURE__ */ jsxs("div", {
-        className: "status-text duration-text",
-        onClick: () => showDailyMemoDiaryDialog(),
-        children: [/* @__PURE__ */ jsx(AnimatedNumber, {
-          value: createdDays != null ? createdDays : 0
-        }), /* @__PURE__ */ jsx("span", {
-          className: "type-text",
-          children: t$2("DAY")
-        })]
-      })]
-    })
-  });
-};
 var randomMemoDialog = "";
 function SvgCasino(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {
@@ -15967,53 +16167,104 @@ function SvgCasino(props) {
     d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
   }));
 }
-function SvgJournal(props) {
+function SvgExternalLink(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {
-    t: 1642406967115,
-    className: "icon",
-    viewBox: "0 0 1024 1024",
     xmlns: "http://www.w3.org/2000/svg",
-    "p-id": 1652,
-    width: 26,
-    height: 26,
-    fill: "#1296db",
+    height: "24px",
+    viewBox: "0 0 24 24",
+    width: "24px",
+    fill: "#37352f",
     ...props
   }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M544 800.128l-320 0.16-0.064-96.32-0.064-160-0.032-64-0.096-160-0.032-96h576.128L800 223.776 800.256 800 544 800.128zM799.84 160H223.712A63.808 63.808 0 0 0 160 223.744v576.544c0 35.136 28.608 63.68 63.744 63.68h576.512A63.808 63.808 0 0 0 864 800.32V223.744A64 64 0 0 0 799.84 160z",
-    "p-id": 1653
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
   }), /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M680.608 320h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M680.608 480h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M680.608 640h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M352 320a32 32 0 1 0 0 64 32 32 0 0 0 0-64M352 480a32 32 0 1 0 0 64 32 32 0 0 0 0-64M352 640a32 32 0 1 0 0 64 32 32 0 0 0 0-64",
-    "p-id": 1654
+    d: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"
   }));
 }
+const SWAP_MS = 160;
 const RandomMemoDialog = ({
-  destroy
+  destroy,
+  filters,
+  title
 }) => {
   const [memo2, setMemo] = react.exports.useState(null);
+  const [swapping, setSwapping] = react.exports.useState(false);
+  const swapTimerRef = react.exports.useRef(null);
   const lastIdRef = react.exports.useRef("");
+  const shuffleQueueRef = react.exports.useRef([]);
   const showSeconds = appStore.getState().settingsState.settings.TimeFormat !== "HH:mm";
   const pickRandom = react.exports.useCallback(() => {
+    var _a, _b;
     const {
       memos
     } = appStore.getState().memoState;
-    const hideRef = appStore.getState().settingsState.settings.HideRefMemosInList;
-    const pool = memos.filter((m2) => !m2.linkId && !m2.isDeleted && !(hideRef && hasMemoReferences(m2.content)));
+    const settings = appStore.getState().settingsState.settings;
+    const scoped = Boolean(filters && filters.length > 0);
+    const hideRef = settings.HideRefMemosInList && !scoped;
+    const pool = memos.filter((m2) => !m2.linkId && !m2.isDeleted && !(hideRef && hasMemoReferences(m2.content)) && !(settings.HideDoneTasks && m2.memoType === "TASK-DONE") && (!scoped || checkShouldShowMemoWithFilters(m2, filters != null ? filters : [])));
     if (pool.length === 0) {
-      new require$$0.Notice(t$2("No memo found"));
+      new require$$0.Notice(t$1("No memo found"));
       return;
     }
-    let pick = pool[Math.floor(Math.random() * pool.length)];
-    if (pool.length > 1 && pick.id === lastIdRef.current) {
-      for (let i = 0; i < 5 && pick.id === lastIdRef.current; i++) {
-        pick = pool[Math.floor(Math.random() * pool.length)];
+    let pick;
+    if (settings.RandomMode === "random") {
+      pick = pool[Math.floor(Math.random() * pool.length)];
+    } else {
+      const poolIds = new Set(pool.map((m2) => m2.id));
+      let queue = shuffleQueueRef.current.filter((id2) => poolIds.has(id2));
+      if (queue.length === 0) {
+        queue = pool.map((m2) => m2.id);
+        for (let i = queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [queue[i], queue[j]] = [queue[j], queue[i]];
+        }
+        if (queue.length > 1 && queue[0] === lastIdRef.current) {
+          const swapWith = 1 + Math.floor(Math.random() * (queue.length - 1));
+          [queue[0], queue[swapWith]] = [queue[swapWith], queue[0]];
+        }
       }
+      const nextId = (_a = queue.shift()) != null ? _a : "";
+      shuffleQueueRef.current = queue;
+      pick = (_b = pool.find((m2) => m2.id === nextId)) != null ? _b : pool[0];
     }
     lastIdRef.current = pick.id;
     setMemo(pick);
-  }, []);
+  }, [filters]);
   react.exports.useEffect(() => {
     pickRandom();
   }, []);
+  react.exports.useEffect(() => {
+    return () => {
+      if (swapTimerRef.current !== null) {
+        window.clearTimeout(swapTimerRef.current);
+      }
+    };
+  }, []);
+  const handleRedraw = react.exports.useCallback(() => {
+    if (swapping)
+      return;
+    void playDiceSound(appStore.getState().settingsState.settings);
+    setSwapping(true);
+    swapTimerRef.current = window.setTimeout(() => {
+      pickRandom();
+      setSwapping(false);
+    }, SWAP_MS);
+  }, [swapping, pickRandom]);
+  react.exports.useEffect(() => {
+    const {
+      app: app2
+    } = dailyNotesService.getState();
+    const handleActiveLeafChange = () => {
+      var _a;
+      const view = (_a = app2.workspace.getMostRecentLeaf()) == null ? void 0 : _a.view;
+      if (view && view.getViewType() !== MEMOS_VIEW_TYPE) {
+        destroy();
+      }
+    };
+    const ref = app2.workspace.on("active-leaf-change", handleActiveLeafChange);
+    return () => app2.workspace.offref(ref);
+  }, [destroy]);
   const handleOpenDiary = react.exports.useCallback(async () => {
     if (!memo2 || !memo2.path)
       return;
@@ -16026,37 +16277,81 @@ const RandomMemoDialog = ({
       await leaf.openFile(file, {
         active: true
       });
+      destroy();
     } else {
-      new require$$0.Notice(t$2("No memo found"));
+      new require$$0.Notice(t$1("No memo found"));
     }
-  }, [memo2]);
+  }, [memo2, destroy]);
+  const handleContentClick = react.exports.useCallback((e) => {
+    var _a;
+    const anchor = e.target instanceof Element ? e.target.closest("a.internal-link") : null;
+    if (!anchor)
+      return;
+    e.preventDefault();
+    const linkText = anchor.getAttribute("data-href");
+    if (linkText) {
+      destroy();
+      const {
+        app: app2
+      } = dailyNotesService.getState();
+      void app2.workspace.openLinkText(linkText, (_a = memo2 == null ? void 0 : memo2.path) != null ? _a : "", !require$$0.Platform.isMobile);
+    }
+  }, [memo2, destroy]);
   return /* @__PURE__ */ jsxs(Fragment, {
     children: [/* @__PURE__ */ jsxs("div", {
       className: "dialog-header-container",
       children: [/* @__PURE__ */ jsxs("p", {
         className: "title-text",
+        title,
         children: [/* @__PURE__ */ jsx(SvgCasino, {
           className: "icon-img"
-        }), t$2("Random memo")]
-      }), /* @__PURE__ */ jsx("button", {
-        className: "btn close-btn",
-        onClick: destroy,
-        children: /* @__PURE__ */ jsx(SvgClose, {
-          className: "icon-img"
-        })
+        }), title != null ? title : t$1("Random memo")]
+      }), /* @__PURE__ */ jsxs("div", {
+        className: "header-actions",
+        children: [/* @__PURE__ */ jsxs("button", {
+          type: "button",
+          className: "btn redraw-btn",
+          onClick: handleRedraw,
+          children: [/* @__PURE__ */ jsx(SvgCasino, {
+            className: "icon-img"
+          }), t$1("Draw another")]
+        }), /* @__PURE__ */ jsx("button", {
+          type: "button",
+          className: "btn open-daily-btn",
+          title: t$1("Open the daily note"),
+          onClick: () => void handleOpenDiary(),
+          children: /* @__PURE__ */ jsx(SvgExternalLink, {
+            className: "icon-img"
+          })
+        }), /* @__PURE__ */ jsx("button", {
+          type: "button",
+          className: "btn close-btn",
+          onClick: destroy,
+          children: /* @__PURE__ */ jsx(SvgClose, {
+            className: "icon-img"
+          })
+        })]
       })]
-    }), memo2 ? /* @__PURE__ */ jsxs(Fragment, {
-      children: [/* @__PURE__ */ jsxs("div", {
-        className: "dialog-content-container",
+    }), memo2 ? /* @__PURE__ */ jsx(Fragment, {
+      children: /* @__PURE__ */ jsxs("div", {
+        className: `dialog-content-container${swapping ? " is-swapping" : ""}`,
         children: [/* @__PURE__ */ jsxs("div", {
           className: "date-text",
-          children: [utils$1.getDateString(memo2.createdAt), " \xB7 ", utils$1.getDateTimeString(memo2.createdAt, showSeconds)]
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "relative-time",
+            children: require$$0.moment(memo2.createdAt).fromNow()
+          }), /* @__PURE__ */ jsx("span", {
+            className: "absolute-time",
+            children: utils$1.getDateTimeString(memo2.createdAt, showSeconds)
+          })]
         }), /* @__PURE__ */ jsxs("div", {
           className: "memo-container",
           children: [/* @__PURE__ */ jsx("div", {
             className: "memo-content-text",
+            onClick: handleContentClick,
             dangerouslySetInnerHTML: {
               __html: formatMemoContent(memo2.content, {
+                memoid: memo2.id,
                 tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === "inline"
               })
             }
@@ -16064,29 +16359,19 @@ const RandomMemoDialog = ({
             memo: memo2.content
           })]
         })]
-      }), /* @__PURE__ */ jsxs("div", {
-        className: "dialog-footer-container",
-        children: [/* @__PURE__ */ jsxs("button", {
-          className: "btn random-btn",
-          onClick: pickRandom,
-          children: [/* @__PURE__ */ jsx(SvgCasino, {
-            className: "icon-img"
-          }), t$2("Draw another")]
-        }), /* @__PURE__ */ jsxs("button", {
-          className: "btn diary-btn",
-          onClick: handleOpenDiary,
-          children: [/* @__PURE__ */ jsx(SvgJournal, {
-            className: "icon-img"
-          }), t$2("Open the daily note")]
-        })]
-      })]
+      })
     }) : null]
   });
 };
-function showRandomMemoDialog() {
+function showRandomMemoDialog(options) {
+  preloadDiceSound();
+  void playDiceSound(appStore.getState().settingsState.settings);
   showDialog({
     className: "random-memo-dialog"
-  }, RandomMemoDialog);
+  }, RandomMemoDialog, {
+    title: options == null ? void 0 : options.title,
+    filters: options == null ? void 0 : options.filters
+  });
 }
 function SvgHome(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {
@@ -16145,242 +16430,94 @@ const SidebarNav = () => {
     children: [/* @__PURE__ */ jsxs("div", {
       className: `memos-nav-item${onHome ? " active" : ""}`,
       onClick: handleHomeClick,
-      title: t$2("Home"),
+      title: t$1("Home"),
       children: [/* @__PURE__ */ jsx(SvgHome, {
         className: "icon-img"
       }), /* @__PURE__ */ jsx("span", {
         className: "nav-text",
-        children: t$2("Home")
+        children: t$1("Home")
       })]
     }), settings.EnableRecycleBin && /* @__PURE__ */ jsxs("div", {
       className: `memos-nav-item${onRecycle ? " active" : ""}`,
       onClick: handleRecycleClick,
-      title: t$2("Recycle bin"),
+      title: t$1("Recycle bin"),
       children: [/* @__PURE__ */ jsx(SvgDelete, {
         className: "icon-img"
       }), /* @__PURE__ */ jsx("span", {
         className: "nav-text",
-        children: t$2("Recycle bin")
+        children: t$1("Recycle bin")
       })]
     }), /* @__PURE__ */ jsxs("div", {
       className: "memos-nav-item",
       onClick: handleSettingsClick,
-      title: t$2("Settings"),
+      title: t$1("Settings"),
       children: [/* @__PURE__ */ jsx(SvgSettings, {
         className: "icon-img"
       }), /* @__PURE__ */ jsx("span", {
         className: "nav-text",
-        children: t$2("Settings")
+        children: t$1("Settings")
       })]
     }), /* @__PURE__ */ jsxs("div", {
       className: "memos-nav-item action",
       onClick: handleRandomClick,
-      title: t$2("Random memo"),
+      title: t$1("Random memo"),
       children: [/* @__PURE__ */ jsx(SvgCasino, {
         className: "icon-img"
       }), /* @__PURE__ */ jsx("span", {
         className: "nav-text",
-        children: t$2("Random memo")
+        children: t$1("Random memo")
       })]
     })]
   });
 };
-const relationConsts = [
-  { text: "AND", value: "AND" },
-  { text: "OR", value: "OR" }
-];
-const filterConsts = {
-  TAG: {
-    value: "TAG",
-    text: t$2("TAG"),
-    operators: [
-      {
-        text: t$2("INCLUDE"),
-        value: "CONTAIN"
-      },
-      {
-        text: t$2("EXCLUDE"),
-        value: "NOT_CONTAIN"
-      }
-    ]
-  },
-  TYPE: {
-    value: "TYPE",
-    text: t$2("TYPE"),
-    operators: [
-      {
-        value: "IS",
-        text: t$2("IS")
-      },
-      {
-        value: "IS_NOT",
-        text: t$2("ISNOT")
-      }
-    ],
-    values: [
-      {
-        value: "CONNECTED",
-        text: t$2("LINKED")
-      },
-      {
-        value: "NOT_TAGGED",
-        text: t$2("NO TAGS")
-      },
-      {
-        value: "LINKED",
-        text: t$2("HAS LINKS")
-      },
-      {
-        value: "IMAGED",
-        text: t$2("HAS IMAGES")
-      }
-    ]
-  },
-  TEXT: {
-    value: "TEXT",
-    text: t$2("TEXT"),
-    operators: [
-      {
-        value: "CONTAIN",
-        text: t$2("INCLUDE")
-      },
-      {
-        value: "NOT_CONTAIN",
-        text: t$2("EXCLUDE")
-      }
-    ]
-  },
-  DATE: {
-    value: "DATE",
-    text: t$2("DATE"),
-    operators: [
-      {
-        value: "NOT_CONTAIN",
-        text: t$2("BEFORE")
-      },
-      {
-        value: "CONTAIN",
-        text: t$2("AFTER")
-      }
-    ]
-  }
-};
-const memoSpecialTypes = filterConsts["TYPE"].values;
-const getTextWithMemoType = (type) => {
-  for (const t2 of memoSpecialTypes) {
-    if (t2.value === type) {
-      return t2.text;
-    }
-  }
-  return "";
-};
-const getDefaultFilter = () => {
+function useLoading(initialState = true) {
+  const [state, setState] = react.exports.useState({ isLoading: initialState, isFailed: false, isSucceed: false });
   return {
-    type: "TAG",
-    value: {
-      operator: "CONTAIN",
-      value: ""
+    ...state,
+    setLoading: () => {
+      setState({
+        ...state,
+        isLoading: true,
+        isFailed: false,
+        isSucceed: false
+      });
     },
-    relation: "AND"
+    setFinish: () => {
+      setState({
+        ...state,
+        isLoading: false,
+        isFailed: false,
+        isSucceed: true
+      });
+    },
+    setError: () => {
+      setState({
+        ...state,
+        isLoading: false,
+        isFailed: true,
+        isSucceed: false
+      });
+    }
   };
-};
-const checkShouldShowMemoWithFilters = (memo2, filters) => {
-  let shouldShow = true;
-  for (const f2 of filters) {
-    const { relation } = f2;
-    const r2 = checkShouldShowMemo(memo2, f2);
-    if (relation === "OR") {
-      shouldShow = shouldShow || r2;
-    } else {
-      shouldShow = shouldShow && r2;
-    }
-  }
-  return shouldShow;
-};
-const checkShouldShowMemo = (memo2, filter) => {
-  var _a, _b;
-  const {
-    type,
-    value: { operator, value }
-  } = filter;
-  if (value === "") {
-    return true;
-  }
-  let shouldShow = true;
-  if (type === "TAG") {
-    let contained = true;
-    const tagsSet = /* @__PURE__ */ new Set();
-    for (const t2 of Array.from((_a = memo2.content.match(TAG_REG)) != null ? _a : [])) {
-      const tag = t2.replace(TAG_REG, "$1").trim();
-      const items = tag.split("/");
-      let temp = "";
-      for (const i of items) {
-        temp += i;
-        tagsSet.add(temp);
-        temp += "/";
-      }
-    }
-    for (const t2 of Array.from((_b = memo2.content.match(NOP_FIRST_TAG_REG)) != null ? _b : [])) {
-      const tag = t2.replace(NOP_FIRST_TAG_REG, "$1").trim();
-      const items = tag.split("/");
-      let temp = "";
-      for (const i of items) {
-        temp += i;
-        tagsSet.add(temp);
-        temp += "/";
-      }
-    }
-    if (!tagsSet.has(value)) {
-      contained = false;
-    }
-    if (operator === "NOT_CONTAIN") {
-      contained = !contained;
-    }
-    shouldShow = contained;
-  } else if (type === "TYPE") {
-    let matched = false;
-    if (value === "NOT_TAGGED" && memo2.content.match(TAG_REG) === null) {
-      matched = true;
-    } else if (value === "LINKED" && memo2.content.match(LINK_REG) !== null) {
-      matched = true;
-    } else if (value === "IMAGED" && memo2.content.match(IMAGE_URL_REG) !== null) {
-      matched = true;
-    } else if (value === "CONNECTED" && memo2.content.match(MEMO_LINK_REG) !== null) {
-      matched = true;
-    }
-    if (operator === "IS_NOT") {
-      matched = !matched;
-    }
-    shouldShow = matched;
-  } else if (type === "TEXT") {
-    let contained = memo2.content.includes(value);
-    if (operator === "NOT_CONTAIN") {
-      contained = !contained;
-    }
-    shouldShow = contained;
-  } else if (type === "DATE") {
-    const app2 = appStore.getState().dailyNotesState.app;
-    if (!app2.plugins.enabledPlugins.has("nldates-obsidian")) {
-      new require$$0.Notice(t$2("OBSIDIAN_NLDATES_PLUGIN_NOT_ENABLED"));
-    } else {
-      const nldatesPlugin = app2.plugins.getPlugin("nldates-obsidian");
-      const parsedResult = nldatesPlugin.parseDate(value);
-      let contained;
-      if (parsedResult.date !== null) {
-        contained = parsedResult.moment.isBefore(require$$0.moment(memo2.createdAt), "day");
-      }
-      if (operator === "NOT_CONTAIN") {
-        contained = !contained;
-      }
-      shouldShow = contained;
-    }
-  }
-  shouldShow = memo2.linkId === "" ? shouldShow : false;
-  return shouldShow;
-};
+}
 var selector = "";
+function SvgArrowRight(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    height: "24px",
+    viewBox: "0 0 24 24",
+    width: "24px",
+    fill: "#37352f",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6-6-6z"
+  }));
+}
 const nullItem = {
-  text: t$2("SELECT"),
+  text: t$1("SELECT"),
   value: ""
 };
 const Selector = (props) => {
@@ -16400,18 +16537,30 @@ const Selector = (props) => {
     }
   }
   react.exports.useEffect(() => {
-    if (showSelector) {
-      const handleClickOutside = (event) => {
-        var _a;
-        if (!((_a = seletorElRef.current) == null ? void 0 : _a.contains(event.target))) {
-          toggleSelectorStatus(false);
-        }
-      };
-      window.addEventListener("click", handleClickOutside, {
-        capture: true,
-        once: true
-      });
+    if (!showSelector) {
+      return;
     }
+    const handleClickOutside = (event) => {
+      var _a;
+      if (!((_a = seletorElRef.current) == null ? void 0 : _a.contains(event.target))) {
+        toggleSelectorStatus(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        toggleSelectorStatus(false);
+      }
+    };
+    window.addEventListener("click", handleClickOutside, {
+      capture: true
+    });
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("click", handleClickOutside, {
+        capture: true
+      });
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [showSelector]);
   const handleItemClick = (item) => {
     if (handleValueChanged) {
@@ -16454,13 +16603,29 @@ const Selector = (props) => {
 };
 var Selector$1 = react.exports.memo(Selector);
 var createQueryDialog = "";
+function SvgCalendar(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "#000000",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z"
+  }));
+}
 const CreateQueryDialog = (props) => {
   const {
     destroy,
-    queryId
+    queryId,
+    defaultShowIn
   } = props;
   const [title, setTitle] = react.exports.useState("");
   const [filters, setFilters] = react.exports.useState([]);
+  const [showIn, setShowIn] = react.exports.useState(defaultShowIn != null ? defaultShowIn : "sidebar");
+  const [random, setRandom] = react.exports.useState(false);
+  const [showConfirmDeleteBtn, setShowConfirmDeleteBtn] = react.exports.useState(false);
   const requestState = useLoading(false);
   const shownMemoLength = memoService.getState().memos.filter((memo2) => {
     return checkShouldShowMemoWithFilters(memo2, filters);
@@ -16469,6 +16634,8 @@ const CreateQueryDialog = (props) => {
     const queryTemp = queryService.getQueryById(queryId != null ? queryId : "");
     if (queryTemp) {
       setTitle(queryTemp.title);
+      setShowIn(queryTemp.showIn === "quick" ? "quick" : "sidebar");
+      setRandom(queryTemp.random === true);
       const temp = JSON.parse(queryTemp.querystring);
       if (Array.isArray(temp)) {
         setFilters(temp);
@@ -16479,22 +16646,24 @@ const CreateQueryDialog = (props) => {
     const text = e.target.value;
     setTitle(text);
   };
+  const generatedTitle = getDefaultQueryTitle(filters);
   const handleSaveBtnClick = async () => {
-    if (!title) {
-      new require$$0.Notice(t$2("TITLE CANNOT BE NULL!"));
+    if (filters.length === 0) {
+      new require$$0.Notice(t$1("FILTER CANNOT BE NULL!"));
       return;
     }
-    if (filters.length === 0) {
-      new require$$0.Notice(t$2("FILTER CANNOT BE NULL!"));
+    const finalTitle = title.trim() || generatedTitle;
+    if (!finalTitle) {
+      new require$$0.Notice(t$1("TITLE CANNOT BE NULL!"));
       return;
     }
     try {
       if (queryId) {
-        const editedQuery = await queryService.updateQuery(queryId, title, JSON.stringify(filters));
+        const editedQuery = await queryService.updateQuery(queryId, finalTitle, JSON.stringify(filters), showIn, random);
         queryService.editQuery(editedQuery);
         void queryService.getMyAllQueries();
       } else {
-        const query = await queryService.createQuery(title, JSON.stringify(filters));
+        const query = await queryService.createQuery(finalTitle, JSON.stringify(filters), showIn, random);
         queryService.pushQuery(query);
         void queryService.getMyAllQueries();
       }
@@ -16503,11 +16672,26 @@ const CreateQueryDialog = (props) => {
     }
     destroy();
   };
+  const handleDeleteBtnClick = async () => {
+    if (!queryId)
+      return;
+    if (!showConfirmDeleteBtn) {
+      setShowConfirmDeleteBtn(true);
+      return;
+    }
+    try {
+      await queryService.deleteQuery(queryId);
+      destroy();
+    } catch (error) {
+      new require$$0.Notice(error.message);
+    }
+  };
   const handleAddFilterBenClick = () => {
     if (filters.length > 0) {
       const lastFilter = filters[filters.length - 1];
-      if (lastFilter.value.value === "") {
-        new require$$0.Notice(t$2("Please finish the last filter setting first"));
+      const unfinished = lastFilter.type === "DATE" ? lastFilter.value.operator === "RANGE" ? !lastFilter.value.from && !lastFilter.value.to : relativeDateModes.some((m2) => m2.value === lastFilter.value.operator) ? false : lastFilter.value.value === "" : lastFilter.value.value === "";
+      if (unfinished) {
+        new require$$0.Notice(t$1("Please finish the last filter setting first"));
         return;
       }
     }
@@ -16534,7 +16718,7 @@ const CreateQueryDialog = (props) => {
         children: [/* @__PURE__ */ jsx("span", {
           className: "icon-text",
           children: "\u{1F516}"
-        }), queryId ? t$2("EDIT QUERY") : t$2("CREATE QUERY")]
+        }), queryId ? t$1("EDIT QUERY") : t$1("CREATE QUERY")]
       }), /* @__PURE__ */ jsx("button", {
         className: "btn close-btn",
         onClick: destroy,
@@ -16548,18 +16732,53 @@ const CreateQueryDialog = (props) => {
         className: "form-item-container input-form-container",
         children: [/* @__PURE__ */ jsx("span", {
           className: "normal-text",
-          children: t$2("TITLE")
+          children: t$1("TITLE")
         }), /* @__PURE__ */ jsx("input", {
           className: "title-input",
           type: "text",
           value: title,
+          placeholder: generatedTitle,
           onChange: handleTitleInputChange
+        })]
+      }), /* @__PURE__ */ jsxs("div", {
+        className: "form-item-container input-form-container show-in-row",
+        children: [/* @__PURE__ */ jsx("span", {
+          className: "normal-text",
+          children: t$1("Display in")
+        }), /* @__PURE__ */ jsx(Selector$1, {
+          className: "show-in-selector",
+          dataSource: [{
+            text: t$1("Sidebar"),
+            value: "sidebar"
+          }, {
+            text: t$1("Quick filter"),
+            value: "quick"
+          }],
+          value: showIn,
+          handleValueChanged: (value) => setShowIn(value === "quick" ? "quick" : "sidebar")
+        })]
+      }), /* @__PURE__ */ jsxs("div", {
+        className: "form-item-container input-form-container show-in-row",
+        children: [/* @__PURE__ */ jsx("span", {
+          className: "normal-text",
+          children: t$1("Open mode")
+        }), /* @__PURE__ */ jsx(Selector$1, {
+          className: "show-in-selector",
+          dataSource: [{
+            text: t$1("Filter list"),
+            value: "list"
+          }, {
+            text: t$1("Random memo"),
+            value: "random"
+          }],
+          value: random ? "random" : "list",
+          handleValueChanged: (value) => setRandom(value === "random")
         })]
       }), /* @__PURE__ */ jsxs("div", {
         className: "form-item-container filter-form-container",
         children: [/* @__PURE__ */ jsx("span", {
           className: "normal-text",
-          children: t$2("FILTER")
+          children: t$1("FILTER")
         }), /* @__PURE__ */ jsxs("div", {
           className: "filters-wrapper",
           children: [filters.map((f2, index) => {
@@ -16572,7 +16791,7 @@ const CreateQueryDialog = (props) => {
           }), /* @__PURE__ */ jsx("div", {
             className: "create-filter-btn",
             onClick: handleAddFilterBenClick,
-            children: t$2("ADD FILTER TERMS")
+            children: t$1("ADD FILTER TERMS")
           })]
         })]
       })]
@@ -16582,10 +16801,15 @@ const CreateQueryDialog = (props) => {
         className: "btns-container",
         children: [/* @__PURE__ */ jsxs("span", {
           className: `tip-text ${filters.length === 0 && "hidden"}`,
-          children: [t$2("MATCH"), " Memo ", /* @__PURE__ */ jsx("strong", {
+          children: [t$1("MATCH"), " Memo ", /* @__PURE__ */ jsx("strong", {
             children: shownMemoLength
-          }), " ", t$2("TIMES")]
-        }), /* @__PURE__ */ jsx("button", {
+          }), " ", t$1("TIMES")]
+        }), queryId ? /* @__PURE__ */ jsx("button", {
+          type: "button",
+          className: `btn delete-btn ${showConfirmDeleteBtn ? "final-confirm" : ""}`,
+          onClick: handleDeleteBtnClick,
+          children: showConfirmDeleteBtn ? t$1("CONFIRM\uFF01") : t$1("DELETE")
+        }) : null, /* @__PURE__ */ jsx("button", {
           className: `btn save-btn ${requestState.isLoading ? "requesting" : ""}`,
           onClick: handleSaveBtnClick,
           children: "SAVE"
@@ -16605,12 +16829,21 @@ const FilterInputer = (props) => {
     type
   } = filter;
   const [inputElements, setInputElements] = react.exports.useState(/* @__PURE__ */ jsx(Fragment, {}));
+  const isLegacyDate = type === "DATE" && !relativeDateModes.some((m2) => m2.value === filter.value.operator);
   react.exports.useEffect(() => {
+    var _a, _b;
     let operatorElement = /* @__PURE__ */ jsx(Fragment, {});
-    if (Object.keys(filterConsts).includes(type)) {
+    if (type === "DATE" && !isLegacyDate) {
+      operatorElement = /* @__PURE__ */ jsx(Selector$1, {
+        className: "date-mode-selector",
+        dataSource: relativeDateModes,
+        value: filter.value.operator,
+        handleValueChanged: handleDateModeChange
+      });
+    } else if (Object.keys(filterConsts).includes(filter.type)) {
       operatorElement = /* @__PURE__ */ jsx(Selector$1, {
         className: "operator-selector",
-        dataSource: Object.values(filterConsts[type].operators),
+        dataSource: Object.values(filterConsts[filter.type].operators),
         value: filter.value.operator,
         handleValueChanged: handleOperatorChange
       });
@@ -16629,10 +16862,10 @@ const FilterInputer = (props) => {
       case "TAG": {
         valueElement = /* @__PURE__ */ jsx(Selector$1, {
           className: "value-selector",
-          dataSource: memoService.getState().tags.sort().map((t2) => {
+          dataSource: [...memoService.getState().tags].sort().map((tagName) => {
             return {
-              text: t2,
-              value: t2
+              text: tagName,
+              value: tagName
             };
           }),
           value: filter.value.value,
@@ -16653,15 +16886,63 @@ const FilterInputer = (props) => {
         break;
       }
       case "DATE": {
-        valueElement = /* @__PURE__ */ jsx("input", {
-          type: "text",
-          className: "value-inputer",
-          value: filter.value.value,
-          onChange: (event) => {
-            handleValueChange(event.target.value);
-            event.target.focus();
-          }
-        });
+        if (filter.value.operator === "RANGE") {
+          valueElement = /* @__PURE__ */ jsxs("div", {
+            className: "date-range-container",
+            children: [/* @__PURE__ */ jsxs("span", {
+              className: "date-input-wrapper",
+              children: [/* @__PURE__ */ jsx("input", {
+                type: "date",
+                className: "date-input",
+                value: (_a = filter.value.from) != null ? _a : "",
+                onChange: (event) => handleDateRangeChange("from", event.target.value)
+              }), /* @__PURE__ */ jsx("span", {
+                className: "date-pick-btn",
+                role: "button",
+                onClick: (event) => {
+                  var _a2, _b2;
+                  const input = (_a2 = event.currentTarget.parentElement) == null ? void 0 : _a2.querySelector('input[type="date"]');
+                  (_b2 = input == null ? void 0 : input.showPicker) == null ? void 0 : _b2.call(input);
+                },
+                children: /* @__PURE__ */ jsx(SvgCalendar, {
+                  className: "icon-img"
+                })
+              })]
+            }), /* @__PURE__ */ jsx("span", {
+              className: "date-range-sep",
+              children: t$1("to")
+            }), /* @__PURE__ */ jsxs("span", {
+              className: "date-input-wrapper",
+              children: [/* @__PURE__ */ jsx("input", {
+                type: "date",
+                className: "date-input",
+                value: (_b = filter.value.to) != null ? _b : "",
+                onChange: (event) => handleDateRangeChange("to", event.target.value)
+              }), /* @__PURE__ */ jsx("span", {
+                className: "date-pick-btn",
+                role: "button",
+                onClick: (event) => {
+                  var _a2, _b2;
+                  const input = (_a2 = event.currentTarget.parentElement) == null ? void 0 : _a2.querySelector('input[type="date"]');
+                  (_b2 = input == null ? void 0 : input.showPicker) == null ? void 0 : _b2.call(input);
+                },
+                children: /* @__PURE__ */ jsx(SvgCalendar, {
+                  className: "icon-img"
+                })
+              })]
+            })]
+          });
+        } else if (isLegacyDate) {
+          valueElement = /* @__PURE__ */ jsx("input", {
+            type: "text",
+            className: "value-inputer",
+            value: filter.value.value,
+            onChange: (event) => {
+              handleValueChange(event.target.value);
+              event.target.focus();
+            }
+          });
+        }
         break;
       }
     }
@@ -16679,6 +16960,19 @@ const FilterInputer = (props) => {
   }, [filter]);
   const handleTypeChange = react.exports.useCallback((value) => {
     if (filter.type !== value) {
+      if (value === "DATE") {
+        handleFilterChange(index, {
+          ...filter,
+          type: "DATE",
+          value: {
+            operator: "RANGE",
+            value: "",
+            from: "",
+            to: ""
+          }
+        });
+        return;
+      }
       const ops = Object.values(filterConsts[value].operators);
       handleFilterChange(index, {
         ...filter,
@@ -16689,6 +16983,27 @@ const FilterInputer = (props) => {
         }
       });
     }
+  }, [filter]);
+  const handleDateRangeChange = react.exports.useCallback((key, value) => {
+    handleFilterChange(index, {
+      ...filter,
+      value: {
+        ...filter.value,
+        operator: "RANGE",
+        [key]: value
+      }
+    });
+  }, [filter]);
+  const handleDateModeChange = react.exports.useCallback((value) => {
+    handleFilterChange(index, {
+      ...filter,
+      value: {
+        operator: value,
+        value: "",
+        from: "",
+        to: ""
+      }
+    });
   }, [filter]);
   const handleOperatorChange = react.exports.useCallback((value) => {
     handleFilterChange(index, {
@@ -16730,11 +17045,12 @@ const FilterInputer = (props) => {
   });
 };
 const MemoFilterInputer = react.exports.memo(FilterInputer);
-function showCreateQueryDialog(queryId) {
+function showCreateQueryDialog(queryId, defaultShowIn) {
   showDialog({
     className: "create-query-dialog"
   }, CreateQueryDialog, {
-    queryId
+    queryId,
+    defaultShowIn
   });
 }
 var queryList = "";
@@ -16753,6 +17069,18 @@ function SvgMoreWhite(props) {
     d: "M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
   }));
 }
+function SvgFilter(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "#000000",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M3 6h18v2H3V6zm3 5h12v2H6v-2zm3 5h6v2H9v-2z"
+  }));
+}
 const QueryList = () => {
   const {
     queryState: {
@@ -16765,7 +17093,10 @@ const QueryList = () => {
     }
   } = react.exports.useContext(appContext);
   const loadingState = useLoading();
-  const sortedQueries = queries.sort((a, b) => utils$1.getTimeStampByDate(b.createdAt) - utils$1.getTimeStampByDate(a.createdAt)).sort((a, b) => {
+  const sortedQueries = queries.filter((q2) => {
+    var _a;
+    return ((_a = q2.showIn) != null ? _a : "sidebar") === "sidebar";
+  }).sort((a, b) => utils$1.getTimeStampByDate(b.createdAt) - utils$1.getTimeStampByDate(a.createdAt)).sort((a, b) => {
     var _a, _b;
     return utils$1.getTimeStampByDate((_a = b.pinnedAt) != null ? _a : 0) - utils$1.getTimeStampByDate((_b = a.pinnedAt) != null ? _b : 0);
   });
@@ -16781,7 +17112,7 @@ const QueryList = () => {
       className: "title-text",
       children: [/* @__PURE__ */ jsx("span", {
         className: "normal-text",
-        children: t$2("QUERY")
+        children: t$1("QUERY")
       }), /* @__PURE__ */ jsx("button", {
         type: "button",
         className: "btn",
@@ -16796,7 +17127,7 @@ const QueryList = () => {
           type: "button",
           className: "btn",
           onClick: () => showCreateQueryDialog(),
-          children: t$2("CREATE FILTER")
+          children: t$1("CREATE FILTER")
         })
       })
     }), /* @__PURE__ */ jsx("div", {
@@ -16818,6 +17149,20 @@ const QueryItemContainer = (props) => {
   const [showActionBtns, toggleShowActionBtns] = useToggle(false);
   const [showConfirmDeleteBtn, toggleConfirmDeleteBtn] = useToggle(false);
   const handleQueryClick = () => {
+    if (query.random) {
+      let filters;
+      try {
+        const parsed = JSON.parse(query.querystring);
+        if (Array.isArray(parsed))
+          filters = parsed;
+      } catch {
+      }
+      showRandomMemoDialog({
+        title: query.title,
+        filters
+      });
+      return;
+    }
     if (isActive) {
       locationService.setMemoFilter("");
     } else {
@@ -16850,19 +17195,11 @@ const QueryItemContainer = (props) => {
   const handlePinQueryBtnClick = async (event) => {
     event.stopPropagation();
     try {
-      if (query.pinnedAt) {
-        await queryService.unpinQuery(query.id);
-        queryService.editQuery({
-          ...query,
-          pinnedAt: ""
-        });
-      } else {
-        await queryService.pinQuery(query.id);
-        queryService.editQuery({
-          ...query,
-          pinnedAt: utils$1.getDateTimeString(Date.now())
-        });
-      }
+      const pinnedAt = query.pinnedAt ? await queryService.unpinQuery(query.id) : await queryService.pinQuery(query.id);
+      queryService.editQuery({
+        ...query,
+        pinnedAt
+      });
     } catch {
     }
   };
@@ -16873,11 +17210,16 @@ const QueryItemContainer = (props) => {
     children: /* @__PURE__ */ jsxs("div", {
       className: `query-item-container ${isActive ? "active" : ""}`,
       onClick: handleQueryClick,
+      title: query.random ? t$1("Random memo") : void 0,
       children: [/* @__PURE__ */ jsxs("div", {
         className: "query-text-container",
         children: [/* @__PURE__ */ jsx("span", {
           className: "icon-text",
-          children: "#"
+          children: query.random ? /* @__PURE__ */ jsx(SvgCasino, {
+            className: "icon-img"
+          }) : /* @__PURE__ */ jsx(SvgFilter, {
+            className: "icon-img"
+          })
         }), /* @__PURE__ */ jsx("span", {
           className: "query-text",
           children: query.title
@@ -16898,18 +17240,18 @@ const QueryItemContainer = (props) => {
               type: "button",
               className: "btn",
               onClick: handlePinQueryBtnClick,
-              children: query.pinnedAt ? t$2("UNPIN") : t$2("PIN")
+              children: query.pinnedAt ? t$1("UNPIN") : t$1("PIN")
             }), /* @__PURE__ */ jsx("button", {
               type: "button",
               className: "btn",
               onClick: handleEditQueryBtnClick,
-              children: t$2("EDIT")
+              children: t$1("EDIT")
             }), /* @__PURE__ */ jsx("button", {
               type: "button",
               className: `btn delete-btn ${showConfirmDeleteBtn ? "final-confirm" : ""}`,
               onClick: handleDeleteMemoClick,
               onMouseLeave: handleDeleteBtnMouseLeave,
-              children: showConfirmDeleteBtn ? t$2("CONFIRM\uFF01") : t$2("DELETE")
+              children: showConfirmDeleteBtn ? t$1("CONFIRM\uFF01") : t$1("DELETE")
             })]
           })
         })]
@@ -17041,14 +17383,14 @@ const TagList = () => {
     children: [/* @__PURE__ */ jsxs("p", {
       className: "title-text",
       children: [/* @__PURE__ */ jsx("span", {
-        children: t$2("Frequently Used Tags")
+        children: t$1("Frequently Used Tags")
       }), /* @__PURE__ */ jsxs("span", {
         className: "view-switch",
         children: [/* @__PURE__ */ jsx("button", {
           type: "button",
           className: `view-btn ${isFlat ? "active" : ""}`,
           onClick: () => handleViewSwitch("flat"),
-          title: t$2("Flat view"),
+          title: t$1("Flat view"),
           "aria-pressed": isFlat,
           children: /* @__PURE__ */ jsx(SvgViewList, {
             className: "icon-img"
@@ -17057,7 +17399,7 @@ const TagList = () => {
           type: "button",
           className: `view-btn ${!isFlat ? "active" : ""}`,
           onClick: () => handleViewSwitch("tree"),
-          title: t$2("Tree view"),
+          title: t$1("Tree view"),
           "aria-pressed": !isFlat,
           children: /* @__PURE__ */ jsx(SvgTree, {
             className: "icon-img"
@@ -17077,10 +17419,10 @@ const TagList = () => {
         when: tags.length < 5 && memoService.initialized,
         children: /* @__PURE__ */ jsxs("p", {
           className: "tag-tip-container",
-          children: [t$2("TagTipFirst"), /* @__PURE__ */ jsx("span", {
+          children: [t$1("TagTipFirst"), /* @__PURE__ */ jsx("span", {
             className: "code-text",
             children: "#Tag "
-          }), t$2("TagTipSecond")]
+          }), t$1("TagTipSecond")]
         })
       })]
     })]
@@ -17172,6 +17514,9 @@ const UsageHeatMap = () => {
     },
     settingsState: {
       settings
+    },
+    locationState: {
+      query
     }
   } = react.exports.useContext(appContext);
   const weekStartDay = settings.HeatMapStartDay === "monday" ? 1 : 0;
@@ -17185,8 +17530,9 @@ const UsageHeatMap = () => {
   const newMemos = memos.filter((memo2) => memo2.linkId === "" && !memo2.isDeleted);
   const [allStat, setAllStat] = dist(getInitialUsageStat(usedDaysAmount, beginDayTimestamp));
   const [popupStat, setPopupStat] = dist(null);
-  const [currentStat, setCurrentStat] = dist(null);
   const [, setFromTo, fromToRef] = dist("");
+  const duration = query.duration && query.duration.from < query.duration.to ? query.duration : null;
+  const isInDuration = (timestamp) => !!duration && timestamp <= duration.to && timestamp + DAILY_TIMESTAMP - 1 >= duration.from;
   const containerElRef = react.exports.useRef(null);
   const popupRef = react.exports.useRef(null);
   react.exports.useEffect(() => {
@@ -17225,7 +17571,6 @@ const UsageHeatMap = () => {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
     if (((_a = locationService.getState().query.duration) == null ? void 0 : _a.from) === item.timestamp && require$$0.moment((_b = locationService.getState().query.duration) == null ? void 0 : _b.from).diff((_c = locationService.getState().query.duration) == null ? void 0 : _c.to, "day") == 0) {
       locationService.setFromAndToQuery(0, 0);
-      setCurrentStat(null);
       setFromTo(null);
     } else if (((_d = locationService.getState().query.duration) == null ? void 0 : _d.from) !== item.timestamp && ((_e = locationService.getState().query.duration) == null ? void 0 : _e.from) > 0 && event.shiftKey) {
       const timeStampDays = require$$0.moment(item.timestamp).endOf("day").diff((_f = locationService.getState().query.duration) == null ? void 0 : _f.to, "day");
@@ -17280,7 +17625,6 @@ const UsageHeatMap = () => {
         locationService.setPathname("/");
       }
       locationService.setFromAndToQuery(item.timestamp, utils$1.getTimeStampByDate(require$$0.moment(item.timestamp + DAILY_TIMESTAMP).subtract(1, "days").endOf("day").format("YYYY-MM-DD HH:mm:ss")));
-      setCurrentStat(item);
     }
   }, []);
   const maxCount = allStat.reduce((max2, s) => s.count > max2 ? s.count : max2, 0);
@@ -17291,7 +17635,7 @@ const UsageHeatMap = () => {
       className: "day-tip-text-container",
       children: [0, 1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ jsx("span", {
         className: "tip-text",
-        children: i % 2 === 0 ? t$2("weekDaysShort")[(weekStartDay + i) % 7] : ""
+        children: i % 2 === 0 ? t$1("weekDaysShort")[(weekStartDay + i) % 7] : ""
       }, i))
     }), /* @__PURE__ */ jsxs("div", {
       ref: popupRef,
@@ -17306,7 +17650,7 @@ const UsageHeatMap = () => {
         const count = v2.count;
         const colorLevel = count <= 0 || maxCount <= 0 ? "" : `stat-day-L${Math.min(4, Math.ceil(count / maxCount * 4))}-bg`;
         return /* @__PURE__ */ jsx("span", {
-          className: `stat-container ${colorLevel} ${count > 0 ? "has-memos" : ""} ${(currentStat == null ? void 0 : currentStat.timestamp) === v2.timestamp ? "current" : ""} ${todayTimeStamp === v2.timestamp ? "today" : ""}`,
+          className: `stat-container ${colorLevel} ${count > 0 ? "has-memos" : ""} ${isInDuration(v2.timestamp) ? "current" : ""} ${todayTimeStamp === v2.timestamp ? "today" : ""}`,
           onMouseEnter: (e) => handleUsageStatItemMouseEnter(e, v2),
           onMouseLeave: handleUsageStatItemMouseLeave,
           onClick: (e) => handleUsageStatItemClick(e, v2)
@@ -17949,7 +18293,7 @@ const Editor = react.exports.forwardRef((props, ref) => {
           children: /* @__PURE__ */ jsx("button", {
             className: "action-btn cancel-btn",
             onClick: handleCommonCancelBtnClick,
-            children: t$2("CANCEL EDIT")
+            children: t$1("CANCEL EDIT")
           })
         }), /* @__PURE__ */ jsx(Only, {
           when: showConfirmBtn,
@@ -17987,6 +18331,25 @@ function SvgTag(props) {
     d: "M20,10V8h-4V4h-2v4h-4V4H8v4H4v2h4v4H4v2h4v4h2v-4h4v4h2v-4h4v-2h-4v-4H20z M14,14h-4v-4h4V14z"
   })));
 }
+function SvgJournal(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    t: 1642406967115,
+    className: "icon",
+    viewBox: "0 0 1024 1024",
+    xmlns: "http://www.w3.org/2000/svg",
+    "p-id": 1652,
+    width: 26,
+    height: 26,
+    fill: "#1296db",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M544 800.128l-320 0.16-0.064-96.32-0.064-160-0.032-64-0.096-160-0.032-96h576.128L800 223.776 800.256 800 544 800.128zM799.84 160H223.712A63.808 63.808 0 0 0 160 223.744v576.544c0 35.136 28.608 63.68 63.744 63.68h576.512A63.808 63.808 0 0 0 864 800.32V223.744A64 64 0 0 0 799.84 160z",
+    "p-id": 1653
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M680.608 320h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M680.608 480h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M680.608 640h-224a32 32 0 0 0 0 64h224a32 32 0 0 0 0-64M352 320a32 32 0 1 0 0 64 32 32 0 0 0 0-64M352 480a32 32 0 1 0 0 64 32 32 0 0 0 0-64M352 640a32 32 0 1 0 0 64 32 32 0 0 0 0-64",
+    "p-id": 1654
+  }));
+}
 function SvgCheckboxActive(props) {
   return /* @__PURE__ */ react.exports.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
@@ -18000,18 +18363,6 @@ function SvgCheckboxActive(props) {
     fill: "none"
   }), /* @__PURE__ */ react.exports.createElement("path", {
     d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM17.99 9l-1.41-1.42-6.59 6.59-2.58-2.57-1.42 1.41 4 3.99z"
-  }));
-}
-function SvgCalendar(props) {
-  return /* @__PURE__ */ react.exports.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg",
-    width: 24,
-    height: 24,
-    viewBox: "0 0 24 24",
-    fill: "#000000",
-    ...props
-  }, /* @__PURE__ */ react.exports.createElement("path", {
-    d: "M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z"
   }));
 }
 function SvgAt(props) {
@@ -19518,6 +19869,139 @@ var usePopper = function usePopper2(referenceElement, popperElement, options) {
     forceUpdate: popperInstanceRef.current ? popperInstanceRef.current.forceUpdate : null
   };
 };
+var datePicker = "";
+function SvgArrowLeft(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    height: "24px",
+    viewBox: "0 0 24 24",
+    width: "24px",
+    fill: "#37352f",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M0 0h24v24H0V0z",
+    fill: "none"
+  }), /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59z"
+  }));
+}
+const DatePicker = (props) => {
+  var _a, _b;
+  const {
+    className,
+    datestamp,
+    handleDateStampChange
+  } = props;
+  const [currentDateStamp, setCurrentDateStamp] = react.exports.useState(getMonthFirstDayDateStamp(datestamp));
+  react.exports.useEffect(() => {
+    setCurrentDateStamp(getMonthFirstDayDateStamp(datestamp));
+  }, [datestamp]);
+  const firstDate = new Date(currentDateStamp);
+  const firstDateDay = firstDate.getDay() === 0 ? 7 : firstDate.getDay();
+  const dayList = [];
+  for (let i = 0; i < firstDateDay; i++) {
+    dayList.push({
+      date: 0,
+      datestamp: firstDate.getTime() - DAILY_TIMESTAMP * (7 - i)
+    });
+  }
+  const dayAmount = getMonthDayAmount(currentDateStamp);
+  for (let i = 1; i <= dayAmount; i++) {
+    dayList.push({
+      date: i,
+      datestamp: firstDate.getTime() + DAILY_TIMESTAMP * (i - 1)
+    });
+  }
+  const handleDateItemClick = (datestamp2) => {
+    handleDateStampChange(datestamp2);
+  };
+  const handleChangeMonthBtnClick = (i) => {
+    const year = firstDate.getFullYear();
+    const month = firstDate.getMonth() + 1;
+    let nextDateStamp;
+    if (month === 1 && i === -1) {
+      nextDateStamp = new Date(`${year - 1}/12/1`).getTime();
+    } else if (month === 12 && i === 1) {
+      nextDateStamp = new Date(`${year + 1}/1/1`).getTime();
+    } else {
+      nextDateStamp = new Date(`${year}/${month + i}/1`).getTime();
+    }
+    setCurrentDateStamp(getMonthFirstDayDateStamp(nextDateStamp));
+  };
+  return /* @__PURE__ */ jsxs("div", {
+    className: `date-picker-wrapper ${className}`,
+    children: [/* @__PURE__ */ jsxs("div", {
+      className: "date-picker-header",
+      children: [/* @__PURE__ */ jsx("span", {
+        className: "btn-text",
+        onClick: () => handleChangeMonthBtnClick(-1),
+        children: /* @__PURE__ */ jsx(SvgArrowLeft, {
+          className: "icon-img"
+        })
+      }), /* @__PURE__ */ jsxs("span", {
+        className: "normal-text",
+        children: [firstDate.getFullYear(), " ", t$1("year"), " ", (_a = t$1("monthsShort")[firstDate.getMonth()]) != null ? _a : firstDate.getMonth() + 1, " ", (_b = t$1("month")) != null ? _b : ""]
+      }), /* @__PURE__ */ jsx("span", {
+        className: "btn-text",
+        onClick: () => handleChangeMonthBtnClick(1),
+        children: /* @__PURE__ */ jsx(SvgArrowRight, {
+          className: "icon-img"
+        })
+      })]
+    }), /* @__PURE__ */ jsxs("div", {
+      className: "date-picker-day-container",
+      children: [/* @__PURE__ */ jsxs("div", {
+        className: "date-picker-day-header",
+        children: [/* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[0]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[1]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[2]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[3]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[4]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[5]
+        }), /* @__PURE__ */ jsx("span", {
+          className: "day-item",
+          children: t$1("weekDaysShort")[6]
+        })]
+      }), dayList.map((d) => {
+        if (d.date === 0) {
+          return /* @__PURE__ */ jsx("span", {
+            className: "day-item null",
+            children: ""
+          }, d.datestamp);
+        } else {
+          return /* @__PURE__ */ jsx("span", {
+            className: `day-item ${d.datestamp === datestamp ? "current" : ""}`,
+            onClick: () => handleDateItemClick(d.datestamp),
+            children: d.date
+          }, d.datestamp);
+        }
+      })]
+    })]
+  });
+};
+function getMonthDayAmount(datestamp) {
+  const dateTemp = new Date(datestamp);
+  const currentDate = new Date(`${dateTemp.getFullYear()}/${dateTemp.getMonth() + 1}/1`);
+  const nextMonthDate = currentDate.getMonth() === 11 ? new Date(`${currentDate.getFullYear() + 1}/1/1`) : new Date(`${currentDate.getFullYear()}/${currentDate.getMonth() + 2}/1`);
+  return (nextMonthDate.getTime() - currentDate.getTime()) / DAILY_TIMESTAMP;
+}
+function getMonthFirstDayDateStamp(timestamp) {
+  const dateTemp = new Date(timestamp);
+  const currentDate = new Date(`${dateTemp.getFullYear()}/${dateTemp.getMonth() + 1}/1`);
+  return currentDate.getTime();
+}
 const WriteDatePopover = (props) => {
   const {
     anchorEl,
@@ -19603,7 +20087,7 @@ const WriteDatePopover = (props) => {
       className: "write-date-row",
       children: [/* @__PURE__ */ jsx("span", {
         className: "write-date-label",
-        children: t$2("Time")
+        children: t$1("Time")
       }), /* @__PURE__ */ jsx("input", {
         className: "write-date-time",
         type: "time",
@@ -19618,16 +20102,16 @@ const WriteDatePopover = (props) => {
         children: [/* @__PURE__ */ jsx("span", {
           className: "ghost-btn",
           onClick: handleToday,
-          children: t$2("Today")
+          children: t$1("Today")
         }), value && /* @__PURE__ */ jsx("span", {
           className: "ghost-btn danger",
           onClick: handleClear,
-          children: t$2("Back to now")
+          children: t$1("Back to now")
         })]
       }), /* @__PURE__ */ jsxs("button", {
         className: "write-date-confirm",
         onClick: handleConfirm,
-        children: [t$2("Write on"), " ", draftLabel, " ", draftTime]
+        children: [t$1("Write on"), " ", draftLabel, " ", draftTime]
       })]
     })]
   });
@@ -19700,7 +20184,7 @@ const RefMemoPicker = ({
     children: [/* @__PURE__ */ jsx("input", {
       className: "memo-ref-picker-search",
       autoFocus: true,
-      placeholder: t$2("Search memos..."),
+      placeholder: t$1("Search memos..."),
       value: query,
       onChange: (e) => setQuery(e.target.value),
       onKeyDown: (e) => {
@@ -19728,7 +20212,7 @@ const RefMemoPicker = ({
         }, m2.id);
       }), list.length === 0 && /* @__PURE__ */ jsx("div", {
         className: "memo-ref-picker-empty",
-        children: t$2("No memos found")
+        children: t$1("No memos found")
       })]
     })]
   });
@@ -20037,7 +20521,7 @@ const MemoEditor = () => {
       if (!editMemoId) {
         return;
       }
-      new require$$0.Notice(t$2("Content cannot be empty"));
+      new require$$0.Notice(t$1("Content cannot be empty"));
       return;
     }
     if (refLine) {
@@ -20097,7 +20581,7 @@ ${content.trimStart()}`.trimEnd();
     } catch (error) {
       sendingRef.current = false;
       (_b2 = editorRef.current) == null ? void 0 : _b2.setEditable(true);
-      new require$$0.Notice(t$2("Failed to save: ") + errorMessage(error), 8e3);
+      new require$$0.Notice(t$1("Failed to save: ") + errorMessage(error), 8e3);
     }
   }, []);
   const handleCancelBtnClick = react.exports.useCallback(() => {
@@ -20130,6 +20614,7 @@ ${content.trimStart()}`.trimEnd();
     if (!editorRef.current) {
       return;
     }
+    playModeSwitchSound(!isListShown);
     isList = !isList;
     toggleList(isList);
   };
@@ -20179,7 +20664,7 @@ ${content.trimStart()}`.trimEnd();
   const editorConfig = react.exports.useMemo(() => ({
     className: "memo-editor",
     initialContent: getEditorContentCache(),
-    placeholder: isListShown ? t$2("What needs doing...") : t$2("What do you think now..."),
+    placeholder: isListShown ? t$1("What needs doing...") : t$1("What do you think now..."),
     showConfirmBtn: true,
     showCancelBtn: showEditStatus,
     showTools: true,
@@ -20201,7 +20686,7 @@ ${content.trimStart()}`.trimEnd();
         children: [!showEditStatus && /* @__PURE__ */ jsx("span", {
           ref: setCalAnchor,
           className: `memo-write-date-anchor ${isWriteDateOpen ? "active" : ""}`,
-          title: t$2("Write to date"),
+          title: t$1("Write to date"),
           onClick: (e) => {
             e.stopPropagation();
             toggleWriteDateOpen();
@@ -20215,7 +20700,7 @@ ${content.trimStart()}`.trimEnd();
         }), /* @__PURE__ */ jsx("span", {
           ref: setRefPickAnchor,
           className: `memo-ref-pick-anchor ${isRefPickerOpen ? "active" : ""}`,
-          title: t$2("Reference a memo"),
+          title: t$1("Reference a memo"),
           children: /* @__PURE__ */ jsx(SvgAt, {
             className: "action-btn add-ref",
             onClick: (e) => {
@@ -20230,7 +20715,7 @@ ${content.trimStart()}`.trimEnd();
       }),
       btns: /* @__PURE__ */ jsxs("span", {
         className: "list-or-task-slider",
-        title: isListShown ? t$2("Task") : t$2("List"),
+        title: isListShown ? t$1("Task") : t$1("List"),
         children: [/* @__PURE__ */ jsx("span", {
           className: `list-or-task-thumb ${isListShown ? "to-task" : ""}`
         }), /* @__PURE__ */ jsx("span", {
@@ -20258,7 +20743,7 @@ ${content.trimStart()}`.trimEnd();
               children: [((_a2 = mm.createdAt) != null ? _a2 : "").slice(2, 16), " \xB7 ", refPreview(mm.content)]
             }), /* @__PURE__ */ jsx("span", {
               className: "ref-chip-clear",
-              title: t$2("Cancel"),
+              title: t$1("Cancel"),
               onClick: (e) => {
                 e.stopPropagation();
                 globalStateService.setMarkMemoId(mm.id);
@@ -20275,10 +20760,10 @@ ${content.trimStart()}`.trimEnd();
         className: "icon-img"
       }), /* @__PURE__ */ jsxs("span", {
         className: "target-text",
-        children: [t$2("Write on"), " ", targetDate.format("YYYY-MM-DD HH:mm")]
+        children: [t$1("Write on"), " ", targetDate.format("YYYY-MM-DD HH:mm")]
       }), /* @__PURE__ */ jsx("span", {
         className: "target-clear",
-        title: t$2("Back to now"),
+        title: t$1("Back to now"),
         onClick: (e) => {
           e.stopPropagation();
           handleClearTargetDate();
@@ -20326,24 +20811,312 @@ function SvgSearch(props) {
     d: "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
   }));
 }
+var memoCalendar = "";
+const YEARS_PER_PAGE = 12;
+const MemoCalendar = ({
+  onClose
+}) => {
+  const {
+    memoState: {
+      memos
+    },
+    settingsState: {
+      settings
+    },
+    locationState: {
+      query
+    }
+  } = react.exports.useContext(appContext);
+  const weekStart = settings.HeatMapStartDay === "monday" ? 1 : 0;
+  const [level, setLevel] = react.exports.useState("month");
+  const [anchor, setAnchor] = react.exports.useState(() => require$$0.moment().startOf("month"));
+  const [yearsPageStart, setYearsPageStart] = react.exports.useState(() => Math.floor(require$$0.moment().year() / YEARS_PER_PAGE) * YEARS_PER_PAGE);
+  const counts = react.exports.useMemo(() => {
+    var _a, _b, _c;
+    const days = /* @__PURE__ */ new Map();
+    const months = /* @__PURE__ */ new Map();
+    const years = /* @__PURE__ */ new Map();
+    for (const memo2 of memos) {
+      if (memo2.isDeleted || memo2.linkId)
+        continue;
+      const timestamp = utils$1.getTimeStampByDate(memo2.createdAt);
+      if (!timestamp)
+        continue;
+      const date = require$$0.moment(timestamp);
+      const dayKey = date.format("YYYY-MM-DD");
+      const monthKey = date.format("YYYY-MM");
+      const yearKey = date.format("YYYY");
+      days.set(dayKey, ((_a = days.get(dayKey)) != null ? _a : 0) + 1);
+      months.set(monthKey, ((_b = months.get(monthKey)) != null ? _b : 0) + 1);
+      years.set(yearKey, ((_c = years.get(yearKey)) != null ? _c : 0) + 1);
+    }
+    return {
+      days,
+      months,
+      years
+    };
+  }, [memos]);
+  const duration = query.duration && query.duration.from < query.duration.to ? query.duration : null;
+  const applyRange = react.exports.useCallback((from, to) => {
+    if (!["/", "/recycle"].includes(locationService.getState().pathname)) {
+      locationService.setPathname("/");
+    }
+    locationService.setFromAndToQuery(from.valueOf(), to.valueOf());
+    onClose();
+  }, [onClose]);
+  const applyDay = (day) => applyRange(day.clone().startOf("day"), day.clone().endOf("day"));
+  const applyMonth = (year, monthIndex) => {
+    const start2 = require$$0.moment([year, monthIndex, 1]);
+    applyRange(start2, start2.clone().endOf("month"));
+  };
+  const applyYear = (year) => {
+    const start2 = require$$0.moment([year, 0, 1]);
+    applyRange(start2, start2.clone().endOf("year"));
+  };
+  const dayInRange = (day) => {
+    if (!duration)
+      return false;
+    const start2 = day.clone().startOf("day").valueOf();
+    const end2 = day.clone().endOf("day").valueOf();
+    return end2 >= duration.from && start2 <= duration.to;
+  };
+  const monthInRange = (year, monthIndex) => {
+    if (!duration)
+      return false;
+    const start2 = require$$0.moment([year, monthIndex, 1]);
+    return start2.clone().endOf("month").valueOf() >= duration.from && start2.valueOf() <= duration.to;
+  };
+  const yearInRange = (year) => {
+    if (!duration)
+      return false;
+    const start2 = require$$0.moment([year, 0, 1]);
+    return start2.clone().endOf("year").valueOf() >= duration.from && start2.valueOf() <= duration.to;
+  };
+  const heatClass = (count, max2) => count > 0 && max2 > 0 ? ` memo-cal-heat-${Math.min(4, Math.ceil(count / max2 * 4))}` : "";
+  const shiftPage = (dir) => {
+    if (level === "month") {
+      setAnchor((current) => current.clone().add(dir, "month"));
+    } else if (level === "year") {
+      setAnchor((current) => current.clone().add(dir, "year"));
+    } else {
+      setYearsPageStart((current) => current + dir * YEARS_PER_PAGE);
+    }
+  };
+  const handleTitleClick = () => {
+    if (level === "month") {
+      setLevel("year");
+    } else if (level === "year") {
+      setYearsPageStart(Math.floor(anchor.year() / YEARS_PER_PAGE) * YEARS_PER_PAGE);
+      setLevel("years");
+    }
+  };
+  const titleText = level === "month" ? anchor.format("MMMM YYYY") : level === "year" ? String(anchor.year()) : `${yearsPageStart} \u2013 ${yearsPageStart + YEARS_PER_PAGE - 1}`;
+  const renderMonthView = () => {
+    var _a;
+    const monthStart = anchor.clone().startOf("month");
+    const monthPrefix = anchor.format("YYYY-MM");
+    const daysInMonth = anchor.daysInMonth();
+    let monthMax = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      monthMax = Math.max(monthMax, (_a = counts.days.get(`${monthPrefix}-${String(d).padStart(2, "0")}`)) != null ? _a : 0);
+    }
+    const offset2 = (monthStart.day() - weekStart + 7) % 7;
+    const cells = [];
+    for (let i = 0; i < offset2; i++)
+      cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++)
+      cells.push(anchor.clone().date(d));
+    while (cells.length < 42)
+      cells.push(null);
+    return /* @__PURE__ */ jsxs(Fragment, {
+      children: [/* @__PURE__ */ jsx("div", {
+        className: "memo-cal-weekdays",
+        children: [0, 1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ jsx("span", {
+          children: t$1("weekDaysShort")[(weekStart + i) % 7]
+        }, i))
+      }), /* @__PURE__ */ jsx("div", {
+        className: "memo-cal-days",
+        children: cells.map((day, idx) => {
+          var _a2;
+          if (!day) {
+            return /* @__PURE__ */ jsx("span", {
+              className: "memo-cal-day empty"
+            }, `empty-${idx}`);
+          }
+          const count = (_a2 = counts.days.get(day.format("YYYY-MM-DD"))) != null ? _a2 : 0;
+          const classes = ["memo-cal-day", heatClass(count, monthMax), day.isSame(require$$0.moment(), "day") ? "today" : "", dayInRange(day) ? "in-range" : ""].filter(Boolean).join(" ");
+          return /* @__PURE__ */ jsxs("button", {
+            type: "button",
+            className: classes,
+            onClick: () => applyDay(day),
+            children: [/* @__PURE__ */ jsx("span", {
+              className: "memo-cal-day-num",
+              children: day.date()
+            }), count > 0 ? /* @__PURE__ */ jsx("span", {
+              className: "memo-cal-day-count",
+              children: count
+            }) : null]
+          }, day.format("YYYY-MM-DD"));
+        })
+      })]
+    });
+  };
+  const renderYearView = () => {
+    const year = anchor.year();
+    const months = Array.from({
+      length: 12
+    }, (_, index) => {
+      var _a;
+      const key = require$$0.moment([year, index, 1]).format("YYYY-MM");
+      return {
+        index,
+        key,
+        name: require$$0.moment().month(index).format("MMM"),
+        count: (_a = counts.months.get(key)) != null ? _a : 0
+      };
+    });
+    const yearMax = Math.max(0, ...months.map((m2) => m2.count));
+    return /* @__PURE__ */ jsx("div", {
+      className: "memo-cal-tiles",
+      children: months.map((m2) => {
+        const classes = ["memo-cal-tile", heatClass(m2.count, yearMax), monthInRange(year, m2.index) ? "in-range" : ""].filter(Boolean).join(" ");
+        return /* @__PURE__ */ jsxs("div", {
+          className: classes,
+          onClick: () => {
+            setAnchor(require$$0.moment([year, m2.index, 1]));
+            setLevel("month");
+          },
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "memo-cal-tile-label",
+            children: m2.name
+          }), m2.count > 0 ? /* @__PURE__ */ jsx("button", {
+            type: "button",
+            className: "memo-cal-tile-count",
+            title: t$1("Filter this month"),
+            onClick: (event) => {
+              event.stopPropagation();
+              applyMonth(year, m2.index);
+            },
+            children: m2.count
+          }) : null]
+        }, m2.key);
+      })
+    });
+  };
+  const renderYearsView = () => {
+    const years = Array.from({
+      length: YEARS_PER_PAGE
+    }, (_, i) => {
+      var _a;
+      const year = yearsPageStart + i;
+      return {
+        year,
+        count: (_a = counts.years.get(String(year))) != null ? _a : 0
+      };
+    });
+    const yearsMax = Math.max(0, ...years.map((y2) => y2.count));
+    return /* @__PURE__ */ jsx("div", {
+      className: "memo-cal-tiles",
+      children: years.map((item) => {
+        const classes = ["memo-cal-tile", heatClass(item.count, yearsMax), yearInRange(item.year) ? "in-range" : ""].filter(Boolean).join(" ");
+        return /* @__PURE__ */ jsxs("div", {
+          className: classes,
+          onClick: () => {
+            setAnchor(require$$0.moment([item.year, 0, 1]));
+            setLevel("year");
+          },
+          children: [/* @__PURE__ */ jsx("span", {
+            className: "memo-cal-tile-label",
+            children: item.year
+          }), item.count > 0 ? /* @__PURE__ */ jsx("button", {
+            type: "button",
+            className: "memo-cal-tile-count",
+            title: t$1("Filter this year"),
+            onClick: (event) => {
+              event.stopPropagation();
+              applyYear(item.year);
+            },
+            children: item.count
+          }) : null]
+        }, item.year);
+      })
+    });
+  };
+  return /* @__PURE__ */ jsxs("div", {
+    className: "memo-calendar-popover",
+    children: [/* @__PURE__ */ jsxs("div", {
+      className: "memo-cal-header",
+      children: [/* @__PURE__ */ jsx("button", {
+        type: "button",
+        className: "memo-cal-nav",
+        onClick: () => shiftPage(-1),
+        children: /* @__PURE__ */ jsx(SvgArrowLeft, {
+          className: "icon-img"
+        })
+      }), /* @__PURE__ */ jsx("button", {
+        type: "button",
+        className: "memo-cal-title",
+        onClick: handleTitleClick,
+        children: titleText
+      }), /* @__PURE__ */ jsx("button", {
+        type: "button",
+        className: "memo-cal-nav",
+        onClick: () => shiftPage(1),
+        children: /* @__PURE__ */ jsx(SvgArrowRight, {
+          className: "icon-img"
+        })
+      })]
+    }), level === "month" ? renderMonthView() : level === "year" ? renderYearView() : renderYearsView()]
+  });
+};
 const SearchBar = () => {
   const {
     locationState: {
       query: {
-        type: memoType
+        filter
       }
+    },
+    queryState: {
+      queries
     }
   } = react.exports.useContext(appContext);
   const [isSearchBarShow, toggleSearchbar] = useToggle(false);
-  const handleMemoTypeItemClick = (type) => {
-    const {
-      type: prevType
-    } = locationService.getState().query;
-    if (type === prevType) {
-      type = "";
+  const [quickOpen, toggleQuick] = useToggle(false);
+  const [calendarOpen, toggleCalendar] = useToggle(false);
+  const [quickEditMode, toggleQuickEditMode] = useToggle(false);
+  const wrapperRef = react.exports.useRef(null);
+  const quickQueries = queries.filter((q2) => q2.showIn === "quick");
+  react.exports.useEffect(() => {
+    if (!quickOpen && !calendarOpen) {
+      return;
     }
-    locationService.setMemoTypeQuery(type);
-  };
+    const closePanels = () => {
+      toggleQuick(false);
+      toggleCalendar(false);
+      toggleQuickEditMode(false);
+    };
+    const handleClickOutside = (event) => {
+      var _a;
+      if (!((_a = wrapperRef.current) == null ? void 0 : _a.contains(event.target))) {
+        closePanels();
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closePanels();
+      }
+    };
+    window.addEventListener("click", handleClickOutside, {
+      capture: true
+    });
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("click", handleClickOutside, {
+        capture: true
+      });
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [quickOpen, calendarOpen]);
   const handleTextQueryInput = (event) => {
     const text = event.currentTarget.value;
     if (!text.contains(" -time: ")) {
@@ -20379,8 +21152,55 @@ const SearchBar = () => {
   const mouseOut = () => {
     toggleSearchbar(false);
   };
+  const handleQuickItemClick = (queryId) => {
+    if (quickEditMode) {
+      toggleQuick(false);
+      toggleQuickEditMode(false);
+      showCreateQueryDialog(queryId);
+      return;
+    }
+    const quickQuery = queryService.getQueryById(queryId);
+    if (quickQuery == null ? void 0 : quickQuery.random) {
+      let filters;
+      try {
+        const parsed = JSON.parse(quickQuery.querystring);
+        if (Array.isArray(parsed))
+          filters = parsed;
+      } catch {
+      }
+      showRandomMemoDialog({
+        title: quickQuery.title,
+        filters
+      });
+      toggleQuick(false);
+      return;
+    }
+    if (filter === queryId) {
+      locationService.setMemoFilter("");
+    } else {
+      locationService.setMemoFilter(queryId);
+    }
+    toggleQuick(false);
+  };
+  const handleQuickBtnClick = () => {
+    const next = !quickOpen;
+    toggleQuick(next);
+    if (next) {
+      toggleCalendar(false);
+    } else {
+      toggleQuickEditMode(false);
+    }
+  };
+  const handleCalendarBtnClick = () => {
+    const next = !calendarOpen;
+    toggleCalendar(next);
+    if (next) {
+      toggleQuick(false);
+    }
+  };
   return /* @__PURE__ */ jsxs("div", {
     className: "search-bar-container",
+    ref: wrapperRef,
     children: [/* @__PURE__ */ jsxs("div", {
       className: "search-bar-inputer",
       children: [/* @__PURE__ */ jsx(SvgSearch, {
@@ -20390,40 +21210,73 @@ const SearchBar = () => {
         type: "text",
         onMouseOver: mouseIn,
         onMouseOut: mouseOut,
-        placeholder: isSearchBarShow ? t$2("Type Here") : "",
+        placeholder: isSearchBarShow ? t$1("Type Here") : "",
         onChange: handleTextQueryInput
       })]
-    }), /* @__PURE__ */ jsx("div", {
+    }), /* @__PURE__ */ jsx("button", {
+      type: "button",
+      className: `search-tool-btn${quickOpen ? " active" : ""}`,
+      title: t$1("Quick filter"),
+      onClick: handleQuickBtnClick,
+      children: /* @__PURE__ */ jsx(SvgFilter, {
+        className: "icon-img"
+      })
+    }), /* @__PURE__ */ jsx("button", {
+      type: "button",
+      className: `search-tool-btn${calendarOpen ? " active" : ""}`,
+      title: t$1("Calendar"),
+      onClick: handleCalendarBtnClick,
+      children: /* @__PURE__ */ jsx(SvgCalendar, {
+        className: "icon-img"
+      })
+    }), quickOpen && /* @__PURE__ */ jsx("div", {
       className: "quickly-action-wrapper",
       children: /* @__PURE__ */ jsxs("div", {
         className: "quickly-action-container",
-        children: [/* @__PURE__ */ jsx("p", {
-          className: "title-text",
-          children: t$2("Quick filter")
+        children: [/* @__PURE__ */ jsxs("div", {
+          className: "quick-panel-header",
+          children: [/* @__PURE__ */ jsx("p", {
+            className: "title-text",
+            children: quickEditMode ? t$1("EDIT QUERY") : t$1("Quick filter")
+          }), /* @__PURE__ */ jsxs("div", {
+            className: "quick-panel-actions",
+            children: [/* @__PURE__ */ jsx("button", {
+              type: "button",
+              className: `quick-icon-btn${quickEditMode ? " active" : ""}`,
+              title: t$1("EDIT QUERY"),
+              onClick: () => toggleQuickEditMode(!quickEditMode),
+              children: /* @__PURE__ */ jsx(SvgEdit, {
+                className: "icon-img"
+              })
+            }), /* @__PURE__ */ jsx("button", {
+              type: "button",
+              className: "quick-icon-btn",
+              title: t$1("CREATE QUERY"),
+              onClick: () => {
+                toggleQuick(false);
+                showCreateQueryDialog(void 0, "quick");
+              },
+              children: "+"
+            })]
+          })]
         }), /* @__PURE__ */ jsxs("div", {
-          className: "section-container types-container",
-          children: [/* @__PURE__ */ jsxs("span", {
-            className: "section-text",
-            children: [t$2("TYPE"), ":"]
-          }), /* @__PURE__ */ jsx("div", {
-            className: "values-container",
-            children: memoSpecialTypes.map((t2, idx) => {
-              return /* @__PURE__ */ jsxs("div", {
-                children: [/* @__PURE__ */ jsx("span", {
-                  className: `type-item ${memoType === t2.value ? "selected" : ""}`,
-                  onClick: () => {
-                    handleMemoTypeItemClick(t2.value);
-                  },
-                  children: t2.text
-                }), idx + 1 < memoSpecialTypes.length ? /* @__PURE__ */ jsx("span", {
-                  className: "split-text",
-                  children: "/"
-                }) : null]
-              }, t2.value);
-            })
+          className: `quick-items${quickEditMode ? " edit-mode" : ""}`,
+          children: [quickQueries.map((q2) => /* @__PURE__ */ jsxs("button", {
+            type: "button",
+            className: `quick-item${filter === q2.id ? " selected" : ""}`,
+            title: quickEditMode ? t$1("EDIT QUERY") : void 0,
+            onClick: () => handleQuickItemClick(q2.id),
+            children: [q2.random ? /* @__PURE__ */ jsx(SvgCasino, {
+              className: "icon-img"
+            }) : null, q2.title]
+          }, q2.id)), quickQueries.length === 0 && /* @__PURE__ */ jsx("p", {
+            className: "quick-empty",
+            children: t$1("No quick filters yet")
           })]
         })]
       })
+    }), calendarOpen && /* @__PURE__ */ jsx(MemoCalendar, {
+      onClose: () => toggleCalendar(false)
     })]
   });
 };
@@ -20516,7 +21369,7 @@ const MemoFilter = () => {
       className: "filter-query",
       children: [/* @__PURE__ */ jsxs("span", {
         className: "tip-text",
-        children: [t$2("FILTER"), ": "]
+        children: [t$1("FILTER"), ": "]
       }), /* @__PURE__ */ jsxs("div", {
         className: "filter-item-container " + (queryFilter ? "" : "hidden"),
         onClick: () => {
@@ -20552,7 +21405,9 @@ const MemoFilter = () => {
         children: [/* @__PURE__ */ jsx("span", {
           className: "icon-text",
           children: "\u{1F5D3}\uFE0F"
-        }), " ", require$$0.moment(duration.from, "x").format("YYYY/MM/DD"), " ", t$2("to"), " ", require$$0.moment(duration.to, "x").add(1, "days").format("YYYY/MM/DD")]
+        }), " ", require$$0.moment(duration.from, "x").format("YYYY/MM/DD"), !require$$0.moment(duration.from, "x").isSame(require$$0.moment(duration.to, "x"), "day") ? /* @__PURE__ */ jsxs(Fragment, {
+          children: [" ", t$1("to"), " ", require$$0.moment(duration.to, "x").format("YYYY/MM/DD")]
+        }) : null]
       }) : null, /* @__PURE__ */ jsxs("div", {
         className: "filter-item-container " + (textQuery ? "" : "hidden"),
         onClick: () => {
@@ -20625,7 +21480,7 @@ const Pagination = ({
       className: "nav-button",
       onClick: () => onPageChange(currentPage - 1),
       disabled: currentPage === 1,
-      children: t$2("Previous page")
+      children: t$1("Previous page")
     }), /* @__PURE__ */ jsx("div", {
       className: "page-numbers",
       children: renderPageNumbers()
@@ -20633,7 +21488,7 @@ const Pagination = ({
       className: "nav-button",
       onClick: () => onPageChange(currentPage + 1),
       disabled: currentPage === totalPages,
-      children: t$2("Next page")
+      children: t$1("Next page")
     })]
   });
 };
@@ -20739,7 +21594,7 @@ const MemoList = () => {
         shouldShow = false;
       }
     }
-    if (textQuery && !memo2.content.includes(textQuery)) {
+    if (textQuery && !memo2.content.toLowerCase().includes(textQuery.toLowerCase())) {
       shouldShow = false;
     }
     return shouldShow;
@@ -20771,7 +21626,7 @@ const MemoList = () => {
         }).then(() => {
           setFetchStatus(false);
         }).catch(() => {
-          new require$$0.Notice(t$2("Fetch Error"));
+          new require$$0.Notice(t$1("Fetch Error"));
         });
       }, 400);
     }
@@ -20961,7 +21816,7 @@ const MemoList = () => {
     }
   }, []);
   const statusKind = isFetching ? "is-fetching" : shownMemos.length === 0 ? "is-empty" : showMemoFilter ? "" : currentPage === totalPages ? "is-end" : "";
-  const statusText = statusKind === "is-fetching" ? t$2("Fetching data...") : statusKind === "is-empty" ? t$2("Noooop!") : statusKind === "is-end" ? t$2("All Data is Loaded \u{1F389}") : "";
+  const statusText = statusKind === "is-fetching" ? t$1("Fetching data...") : statusKind === "is-empty" ? t$1("Noooop!") : statusKind === "is-end" ? t$1("All Data is Loaded \u{1F389}") : "";
   return /* @__PURE__ */ jsxs("div", {
     className: `memolist-wrapper ${isFetching ? "" : "completed"}`,
     onClick: handleMemoListClick,
@@ -20970,7 +21825,7 @@ const MemoList = () => {
       className: "legacy-hint",
       children: [/* @__PURE__ */ jsx("p", {
         className: "legacy-hint-title",
-        children: t$2("Your old memos are still here")
+        children: t$1("Your old memos are still here")
       }), /* @__PURE__ */ jsx("p", {
         className: "legacy-hint-body",
         children: tf$1("This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.", {
@@ -20979,7 +21834,7 @@ const MemoList = () => {
       }), /* @__PURE__ */ jsx("button", {
         className: "legacy-hint-btn",
         onClick: () => locationService.pushHistory("/audit"),
-        children: t$2("Open data health check")
+        children: t$1("Open data health check")
       })]
     }), paginatedMemos.map((memo2) => /* @__PURE__ */ jsx(Memo, {
       memo: memo2
@@ -21115,7 +21970,7 @@ const DeletedMemo = (props) => {
       await animateOut(true);
       await memoService.restoreMemoById(memo2.id, memo2.hasId, memo2.path);
       handleDeletedMemoAction(memo2.id);
-      new require$$0.Notice(t$2("RESTORE SUCCEED"));
+      new require$$0.Notice(t$1("RESTORE SUCCEED"));
     } catch (error) {
       new require$$0.Notice(error.message);
     }
@@ -21137,7 +21992,7 @@ const DeletedMemo = (props) => {
       className: "memo-top-wrapper",
       children: [/* @__PURE__ */ jsxs("span", {
         className: "time-text",
-        children: [t$2("DELETE AT"), " ", memo2.deletedAtStr]
+        children: [t$1("DELETE AT"), " ", memo2.deletedAtStr]
       }), /* @__PURE__ */ jsxs("div", {
         className: "btns-container",
         children: [/* @__PURE__ */ jsx("button", {
@@ -21158,12 +22013,12 @@ const DeletedMemo = (props) => {
               type: "button",
               className: "btn restore-btn",
               onClick: handleRestoreMemoClick,
-              children: t$2("RESTORE")
+              children: t$1("RESTORE")
             }), /* @__PURE__ */ jsx("button", {
               type: "button",
               className: `btn delete-btn ${showConfirmDeleteBtn ? "final-confirm" : ""}`,
               onClick: handleDeleteMemoClick,
-              children: showConfirmDeleteBtn ? t$2("CONFIRM\uFF01") : t$2("DELETE")
+              children: showConfirmDeleteBtn ? t$1("CONFIRM\uFF01") : t$1("DELETE")
             })]
           })
         })]
@@ -21268,7 +22123,7 @@ const MemoTrash = () => {
         setDeletedMemos(result);
       }
     }).catch((error) => {
-      new require$$0.Notice(t$2("Failed to fetch deleted memos: ") + error);
+      new require$$0.Notice(t$1("Failed to fetch deleted memos: ") + error);
     }).finally(() => {
       loadingState.setFinish();
     });
@@ -21297,20 +22152,20 @@ const MemoTrash = () => {
           })
         }), /* @__PURE__ */ jsx("span", {
           className: "normal-text",
-          children: t$2("Recycle bin")
+          children: t$1("Recycle bin")
         })]
       })
     }), /* @__PURE__ */ jsx(MemoFilter, {}), loadingState.isLoading ? /* @__PURE__ */ jsx("div", {
       className: "tip-text-container",
       children: /* @__PURE__ */ jsx("p", {
         className: "tip-text",
-        children: t$2("Fetching data...")
+        children: t$1("Fetching data...")
       })
     }) : deletedMemos.length === 0 ? /* @__PURE__ */ jsx("div", {
       className: "tip-text-container",
       children: /* @__PURE__ */ jsx("p", {
         className: "tip-text",
-        children: t$2("Here is No Zettels.")
+        children: t$1("Here is No Zettels.")
       })
     }) : /* @__PURE__ */ jsx("div", {
       className: "deleted-memos-container",
@@ -21327,8 +22182,8 @@ function toClockTime(ts) {
 }
 const legacyTimeRule = {
   id: "legacy-time",
-  name: t$2("Legacy 14-digit timestamp"),
-  why: t$2(
+  name: t$1("Legacy 14-digit timestamp"),
+  why: t$1(
     "The line starts with a legacy 14-digit timestamp (YYYYMMDDHHmmss). Times are stored as HH:mm:ss \u2014 the old reader keeps asking to rewrite it. Fix: replace only the timestamp, keeping the content and the ^id."
   ),
   severity: "warning",
@@ -21361,8 +22216,8 @@ function randomId$1(exclude) {
 }
 const dupIdRule = {
   id: "dup-id",
-  name: t$2("Duplicate ^id"),
-  why: t$2(
+  name: t$1("Duplicate ^id"),
+  why: t$1(
     "The same ^id appears more than once in this file. ^id is the persistent key of a memo or comment: duplicates make comments, the recycle bin and references ambiguous. Fix: keep the first occurrence and give later duplicates a fresh random ^id."
   ),
   severity: "error",
@@ -21409,8 +22264,8 @@ function randomId() {
 }
 const missingIdRule = {
   id: "missing-id",
-  name: t$2("Missing ^id"),
-  why: t$2(
+  name: t$1("Missing ^id"),
+  why: t$1(
     "This list line has no trailing ^id. Without a persistent block id, a line cannot be edited, commented on, recycled or referenced once its line number changes. Fix: append a 6-character ^id."
   ),
   severity: "warning",
@@ -21442,8 +22297,8 @@ const missingIdRule = {
 const BR_REG$1 = /<br\s*\/?>|&lt;br\s*\/?&gt;/gi;
 const bareBrRule = {
   id: "bare-br",
-  name: t$2("Legacy <br> line breaks"),
-  why: t$2(
+  name: t$1("Legacy <br> line breaks"),
+  why: t$1(
     "This line contains the legacy <br> line-break encoding. The old single-line format is retired: <br> cannot express block-level Markdown, and it reads badly in the file itself. The fix is not line-by-line \u2014 migrate the whole file to the new card-block format."
   ),
   severity: "info",
@@ -21475,8 +22330,8 @@ const bareBrRule = {
 };
 const legacyRowRule = {
   id: "legacy-row",
-  name: t$2("Legacy format row"),
-  why: t$2(
+  name: t$1("Legacy format row"),
+  why: t$1(
     "This top-level line is not a card heading (an old single-line memo, or text written by hand), so Rememo does not render it. Fix: use the migrate button on this file to convert everything at once \u2014 a backup is taken automatically and old comments fold into their parent card."
   ),
   severity: "warning",
@@ -21492,7 +22347,7 @@ const legacyRowRule = {
         path: ctx.path,
         line: idx + 1,
         raw: line,
-        note: t$2("legacy-format row: a whole-file migration converts it into a card block")
+        note: t$1("legacy-format row: a whole-file migration converts it into a card block")
       });
     });
     return issues;
@@ -21896,7 +22751,7 @@ const AuditPage = () => {
       }));
       setResult(res);
     } catch (e) {
-      setMsg(t$2("Scan failed: ") + errorMessage(e));
+      setMsg(t$1("Scan failed: ") + errorMessage(e));
     } finally {
       setBusy(false);
       setProgress(null);
@@ -21930,18 +22785,18 @@ const AuditPage = () => {
         const targets = res.issues.filter((i) => i.fixedLine && pred(i) && !ignored[lineKey(i.path, i.line)]);
         if (targets.length === 0) {
           if (round2 === 0)
-            setMsg(`${scopeLabel}: ${t$2("no auto-fixable issues")}`);
+            setMsg(`${scopeLabel}: ${t$1("no auto-fixable issues")}`);
           return;
         }
         const out = await applyFixes(targets);
         if (out.appliedLines.length > 0)
           pushFlash(out.appliedLines);
         if (out.applied === 0) {
-          setMsg(`${scopeLabel}: ${t$2("cannot auto-fix further \u2014 the remaining issues need manual work or a migration")}`);
+          setMsg(`${scopeLabel}: ${t$1("cannot auto-fix further \u2014 the remaining issues need manual work or a migration")}`);
           return;
         }
       }
-      setMsg(`${scopeLabel}: ${t$2("fix-round limit reached; re-scan to check what is left")}`);
+      setMsg(`${scopeLabel}: ${t$1("fix-round limit reached; re-scan to check what is left")}`);
     } finally {
       setBusy(false);
     }
@@ -21950,7 +22805,7 @@ const AuditPage = () => {
     });
   };
   const fixOneLine = (path, line) => runFixLoop((i) => i.path === path && i.line === line, `L${line}`);
-  const fixAll = () => runFixLoop(() => true, t$2("Fix all"));
+  const fixAll = () => runFixLoop(() => true, t$1("Fix all"));
   const toggleIgnore = (path, line) => {
     const key = lineKey(path, line);
     const next = {
@@ -21998,18 +22853,18 @@ const AuditPage = () => {
           n: rep.skipped
         }) : "") + (rep.failed.length > 0 ? tf$1(", failed: {list}", {
           list: rep.failed.join(", ")
-        }) : "") + t$2(". Backups are in .rememo-backup/migrate-*. Your old memos are now card blocks."));
+        }) : "") + t$1(". Backups are in .rememo-backup/migrate-*. Your old memos are now card blocks."));
       } else {
         setMsg(rep.skipped > 0 ? tf$1("Nothing to migrate ({n} lines lack a time and need manual work).", {
           n: rep.skipped
-        }) : t$2("This file has no legacy-format lines \u2014 no migration needed."));
+        }) : t$1("This file has no legacy-format lines \u2014 no migration needed."));
       }
       await scan({
         silent: true
       });
       await memoService.fetchAllMemos();
     } catch (e) {
-      setMsg(t$2("Migration failed: ") + errorMessage(e));
+      setMsg(t$1("Migration failed: ") + errorMessage(e));
     } finally {
       setBusy(false);
       setMigratingPath("");
@@ -22038,13 +22893,13 @@ const AuditPage = () => {
         n: rep.skipped
       }) : "") + (rep.failed.length > 0 ? tf$1(", failed: {list}", {
         list: rep.failed.join(", ")
-      }) : "") + t$2(". Backups are in .rememo-backup/migrate-*."));
+      }) : "") + t$1(". Backups are in .rememo-backup/migrate-*."));
       await scan({
         silent: true
       });
       await memoService.fetchAllMemos();
     } catch (e) {
-      setMsg(t$2("Migration failed: ") + errorMessage(e));
+      setMsg(t$1("Migration failed: ") + errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -22099,21 +22954,21 @@ const AuditPage = () => {
         className: "audit-page-header",
         children: [/* @__PURE__ */ jsx("p", {
           className: "title-text",
-          children: t$2("Data health check")
+          children: t$1("Data health check")
         }), /* @__PURE__ */ jsx("p", {
           className: "sub-text",
-          children: t$2("Scans your daily notes for structural problems and for memos written by the old Memos plugin. Files are backed up before anything is written.")
+          children: t$1("Scans your daily notes for structural problems and for memos written by the old Memos plugin. Files are backed up before anything is written.")
         })]
       }), fixedFlash.length > 0 && /* @__PURE__ */ jsxs("div", {
         className: "audit-flash",
         children: [/* @__PURE__ */ jsxs("div", {
           className: "audit-flash-head",
           children: [/* @__PURE__ */ jsx("span", {
-            children: t$2("Recently fixed")
+            children: t$1("Recently fixed")
           }), /* @__PURE__ */ jsx("button", {
             className: "btn clear-flash-btn",
             onClick: () => setFixedFlash([]),
-            children: t$2("Clear")
+            children: t$1("Clear")
           })]
         }), fixedFlash.map((f2) => /* @__PURE__ */ jsxs("div", {
           className: "audit-flash-item",
@@ -22146,7 +23001,7 @@ const AuditPage = () => {
           className: "btn refresh-btn",
           onClick: () => scan(),
           disabled: busy,
-          children: t$2("Re-scan")
+          children: t$1("Re-scan")
         }), stats && stats.legacyFiles > 0 && /* @__PURE__ */ jsx("button", {
           className: "btn migrate-all-btn",
           onClick: migrateAllLegacy,
@@ -22167,13 +23022,13 @@ const AuditPage = () => {
         children: progress ? tf$1("Scanning\u2026 {done}/{total}", {
           done: progress.done,
           total: progress.total
-        }) : t$2("Working\u2026")
+        }) : t$1("Working\u2026")
       }), msg && /* @__PURE__ */ jsx("div", {
         className: "audit-msg",
         children: msg
       }), !busy && result && tree.length === 0 && /* @__PURE__ */ jsx("div", {
         className: "audit-empty",
-        children: t$2("No problems found \u{1F389}")
+        children: t$1("No problems found \u{1F389}")
       }), !busy && pageFiles.length > 0 && /* @__PURE__ */ jsx("div", {
         className: "audit-file-list",
         children: pageFiles.map((file) => {
@@ -22210,13 +23065,13 @@ const AuditPage = () => {
                 })
               }), hasLegacy && /* @__PURE__ */ jsx("button", {
                 className: "btn migrate-btn",
-                title: t$2("Convert the legacy rows of this file into card blocks (automatic backup). Your memos show up in the feed again afterwards."),
+                title: t$1("Convert the legacy rows of this file into card blocks (automatic backup). Your memos show up in the feed again afterwards."),
                 onClick: (e) => {
                   e.stopPropagation();
                   void migrateOneFile(file.path);
                 },
                 disabled: busy,
-                children: migratingPath === file.path ? t$2("Migrating\u2026") : t$2("Migrate file")
+                children: migratingPath === file.path ? t$1("Migrating\u2026") : t$1("Migrate file")
               })]
             }), !collapsed && /* @__PURE__ */ jsx("div", {
               className: "audit-line-list",
@@ -22268,15 +23123,15 @@ const AuditPage = () => {
                       className: "btn fix-one-btn",
                       onClick: () => fixOneLine(file.path, line),
                       disabled: busy,
-                      children: t$2("Fix this line")
+                      children: t$1("Fix this line")
                     }), /* @__PURE__ */ jsx("button", {
                       className: "btn view-btn",
                       onClick: () => openFile(file.path, line),
-                      children: t$2("View")
+                      children: t$1("View")
                     }), /* @__PURE__ */ jsx("button", {
                       className: "btn ignore-btn",
                       onClick: () => toggleIgnore(file.path, line),
-                      children: t$2("Ignore")
+                      children: t$1("Ignore")
                     })]
                   })]
                 }, key);
@@ -22328,7 +23183,7 @@ function App() {
     }
   } = react.exports.useContext(appContext);
   if (!appHasDailyNotesPluginLoaded_1() && !window.app.plugins.getPlugin("periodic-notes")) {
-    new require$$0.Notice(t$2("Check if you opened Daily Notes Plugin Or Periodic Notes Plugin"));
+    new require$$0.Notice(t$1("Check if you opened Daily Notes Plugin Or Periodic Notes Plugin"));
   }
   return /* @__PURE__ */ jsx(Fragment, {
     children: appRouterSwitch(pathname)
@@ -22358,7 +23213,7 @@ class Memos extends require$$0.ItemView {
     return "Rememo";
   }
   getIcon() {
-    return "Memos";
+    return "bubbles";
   }
   getViewType() {
     return MEMOS_VIEW_TYPE;
@@ -22425,14 +23280,6 @@ class Memos extends require$$0.ItemView {
 }
 let MemoHeading;
 let FocusOnEditor;
-const icons = {
-  Memos: `<svg t="1641348507339" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2120" width="100" height="100"><path d="M126.692653 478.099639l-90.757281 0c-19.019408 0-34.437336 15.423923-34.437336 34.417356 0 18.992434 15.416929 34.477297 34.437336 34.477297l90.757281 0c19.013414 0 34.42335-15.484863 34.42335-34.477297C161.116003 493.523561 145.706067 478.099639 126.692653 478.099639zM244.662333 243.526943c13.742566-13.110184 14.310011-34.948836 1.185841-48.706388l-62.644762-65.668806c-13.128167-13.762547-34.974811-14.229091-48.717377-1.118906s-14.261059 34.911872-1.132893 48.674419l62.644762 65.668806C209.123074 256.13262 230.919767 256.637127 244.662333 243.526943zM543.066631 957.422083l-60.603757 0c-18.654764 0-33.794964 15.147193-33.794964 33.862898 0 18.661757 15.1402 32.71502 33.794964 32.71502l60.603757 0c18.654764 0 33.794964-14.053262 33.794964-32.71502C576.861595 972.568277 561.721395 957.422083 543.066631 957.422083zM988.076617 479.050709l-90.757281 0c-19.019408 0-34.437336 15.423923-34.437336 34.417356s15.416929 34.477297 34.437336 34.477297l90.757281 0c19.013414 0 34.42335-15.484863 34.42335-34.477297S1007.09003 479.050709 988.076617 479.050709zM512.268737 192.765564c-172.737143 0-312.75527 150.079292-312.75527 322.746503 0 125.630192 74.080583 233.957298 180.936128 283.703669l0 84.51838c0 16.762614 15.410935 31.35435 34.42335 31.35435 0.598415 0 1.193833-0.014985 1.785255-0.042958 0.618395 0.026974 1.239788 0.042958 1.867175 0.042958l187.479731 0c5.905227 0 11.455802-1.220807 16.288078-3.477601 12.231044-4.657447 20.795671-15.383962 20.795671-27.87575l0-84.052835c107.391021-49.534578 181.935151-158.147405 181.935151-284.168214C825.024007 342.843857 684.997888 192.765564 512.268737 192.765564zM574.863548 742.713968l0 80.17063c0 3.159911-0.221783 5.976158-0.642372 8.496694l0 19.092336-124.910895 0 0-17.71768c-0.423586-2.856208-0.642372-6.123015-0.642372-9.870351l0-80.443363c-99.204024-27.75387-171.970892-118.821847-171.970892-226.930167 0-130.094827 105.4689-245.507007 235.571719-245.507007s235.563727 115.41218 235.563727 245.507007C747.832465 623.984031 674.578074 715.293772 574.863548 742.713968zM895.407204 129.328576c-13.429872-13.429872-35.233558-13.439862-48.677416 0.004995l-64.174267 64.175266c-13.448853 13.448853-13.443858 35.257534-0.013986 48.687406 13.429872 13.429872 35.281511 13.477825 48.730364 0.028972l64.175266-64.175266C908.889025 164.605092 908.837076 142.758448 895.407204 129.328576zM511.796199 159.617967c18.992434 0 34.417356-15.410935 34.417356-34.42335l0-90.757281c0-19.019408-15.423923-34.437336-34.417356-34.437336-18.992434 0-34.477297 15.416929-34.477297 34.437336l0 90.757281C477.317903 144.208031 492.802766 159.617967 511.796199 159.617967z" fill="currentColor" p-id="2121"></path></svg>`
-};
-function addIcons() {
-  Object.keys(icons).forEach((key) => {
-    require$$0.addIcon(key, icons[key]);
-  });
-}
 class MemosPlugin extends require$$0.Plugin {
   async onload() {
     await this.loadSettings();
@@ -22468,7 +23315,7 @@ class MemosPlugin extends require$$0.Plugin {
     this.registerEvent(
       this.app.workspace.on("receive-text-menu", (menu, source) => {
         menu.addItem((item) => {
-          item.setIcon("popup-open").setTitle(t$2("Insert as Memo")).onClick(async () => {
+          item.setIcon("popup-open").setTitle(t$1("Insert as Memo")).onClick(async () => {
             const newMemo = await memoService.createMemo(source, false);
             memoService.pushMemo(newMemo);
           });
@@ -22478,7 +23325,7 @@ class MemosPlugin extends require$$0.Plugin {
     this.registerEvent(
       this.app.workspace.on("receive-files-menu", (menu, source) => {
         menu.addItem((item) => {
-          item.setIcon("popup-open").setTitle(t$2("Insert file as memo content")).onClick(async () => {
+          item.setIcon("popup-open").setTitle(t$1("Insert file as memo content")).onClick(async () => {
             const fileName = source.map((file) => {
               return this.app.fileManager.generateMarkdownLink(file, file.path);
             });
@@ -22500,7 +23347,6 @@ class MemosPlugin extends require$$0.Plugin {
   }
   async onLayoutReady() {
     var _a;
-    addIcons();
     this.addSettingTab(new MemosSettingTab(this.app, this));
     this.addCommand({
       id: "open-memos",
@@ -22510,7 +23356,7 @@ class MemosPlugin extends require$$0.Plugin {
     if (require$$0.Platform.isMobile) {
       this.registerMobileEvent();
     }
-    this.addRibbonIcon("Memos", t$2("ribbonIconTitle"), () => {
+    this.addRibbonIcon("bubbles", t$1("ribbonIconTitle"), () => {
       void this.openMemos();
     });
     const leaves = this.app.workspace.getLeavesOfType(MEMOS_VIEW_TYPE);

@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import appContext from '../stores/appContext';
 import utils from '../helpers/utils';
-import showDailyMemoDiaryDialog from './DailyMemoDiaryDialog';
 import '../less/user-banner.less';
 import { t } from '../translations/helper';
 
@@ -62,7 +61,7 @@ const UserBanner: React.FC<Props> = () => {
   } = useContext(appContext);
   // 口径（2026-09-10 owner 拍板）：统计排除回收站已删（与主列表可见口径一致）；MEMO 走 i18n（值保持 MEMO）
   const visibleMemos = memos.filter((m) => !m.isDeleted && !m.linkId);
-  let createdDays;
+  let createdDays: number | undefined;
   if (visibleMemos.length) {
     createdDays =
       Math.ceil((Date.now() - utils.getTimeStampByDate(visibleMemos[visibleMemos.length - 1].createdAt)) / 1000 / 3600 / 24) +
@@ -80,7 +79,7 @@ const UserBanner: React.FC<Props> = () => {
           <AnimatedNumber value={tags.length} />
           <span className="type-text">{t('TAG')}</span>
         </div>
-        <div className="status-text duration-text" onClick={() => showDailyMemoDiaryDialog()}>
+        <div className="status-text duration-text">
           <AnimatedNumber value={createdDays ?? 0} />
           <span className="type-text">{t('DAY')}</span>
         </div>
