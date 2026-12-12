@@ -1,39 +1,61 @@
 @import './mixin.less';
+@import './memo-md-content.less';
 
+// 详情浮窗 = 一张连续的纸：主卡正文 + 链接区 + 评论区同容器，用分隔线与标题分区
 .dialog-wrapper.memo-card-dialog {
+  // 本弹窗大量使用 width:100% + 内边距：显式 border-box，避免内容盒把纸撑宽、右侧被裁
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // 竖向居中；内容超高时自动顶齐并整页滚动（scrollbar auto = 短内容不占槽）
+  padding: 32px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--memo-border) transparent;
+
+  // 给滚动一条可见的细条（全局弹窗默认隐藏滚条，评论多时用户不知道能滚）
+  &::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background-color: var(--memo-border);
+
+    &:hover {
+      background-color: var(--memo-border-strong);
+    }
+  }
+
   > .dialog-container {
+    margin: auto 0;
+    width: 512px;
+    max-width: 100%;
     padding: 0;
-    background-color: transparent;
+    background-color: var(--memo-bg);
+    border-radius: var(--memo-radius-m);
+    box-shadow: var(--memo-shadow-l);
+    overflow: hidden;
 
     > * {
       flex-shrink: 0;
     }
 
     > .memo-card-container {
-      position: relative;
       .flex(column, flex-start, flex-start);
-      width: 512px;
-      min-height: 64px;
-      max-width: 100%;
-      padding: 12px 24px;
-      margin-bottom: 8px;
-      border-radius: var(--memo-radius-m);
-      background-color: var(--memo-bg);
-      box-shadow: var(--memo-shadow-card);
-
-      > * {
-        z-index: 1;
-      }
+      width: 100%;
 
       > .header-container {
         .flex(row, space-between, center);
         width: 100%;
-        height: auto;
-        padding-bottom: 0;
-        margin-bottom: 0;
-        margin-top: 0;
+        padding: 12px 24px 0;
 
         > .time-text {
+          margin: 0;
           font-size: 14px;
           color: var(--memo-text-muted);
           .mono-font-family();
@@ -96,187 +118,164 @@
       > .memo-container {
         .flex(column, flex-start, flex-start);
         width: 100%;
-        padding-top: 8px;
+        padding: 2px 24px 12px;
 
         > .memo-content-text {
           width: 100%;
+          padding-top: 6px;
           font-size: 16px;
           line-height: 1.6;
-          overflow-wrap: break-word;
-          padding-top: 4px;
-
-          // 段落节奏与主列表同款：空行分段拉开 8px；列表/任务等 md 行不加距（阅读语境多段正文不挤）
-          > p:not(.memo-md-line) + p:not(.memo-md-line) {
-            margin-top: 8px;
-          }
-
-          // Pending #1 blockquote（> 引用）：观感对齐 Obsidian 原生（竖线 + 淡底主题变量），字号继承本容器
-          > blockquote {
-            width: 100%;
-            box-sizing: border-box;
-            margin: 4px 0 8px;
-            padding: 4px 10px 6px;
-            border-left: 3px solid var(--blockquote-border-color);
-            background-color: var(--blockquote-background-color);
-            border-radius: 0 6px 6px 0;
-
-            > p {
-              margin: 0;
-            }
-
-            // 引用内多段（裸 > 段分）：段距 8px 与正文段落同律
-            p + p {
-              margin-top: 8px;
-            }
-
-            // 嵌套引用：每层自己的竖线与淡底（原生观感，半透明底逐层加深）
-            > blockquote {
-              width: 100%;
-              box-sizing: border-box;
-              margin: 2px 0 0;
-              padding: 2px 10px 2px;
-              border-left: 3px solid var(--blockquote-border-color);
-              background-color: var(--blockquote-background-color);
-              border-radius: 0;
-            }
-          }
-
-          .tag-span {
-            font-size: 14px;
-            color: var(--memo-link);
-            background-color: unset;
-            padding: 0 6px 0 4px;
-            margin-left: 4px;
-            cursor: unset; // 阅读态标签不可点：无 hover 反馈（与随机/日记浮窗一致）
-          }
+          .memo-dialog-md-content();
         }
+      }
 
-        > .images-wrapper {
-          .flex(row, flex-start, flex-start);
-          margin-top: 8px;
+      // 链接区 / 评论区：无独立卡面，靠 1px 分隔线 + 区块标题分区
+      > .linked-memos-section {
+        width: 100%;
+        padding: 10px 24px 12px;
+        border-top: 1px solid var(--memo-border);
+
+        > .section-header {
+          .flex(row, space-between, center);
           width: 100%;
-          overflow-x: auto;
-          overflow-y: hidden;
-          padding-bottom: 2px;
-          .pretty-scroll-bar(0, 2px);
+          min-height: 22px;
+          margin-bottom: 2px;
 
-          > .memo-img {
-            margin-right: 8px;
-            width: auto;
-            height: 128px;
-            flex-shrink: 0;
-            flex-grow: 0;
-            overflow-y: hidden;
-            .hide-scroll-bar();
+          > .section-title {
+            .flex(row, flex-start, center);
+            gap: 7px;
+            margin: 0;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--memo-text-muted);
+
+            // 数量做成 accent 淡底小胶囊：分组标题一眼可辨
+            > .section-count {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              box-sizing: border-box;
+              min-width: 18px;
+              height: 18px;
+              padding: 0 5px;
+              border-radius: 9px;
+              background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+              color: var(--memo-accent);
+              font-size: 11px;
+              font-weight: 600;
+              line-height: 1;
+            }
+          }
+
+          > .sort-toggle {
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            height: 22px;
+            margin: 0;
+            padding: 0 8px;
+            border: none;
+            border-radius: var(--memo-radius-s);
+            background: transparent;
+            box-shadow: none;
+            color: var(--memo-text-muted);
+            font-family: inherit;
+            font-size: 11px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color var(--memo-transition-fast), color var(--memo-transition-fast);
 
             &:hover {
-              border-color: var(--memo-border);
+              background-color: var(--memo-surface-hover);
+              color: var(--memo-text);
+            }
+          }
+        }
+
+        > .section-list {
+          width: 100%;
+
+          // 行容器：左右负 margin 让 hover 淡底溢出到区块留白，正文仍与标题左对齐
+          > .linked-memo-container,
+          > .ref-comment-item {
+            box-sizing: border-box;
+            margin: 0 -8px;
+            padding: 8px;
+            border-radius: var(--memo-radius-s);
+            cursor: pointer;
+            transition: background-color var(--memo-transition-fast);
+
+            &:hover {
+              background-color: var(--memo-surface-hover);
+            }
+          }
+
+          > .linked-memo-container + .linked-memo-container,
+          > .ref-comment-item + .ref-comment-item {
+            border-top: 1px solid color-mix(in srgb, var(--memo-border) 60%, transparent);
+          }
+
+          // 时间统一右置：次要元信息，11px 等宽、不换行
+          > .linked-memo-container > .ref-comment-time,
+          > .ref-comment-item > .ref-comment-time {
+            flex: 0 0 auto;
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--memo-text-muted);
+            .mono-font-family();
+            white-space: nowrap;
+          }
+
+          > .linked-memo-container {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+
+            > .linked-memo-preview {
+              flex: 1 1 auto;
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              color: var(--memo-text-muted);
+            }
+          }
+
+          // 评论条目：时间独占右上角一行（贴近行顶），正文每行（含第一行）占满整宽
+          > .ref-comment-item {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding-top: 5px;
+
+            > .ref-comment-content {
+              width: 100%;
+              margin: 0;
+              font-size: 14px;
+              line-height: 1.65;
+              .memo-dialog-md-content();
+
+              // 评论里代码块比正文略小一档
+              pre {
+                font-size: 13px;
+              }
             }
 
-            &:last-child {
-              margin-right: 0;
-            }
-
-            > img {
-              width: auto;
-              max-height: 128px;
-              border-radius: var(--memo-radius-m);
+            > .ref-comment-time {
+              align-self: flex-start;
+              margin: 0;
+              padding-top: 0;
+              line-height: 1.2;
             }
           }
         }
       }
-
-      > .normal-text {
-        margin-top: 8px;
-        font-size: 13px;
-        color: var(--memo-text-muted);
-      }
-
-      > .layer-container,
-      > .background-layer-container {
-        position: absolute;
-        bottom: -3px;
-        left: 3px;
-        width: calc(100% - 6px);
-        height: 100%;
-        border-radius: var(--memo-radius-m);
-        z-index: -1;
-        background-color: var(--memo-bg);
-        border-bottom: 1px solid var(--memo-border);
-      }
-
-      > .layer-container {
-        z-index: 0;
-        background-color: var(--memo-bg);
-        border: 1px solid var(--memo-border);
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-    }
-
-    > .linked-memos-wrapper {
-      .flex(column, flex-start, flex-start);
-      width: 512px;
-      max-width: 100%;
-      margin-top: 8px;
-      padding: 12px 24px;
-      border-radius: var(--memo-radius-m);
-      background-color: var(--memo-surface-hover);
-
-      &:last-child {
-        margin-bottom: 36px;
-      }
-
-      > .normal-text {
-        font-size: 13px;
-      }
-
-      > .linked-memo-container {
-        font-size: 13px;
-        line-height: 24px;
-        width: 100%;
-        padding: 2px 6px;
-        margin-top: 2px;
-        border-radius: var(--memo-radius-s);
-        cursor: pointer;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-
-        &:hover {
-          background-color: var(--memo-surface-hover);
-        }
-
-        > .time-text {
-          color: var(--memo-text-muted);
-          .mono-font-family();
-        }
-      }
-    }
-
-    // P3b 评论区面板：与被引用卡同卡式层级（bg + border）；紧跟主卡（间距收敛）、内容全部展示
-    //（不内滚——弹窗整体滚动；标题不会被单独滚走）
-    > .linked-memos-wrapper.ref-comment-list {
-      background-color: var(--memo-bg);
-      border: 1px solid var(--memo-border);
-      box-shadow: var(--memo-shadow-card);
-      margin-top: 0;
-      margin-bottom: 0; /* 评论区贴底，不留白 */
-      padding-bottom: 8px;
-
-      > .normal-text {
-        margin: 0 0 6px;
-        font-weight: 600;
-      }
-    }
-
-    // LINKED/REFS 双面板并存：板块间 8px（同板块距律，不贴死成双框线）
-    > .linked-memos-wrapper.ref-comment-list + .linked-memos-wrapper.ref-comment-list {
-      margin-top: 8px;
     }
   }
 }
@@ -284,6 +283,5 @@
 @media only screen and (max-width: 875px) {
   .dialog-wrapper.memo-card-dialog {
     padding: 24px 16px;
-    padding-top: 64px;
   }
 }

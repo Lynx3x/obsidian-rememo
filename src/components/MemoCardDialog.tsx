@@ -1,18 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MEMO_LINK_REG } from '../helpers/consts';
 import { refPreview } from '../helpers/memoLink';
 import utils from '../helpers/utils';
 import { globalStateService, memoService } from '../services';
 import { formatMemoContent } from './Memo';
+import showDeleteMemoDialog from './DeleteMemoDialog';
 import { showDialog } from './Dialog';
 import appStore from '../stores/appStore';
 import '../less/memo-card-dialog.less';
-import { Notice } from 'obsidian';
+import { Notice, Platform } from 'obsidian';
 import Close from '../icons/close.svg?component';
 import Edit from '../icons/edit.svg?component';
 import DeleteIcon from '../icons/delete.svg?component';
 import { t } from '../translations/helper';
 import MemoImage from './MemoImage';
+import { MEMOS_VIEW_TYPE } from '../constants';
 
 // import Share from "*.svg?component";
 
@@ -20,11 +22,29 @@ interface LinkedMemo extends FormattedMemo {
   dateStr: string;
 }
 
+// 弹窗内双链点击：解析 a.internal-link 的 data-href，用来源日记路径作为解析上下文；
+// 跳转前先关掉弹窗——它是挂到 body 的全屏浮层，不关会跟着用户飘到新标签页上
+function tryOpenInternalLink(e: React.MouseEvent, sourcePath: string, closeDialog?: () => void): boolean {
+  const anchor = e.target instanceof Element ? e.target.closest('a.internal-link') : null;
+  if (!anchor) {
+    return false;
+  }
+  e.preventDefault();
+  const linkText = anchor.getAttribute('data-href');
+  if (linkText) {
+    closeDialog?.();
+    const { workspace } = appStore.getState().dailyNotesState.app;
+    void workspace.openLinkText(linkText, sourcePath, !Platform.isMobile);
+  }
+  return true;
+}
+
 interface Props extends DialogProps {
   memo: Model.Memo;
 }
 
 const MemoCardDialog: React.FC<Props> = (props: Props) => {
+  const { destroy } = props;
   // 时间格式开关：HH:mm 模式不带秒（纯渲染；弹窗每次打开重读设置）
   const showSeconds = appStore.getState().settingsState.settings.TimeFormat !== 'HH:mm';
   const [memo, setMemo] = useState<FormattedMemo>({
@@ -33,6 +53,31 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
   });
   const [linkMemos, setLinkMemos] = useState<LinkedMemo[]>([]);
   const [linkedMemos, setLinkedMemos] = useState<LinkedMemo[]>([]);
+  // 评论区排序：默认倒序（最新在上），可切正序
+  const [refSortOrder, setRefSortOrder] = useState<'desc' | 'asc'>('desc');
+
+  // 浮窗是挂到 body 的全屏层：用户切到非 Memos 视图（含双链跳走）时自动关闭，
+  // 避免它跟着飘到别的标签页上——这个窗只属于 Memo 插件视图。
+  useEffect(() => {
+    const { workspace } = appStore.getState().dailyNotesState.app;
+    const handleActiveLeafChange = () => {
+      const view = workspace.getMostRecentLeaf()?.view;
+      if (view && view.getViewType() !== MEMOS_VIEW_TYPE) {
+        destroy();
+      }
+    };
+    const ref = workspace.on('active-leaf-change', handleActiveLeafChange);
+    return () => workspace.offref(ref);
+  }, [destroy]);
+
+  const sortedLinkedMemos = useMemo(() => {
+    const items = [...linkedMemos];
+    items.sort((a, b) => {
+      const diff = utils.getTimeStampByDate(b.createdAt) - utils.getTimeStampByDate(a.createdAt);
+      return refSortOrder === 'asc' ? -diff : diff;
+    });
+    return items;
+  }, [linkedMemos, refSortOrder]);
 
   useEffect(() => {
     const fetchLinkedMemos = async () => {
@@ -56,13 +101,11 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
 
         const linkedMemos = memoService.getLinkedMemos(memo);
         setLinkedMemos(
-          linkedMemos
-            .sort((a, b) => utils.getTimeStampByDate(b.createdAt) - utils.getTimeStampByDate(a.createdAt))
-            .map((m) => ({
-              ...m,
-              createdAtStr: utils.getDateTimeString(m.createdAt, showSeconds),
-              dateStr: utils.getDateString(m.createdAt),
-            })),
+          linkedMemos.map((m) => ({
+            ...m,
+            createdAtStr: utils.getDateTimeString(m.createdAt, showSeconds),
+            dateStr: utils.getDateString(m.createdAt),
+          })),
         );
       } catch {
         // do nth
@@ -73,6 +116,9 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
   }, [memo.id]);
 
   const handleMemoContentClick = useCallback(async (e: React.MouseEvent) => {
+    if (tryOpenInternalLink(e, memo.path ?? '', destroy)) {
+      return;
+    }
     const targetEl = e.target as HTMLElement;
 
     if (targetEl.className === 'memo-link-text') {
@@ -96,7 +142,7 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
         targetEl.classList.remove('memo-link-text');
       }
     }
-  }, []);
+  }, [memo.path, destroy]);
 
   const handleLinkedMemoClick = useCallback((memo: FormattedMemo) => {
     setLinkMemos([]);
@@ -113,6 +159,18 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
   const [showConfirmDelete, setShowConfirmDelete] = useState(false);
   const deleteTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handleDeleteMemoClick = useCallback(async () => {
+    // 被评论（引用）的 memo：先弹确认窗，说明悬空引用并提供关联删除
+    const linked = memoService.getLinkedMemos(memo);
+    if (linked.length > 0) {
+      setShowConfirmDelete(false);
+      showDeleteMemoDialog(memo, linked, () => {
+        if (globalStateService.getState().editMemoId === memo.id) {
+          globalStateService.setEditMemoId('');
+        }
+        props.destroy();
+      });
+      return;
+    }
     if (!showConfirmDelete) {
       setShowConfirmDelete(true);
       if (deleteTimerRef.current) window.clearTimeout(deleteTimerRef.current);
@@ -137,125 +195,97 @@ const MemoCardDialog: React.FC<Props> = (props: Props) => {
   }, [memo, showConfirmDelete]);
 
   return (
-    <>
-      <div className="memo-card-container">
-        <div className="header-container">
-          <p className="time-text">{memo.createdAtStr}</p>
-          <div className="btns-container">
-            <button
-              className={`btn delete-btn ${showConfirmDelete ? 'confirm' : ''}`}
-              title={
-                showConfirmDelete
-                  ? appStore.getState().settingsState.settings.EnableRecycleBin
-                    ? t('CONFIRM！')
-                    : t('DELETE FOREVER?')
-                  : t('DELETE')
-              }
-              onClick={handleDeleteMemoClick}
-            >
-              <DeleteIcon className="icon-img" />
-            </button>
-            <button className="btn edit-btn" onClick={handleEditMemoBtnClick}>
-              <Edit className="icon-img" />
-            </button>
-            <button className="btn close-btn" onClick={props.destroy}>
-              <Close className="icon-img" />
-            </button>
-          </div>
+    <div className="memo-card-container">
+      <div className="header-container">
+        <p className="time-text">{memo.createdAtStr}</p>
+        <div className="btns-container">
+          <button
+            className={`btn delete-btn ${showConfirmDelete ? 'confirm' : ''}`}
+            title={
+              showConfirmDelete
+                ? appStore.getState().settingsState.settings.EnableRecycleBin
+                  ? t('CONFIRM！')
+                  : t('DELETE FOREVER?')
+                : t('DELETE')
+            }
+            onClick={handleDeleteMemoClick}
+          >
+            <DeleteIcon className="icon-img" />
+          </button>
+          <button className="btn edit-btn" onClick={handleEditMemoBtnClick}>
+            <Edit className="icon-img" />
+          </button>
+          <button className="btn close-btn" onClick={props.destroy}>
+            <Close className="icon-img" />
+          </button>
         </div>
-        <div className="memo-container">
-          <div
-            className="memo-content-text"
-            onClick={handleMemoContentClick}
-            dangerouslySetInnerHTML={{ __html: formatMemoContent(memo.content, { tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === 'inline' }) }}
-          ></div>
-          <MemoImage memo={memo.content} />
-          {/* <Only when={externalImageUrls.length > 0}>
-            <div className="images-wrapper">
-              {externalImageUrls.map((imgUrl, idx) => (
-                <Image key={idx} className="memo-img" imgUrl={imgUrl} alt="" referrerPolicy="no-referrer" />
-              ))}
-            </div>
-          </Only>
-          <Only when={internalImageUrls.length > 0}>
-            <div className="images-wrapper internal-embed image-embed is-loaded">
-              {internalImageUrls.map((imgUrl, idx) => (
-                <Image
-                  key={idx}
-                  className="memo-img"
-                  imgUrl={imgUrl.path}
-                  alt={imgUrl.altText}
-                  filepath={imgUrl.filepath}
-                />
-              ))}
-            </div>
-          </Only> */}
-          {/* <Only when={imageUrls.length > 0}>
-            <div className="images-wrapper">
-              {imageUrls.map((imgUrl, idx) => (
-                <Image className="memo-img" key={idx} imgUrl={imgUrl} />
-              ))}
-            </div>
-          </Only> */}
-        </div>
-        <div className="layer-container"></div>
-        {linkMemos.map((_, idx) => {
-          if (idx < 4) {
-            return (
-              <div
-                className="background-layer-container"
-                key={idx}
-                style={{
-                  bottom: (idx + 1) * -3 + 'px',
-                  left: (idx + 1) * 5 + 'px',
-                  width: `calc(100% - ${(idx + 1) * 10}px)`,
-                  zIndex: -idx - 1,
-                }}
-              ></div>
-            );
-          } else {
-            return null;
-          }
-        })}
+      </div>
+      <div className="memo-container">
+        <div
+          className="memo-content-text"
+          onClick={handleMemoContentClick}
+          dangerouslySetInnerHTML={{ __html: formatMemoContent(memo.content, { memoid: memo.id, tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === 'inline' }) }}
+        ></div>
+        <MemoImage memo={memo.content} />
       </div>
       {linkMemos.length > 0 ? (
-        <div className="linked-memos-wrapper ref-comment-list">
-          <p className="normal-text">
-            {linkMemos.length} {t('LINKED')}
-          </p>
-          {linkMemos.map((m) => (
-            <div className="linked-memo-container" key={m.id} onClick={() => handleLinkedMemoClick(m)}>
-              <span className="time-text">{m.dateStr} </span>
-              {refPreview(m.content, 100)}
-            </div>
-          ))}
-        </div>
+        <section className="linked-memos-section">
+          <div className="section-header">
+            <span className="section-title">
+              <span className="section-count">{linkMemos.length}</span>
+              {t('LINKED')}
+            </span>
+          </div>
+          <div className="section-list">
+            {linkMemos.map((m) => (
+              <div className="linked-memo-container" key={m.id} onClick={() => handleLinkedMemoClick(m)}>
+                <span className="ref-comment-time">{m.dateStr}</span>
+                <span className="linked-memo-preview">{refPreview(m.content, 100)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       ) : null}
       {linkedMemos.length > 0 ? (
-        <div className="linked-memos-wrapper ref-comment-list">
-          <p className="normal-text">
-            {linkedMemos.length} {t('REFS')}
-          </p>
-          {linkedMemos.map((m) => (
-            <div
-              className="ref-comment-item"
-              key={m.id}
-              onClick={(e) => {
-                // 条目内普通链接（外链等）点击不触发跳转导航
-                if ((e.target as HTMLElement).closest('a')) return;
-                handleLinkedMemoClick(m);
-              }}
+        <section className="linked-memos-section ref-comment-list">
+          <div className="section-header">
+            <span className="section-title">
+              <span className="section-count">{linkedMemos.length}</span>
+              {t('REFS')}
+            </span>
+            <button
+              type="button"
+              className="sort-toggle"
+              title={refSortOrder === 'desc' ? t('SORT_ASC') : t('SORT_DESC')}
+              onClick={() => setRefSortOrder((order) => (order === 'desc' ? 'asc' : 'desc'))}
             >
+              {refSortOrder === 'desc' ? '↓' : '↑'} {refSortOrder === 'desc' ? t('SORT_DESC') : t('SORT_ASC')}
+            </button>
+          </div>
+          <div className="section-list">
+            {sortedLinkedMemos.map((m) => (
+              <div
+                className="ref-comment-item"
+                key={m.id}
+                onClick={(e) => {
+                  // 条目内双链跳转；普通外链交给浏览器；其余点击才打开该 memo
+                  if (tryOpenInternalLink(e, m.path ?? '', destroy)) return;
+                  if ((e.target as HTMLElement).closest('a')) return;
+                  handleLinkedMemoClick(m);
+                }}
+              >
+              {/* 时间先出现并右浮动：首行让出时间宽度，后续行正文占满整宽 */}
               <span className="ref-comment-time">{m.createdAtStr}</span>
               <div
                 className="ref-comment-content"
                 dangerouslySetInnerHTML={{ __html: formatMemoContent(m.content, { memoid: m.id, tagsInline: appStore.getState().settingsState.settings.TagRenderPosition === 'inline' }) }}
               />
             </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
       ) : null}
-    </>
+    </div>
   );
 };
 

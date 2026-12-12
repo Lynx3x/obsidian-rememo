@@ -1,0 +1,129 @@
+@import './mixin.less';
+
+// 弹窗内 markdown 正文统一渲染（主卡正文 / 评论 / 随机访问共用）：
+// 段落 / 列表任务行 / 引用 / 标签 / 高亮 / 代码块 / 链接。
+// 宿主负责字号与行高，这里只管块级结构与配色。
+
+.memo-dialog-pre() {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-radius: var(--memo-radius-s);
+  background-color: var(--memo-surface-hover);
+  font-family: var(--font-monospace, 'ubuntu-mono', monospace);
+  font-size: inherit;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.memo-dialog-md-content() {
+  overflow-wrap: break-word;
+  color: var(--text-normal);
+
+  // ==高亮== 渲染兜底（部分主题 mark 无样式）
+  mark {
+    background-color: var(--text-highlight-bg, rgba(255, 220, 80, 0.4));
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  // 段落：外边距归零，段距统一 8px（首末段不再叠默认 margin）
+  > p {
+    margin: 0;
+  }
+
+  > p:not(.memo-md-line) + p:not(.memo-md-line) {
+    margin-top: 8px;
+  }
+
+  // 行式渲染的列表/任务行：紧凑、无段距（padding-left 由渲染器行内给出）
+  > .memo-md-line {
+    display: block;
+    width: 100%;
+    margin: 0 0 2px;
+    min-height: 1.5em;
+  }
+
+  .counter-block,
+  .todo-block {
+    display: inline-block;
+    width: 1.4rem;
+    text-align: center;
+    .mono-font-family();
+  }
+
+  // 沉底标签行：flex wrap + gap，多标签换行不粘连
+  > p.memo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 8px 0 0;
+  }
+
+  .tag-span {
+    font-size: 14px;
+    color: var(--memo-link);
+    background-color: unset;
+    padding: 0 6px 0 4px;
+    margin-left: 4px;
+    cursor: unset; // 阅读态标签不可点：无 hover 反馈
+  }
+
+  > p.memo-tags > .tag-span {
+    margin-left: 0;
+  }
+
+  pre {
+    .memo-dialog-pre();
+  }
+
+  // > 引用：观感对齐 Obsidian 原生（竖线 + 淡底主题变量），字号继承宿主
+  > blockquote {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 4px 0 8px;
+    padding: 4px 10px 6px;
+    border-left: 3px solid var(--blockquote-border-color);
+    background-color: var(--blockquote-background-color);
+    border-radius: 0 6px 6px 0;
+
+    > p {
+      margin: 0;
+    }
+
+    // 引用内多段（裸 > 段分）：段距 8px 与正文段落同律
+    p + p {
+      margin-top: 8px;
+    }
+
+    // 嵌套引用：每层自己的竖线与淡底（原生观感，半透明底逐层加深）
+    > blockquote {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 2px 0 0;
+      padding: 2px 10px 2px;
+      border-left: 3px solid var(--blockquote-border-color);
+      background-color: var(--blockquote-background-color);
+      border-radius: 0;
+    }
+  }
+
+  // 双链 / 外链：与主列表同色；悬停淡底，未解析双链置灰
+  a {
+    color: var(--memo-link);
+    cursor: pointer;
+    overflow-wrap: break-word;
+
+    &:hover {
+      background-color: var(--memo-surface-hover);
+    }
+  }
+
+  a.is-unresolved {
+    color: var(--memo-text-faint);
+  }
+}

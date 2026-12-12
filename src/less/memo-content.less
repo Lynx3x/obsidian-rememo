@@ -64,49 +64,8 @@
   }
 }
 
-// P3b 浮窗引用条目（被引用评论区 + 链接区共用）：时间等宽小字；hover 整行高亮
-.dialog-wrapper .ref-comment-item {
-  width: 100%; /* 短内容也占满整行，hover 块不悬空 */
-  padding: 8px 10px;
-  border-radius: var(--memo-radius-s, 8px);
-  cursor: pointer;
-  border-bottom: 1px solid var(--memo-border);
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &:hover {
-    background: var(--memo-surface-hover);
-  }
-
-  > .ref-comment-time {
-    display: block;
-    font-size: 11px;
-    color: var(--memo-text-muted);
-    .mono-font-family();
-    margin-bottom: 2px;
-  }
-
-  > .ref-comment-content {
-    margin-top: 2px;
-    width: 100%;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-normal);
-    overflow-wrap: break-word;
-    /* 不加 pre-wrap：段落换行交给渲染出的块结构（与浮窗正文一致），避免文本内残留换行被双倍显示 */
-
-    // 条目内多段正文：段落节奏同 8px 律（D1 弹窗段距收口）
-    > p:not(.memo-md-line) + p:not(.memo-md-line) {
-      margin-top: 8px;
-    }
-  }
-}
-
-// memo 正文排版（列表卡片 + daily 弹窗两处通用）
+// memo 正文排版（主列表卡片）
 // 颜色用 Obsidian 原生变量（可能渲染于 memos_view 之外的 modal，故不用 --memo-*）
-[data-type='memos_view'] .daily-memo-wrapper .memo-content-text,
 [data-type='memos_view'] .memolist-wrapper .memo-content-text {
   .flex(column, flex-start, flex-start);
   width: 100%;
@@ -266,11 +225,6 @@
       border-radius: 0;
     }
   }
-}
-
-// daily 弹窗正文宽度约束（原 400px 意图）
-[data-type='memos_view'] .daily-memo-wrapper .memo-content-text {
-  width: 400px;
 }
 
 // 移动端放大型
