@@ -3,6 +3,12 @@
 
 // 通用弹窗外壳（showDialog portal 到 body，token 由 theme.less 的 .dialog-wrapper 作用域提供）
 .dialog-wrapper {
+  // 门户弹窗不在 memos_view 作用域里：通用 .hidden 只在主视图定义过，
+  // 漏在这补一份，否则弹窗内所有 .hidden（Selector 下拉、菜单等）全部常显（2026-12-12）
+  .hidden {
+    display: none !important;
+  }
+
   .flex(column, flex-start, center);
   position: fixed;
   top: 0;

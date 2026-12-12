@@ -1,18 +1,21 @@
 @import './mixin.less';
 @import './theme.less';
 
-// 搜索框 + 快速过滤弹层（头部右侧）
+// 搜索框 + 快筛/日历入口（头部右侧）
 div[data-type='memos_view'] .search-bar-container {
   position: relative;
-  width: 148px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 
   > .search-bar-inputer {
     .flex(row, center, center);
-    background-color: var(--memo-surface-hover);
-    width: 100%;
+    width: 148px;
     height: 30px;
     padding: 0 12px;
     border-radius: 999px;
+    background-color: var(--memo-surface-hover);
     border: 1px solid transparent;
     transition: border-color var(--memo-transition-fast), background-color var(--memo-transition-fast);
 
@@ -54,108 +57,167 @@ div[data-type='memos_view'] .search-bar-container {
         outline: none;
       }
     }
+  }
+
+  // 快筛 / 日历 图标钮（点击开合；不再用悬停——旧方案有 10px 断档导致点不到）
+  > .search-tool-btn {
+    .flex(row, center, center);
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    color: var(--memo-text-muted);
+    background-color: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--memo-transition-fast), color var(--memo-transition-fast);
 
     &:hover {
-      + .quickly-action-wrapper {
-        display: flex;
-      }
+      background-color: var(--memo-surface-hover);
+      color: var(--memo-text);
+    }
+
+    &.active {
+      color: var(--memo-accent);
+      background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+    }
+
+    > .icon-img {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
   }
 
+  // 快速筛选面板：列出「显示位置 = 快速筛选」的检索式
   > .quickly-action-wrapper {
-    display: none;
     position: absolute;
-    top: 40px;
+    top: 34px;
     right: 0;
     z-index: 12;
     padding: 6px;
     width: 320px;
+    max-width: calc(100vw - 32px);
 
     > .quickly-action-container {
       .flex(column, flex-start, flex-start);
       width: 100%;
+      padding: 10px 14px;
       background-color: var(--memo-bg);
       border: 1px solid var(--memo-border);
       border-radius: var(--memo-radius-m);
       box-shadow: var(--memo-shadow-l);
-      padding: 8px 16px;
-      // Q 弹：从输入框右上角 pop 出来
       transform-origin: top right;
       animation: memo-pop-in 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
-      > .title-text {
-        color: var(--memo-text-faint);
-        font-size: 12px;
-      }
+        > .quick-panel-header {
+          .flex(row, space-between, center);
+          width: 100%;
 
-      > .types-container {
-        .flex(row, flex-start, flex-start);
-        width: 100%;
-        font-size: 13px;
-        margin-top: 8px;
+          > .title-text {
+            margin: 0;
+            color: var(--memo-text-faint);
+            font-size: 12px;
+          }
 
-        > .section-text {
-          color: var(--memo-text-muted);
-          margin-right: 4px;
-          flex-shrink: 0;
-          line-height: 26px;
-        }
+          > .quick-panel-actions {
+            .flex(row, flex-end, center);
+            gap: 2px;
 
-        > .values-container {
-          .flex(row, flex-start, flex-start);
-          flex-wrap: wrap;
-          user-select: none;
-
-          > div {
-            .flex(row, flex-start, center);
-            line-height: 26px;
-
-            .type-item {
-              cursor: pointer;
-              padding: 0 6px;
+            > .quick-icon-btn {
+              .flex(row, center, center);
+              width: 20px;
+              height: 20px;
               border-radius: var(--memo-radius-s);
-              color: var(--memo-text);
+              font-size: 16px;
+              line-height: 1;
+              color: var(--memo-text-muted);
+              cursor: pointer;
               transition: background-color var(--memo-transition-fast), color var(--memo-transition-fast);
 
+              > .icon-img {
+                width: 13px;
+                height: 13px;
+                fill: currentColor;
+              }
+
               &:hover {
+                color: var(--memo-text);
                 background-color: var(--memo-surface-hover);
               }
 
-              // 选中 = 数据行同款 12% 淡底 + accent 粗体（无实底白字；语汇收口 2026-09-06 polish）
-              &.selected {
-                background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+              &.active {
                 color: var(--memo-accent);
-                font-weight: bold;
+                background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
               }
-            }
-
-            .split-text {
-              color: var(--memo-text-faint);
-              margin: 0 2px;
             }
           }
         }
-      }
-    }
 
-    &:hover {
-      display: flex;
+        > .quick-items {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          width: 100%;
+          margin-top: 10px;
+
+          > .quick-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--memo-text);
+            background-color: var(--memo-surface-hover);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition:
+              background-color var(--memo-transition-fast),
+              color var(--memo-transition-fast),
+              border-color var(--memo-transition-fast);
+
+            > .icon-img {
+              width: 12px;
+              height: 12px;
+              fill: currentColor;
+            }
+
+            &:hover {
+              border-color: var(--memo-border);
+            }
+
+            &.selected {
+              color: var(--memo-accent);
+              font-weight: bold;
+              background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+              border-color: color-mix(in srgb, var(--memo-accent) 45%, transparent);
+            }
+          }
+
+          // 编辑模式：胶囊描边提示"点击即编辑"
+          &.edit-mode > .quick-item {
+            border-color: var(--memo-border);
+          }
+
+        > .quick-empty {
+          margin: 0;
+          font-size: 12px;
+          color: var(--memo-text-faint);
+        }
+      }
     }
   }
 }
 
-// 移动端：加宽输入区
+// 移动端：收窄输入区
 div[data-type='memos_view'].mobile-view .search-bar-container {
-  width: 120px;
-
   > .search-bar-inputer {
-    height: 30px;
-    width: 120%;
-    margin-left: -35px;
+    width: 110px;
   }
 
   > .quickly-action-wrapper {
-    top: 36px;
-    width: 320px;
+    top: 34px;
+    width: 300px;
   }
 }

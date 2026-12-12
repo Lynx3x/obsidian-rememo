@@ -5,6 +5,9 @@ interface BaseFilter {
   value: {
     operator: string;
     value: string;
+    /** DATE 区间模式（operator='RANGE'）：起止日期 'YYYY-MM-DD' */
+    from?: string;
+    to?: string;
   };
   relation: MemoFilterRalation;
 }

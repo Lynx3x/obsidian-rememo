@@ -1,7 +1,6 @@
 import { Platform, Plugin, TFile } from 'obsidian';
 import { FocusOnEditor, Memos } from './memos';
 import { MEMOS_VIEW_TYPE } from './constants';
-import addIcons from './obComponents/customIcons';
 import { DEFAULT_SETTINGS, MemosSettings, MemosSettingTab, applyContentFontSize } from './setting';
 import { t } from './translations/helper';
 import { memoService } from './services';
@@ -97,7 +96,6 @@ export default class MemosPlugin extends Plugin {
     }
 
     async onLayoutReady(): Promise<void> {
-        addIcons();
         this.addSettingTab(new MemosSettingTab(this.app, this));
         this.addCommand({
             id: 'open-memos',
@@ -109,7 +107,8 @@ export default class MemosPlugin extends Plugin {
             this.registerMobileEvent();
         }
 
-        this.addRibbonIcon('Memos', t('ribbonIconTitle'), () => {
+        // Obsidian 内置图标（Lucide bubbles）：一条条想法冒泡/成串
+        this.addRibbonIcon('bubbles', t('ribbonIconTitle'), () => {
             void this.openMemos();
         });
 

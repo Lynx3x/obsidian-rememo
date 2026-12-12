@@ -1,29 +1,18 @@
-// import userService from "./userService";
 import appStore from '../stores/appStore';
-import { findQuery } from '../obComponents/obGetQueries';
-import { deleteQueryForever } from '../obComponents/obDeleteQuery';
-import { createObsidianQuery } from '../obComponents/obCreateQuery';
-import { updateObsidianQuery } from '../obComponents/obUpdateQuery';
-import { pinQueryInFile, unpinQueryInFile } from '../obComponents/obPinQuery';
+import { addQuery, deleteQuery, loadQueries, setQueryPinned, updateQuery } from '../helpers/queryStorage';
+import type { QueryShowIn } from '../helpers/queryStorage';
 
 class QueryService {
   public getState() {
     return appStore.getState().queryState;
   }
 
-  public async getMyAllQueries() {
-    // if (!userService.getState().user) {
-    //   return false;
-    // }
+  private get app() {
+    return appStore.getState().dailyNotesState.app;
+  }
 
-    // const { data } = await api.getMyQueries();
-    // appStore.dispatch({
-    //   type: "SET_QUERIES",
-    //   payload: {
-    //     queries: data,
-    //   },
-    // });
-    const data = await findQuery();
+  public async getMyAllQueries() {
+    const data = await loadQueries(this.app);
     appStore.dispatch({
       type: 'SET_QUERIES',
       payload: {
@@ -60,7 +49,7 @@ class QueryService {
   }
 
   public async deleteQuery(queryId: string) {
-    await deleteQueryForever(queryId);
+    await deleteQuery(this.app, queryId);
     appStore.dispatch({
       type: 'DELETE_QUERY_BY_ID',
       payload: {
@@ -69,22 +58,20 @@ class QueryService {
     });
   }
 
-  public async createQuery(title: string, querystring: string) {
-    const data = await createObsidianQuery(title, querystring);
-    return data;
+  public async createQuery(title: string, querystring: string, showIn: QueryShowIn = 'sidebar', random = false) {
+    return addQuery(this.app, title, querystring, showIn, random);
   }
 
-  public async updateQuery(queryId: string, title: string, querystring: string) {
-    const data = await updateObsidianQuery(queryId, title, querystring);
-    return data;
+  public async updateQuery(queryId: string, title: string, querystring: string, showIn: QueryShowIn, random: boolean) {
+    return updateQuery(this.app, queryId, { title, querystring, showIn, random });
   }
 
   public async pinQuery(queryId: string) {
-    await pinQueryInFile(queryId);
+    return setQueryPinned(this.app, queryId, true);
   }
 
   public async unpinQuery(queryId: string) {
-    await unpinQueryInFile(queryId);
+    return setQueryPinned(this.app, queryId, false);
   }
 }
 

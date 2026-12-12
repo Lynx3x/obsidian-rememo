@@ -1,0 +1,206 @@
+@import './mixin.less';
+@import './theme.less';
+
+// 日期日历弹层（月 / 年 / 多年 三级；入口 = 搜索框旁日历钮）
+div[data-type='memos_view'] .memo-calendar-popover {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 13;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  background-color: var(--memo-bg);
+  border: 1px solid var(--memo-border);
+  border-radius: var(--memo-radius-m);
+  box-shadow: var(--memo-shadow-l);
+  transform-origin: top right;
+  animation: memo-pop-in 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  > .memo-cal-header {
+    .flex(row, space-between, center);
+    padding: 2px 2px 8px;
+
+    > .memo-cal-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 3px 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--memo-text);
+      border-radius: var(--memo-radius-s);
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--memo-surface-hover);
+      }
+    }
+
+    > .memo-cal-nav {
+      .flex(row, center, center);
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: var(--memo-radius-s);
+      color: var(--memo-text-muted);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--memo-text);
+        background-color: var(--memo-surface-hover);
+      }
+
+      > .icon-img {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+      }
+    }
+  }
+
+  > .memo-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    padding: 0 2px 4px;
+
+    > span {
+      text-align: center;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--memo-text-faint);
+    }
+  }
+
+  > .memo-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    padding: 0 2px 2px;
+
+    > .memo-cal-day {
+      .flex(column, center, center);
+      gap: 1px;
+      height: 40px;
+      border-radius: var(--memo-radius-s);
+      font-size: 12px;
+      color: var(--memo-text);
+      background-color: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color var(--memo-transition-fast),
+        border-color var(--memo-transition-fast);
+
+      &:hover {
+        border-color: var(--memo-border);
+      }
+
+      &.empty {
+        visibility: hidden;
+        cursor: default;
+      }
+
+      &.today {
+        border-color: var(--memo-accent);
+      }
+
+      &.in-range {
+        box-shadow: inset 0 0 0 1.5px var(--memo-accent);
+      }
+
+      > .memo-cal-day-num {
+        line-height: 13px;
+      }
+
+      > .memo-cal-day-count {
+        font-size: 10px;
+        line-height: 11px;
+        color: var(--memo-text-muted);
+      }
+
+      // 热度底色（必须比基础规则的 transparent 更具体，否则被盖掉）
+      &.memo-cal-heat-1 {
+        background-color: color-mix(in srgb, var(--memo-heat-1) 14%, transparent);
+      }
+
+      &.memo-cal-heat-2 {
+        background-color: color-mix(in srgb, var(--memo-heat-2) 22%, transparent);
+      }
+
+      &.memo-cal-heat-3 {
+        background-color: color-mix(in srgb, var(--memo-heat-3) 32%, transparent);
+      }
+
+      &.memo-cal-heat-4 {
+        background-color: color-mix(in srgb, var(--memo-heat-4) 42%, transparent);
+      }
+    }
+  }
+
+  > .memo-cal-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 0 2px 2px;
+
+    > .memo-cal-tile {
+      .flex(column, center, center);
+      gap: 2px;
+      padding: 12px 4px;
+      border-radius: var(--memo-radius-s);
+      cursor: pointer;
+      transition: box-shadow var(--memo-transition-fast);
+
+      &:hover {
+        box-shadow: inset 0 0 0 1px var(--memo-border);
+      }
+
+      &.in-range {
+        box-shadow: inset 0 0 0 1.5px var(--memo-accent);
+      }
+
+      > .memo-cal-tile-label {
+        font-size: 12px;
+        color: var(--memo-text);
+      }
+
+      > .memo-cal-tile-count {
+        margin-top: 1px;
+        padding: 0 6px;
+        font-size: 10px;
+        line-height: 16px;
+        border-radius: 999px;
+        color: var(--memo-text-muted);
+        background-color: var(--memo-surface-hover);
+        cursor: pointer;
+
+        &:hover {
+          color: var(--memo-accent);
+          background-color: color-mix(in srgb, var(--memo-accent) 12%, transparent);
+        }
+      }
+    }
+  }
+
+  // 热度底色：低透明度叠加，保证格子里的数字读得清（和侧栏热力图同一组 --memo-heat-N）
+  .memo-cal-heat-1 {
+    background-color: color-mix(in srgb, var(--memo-heat-1) 14%, transparent);
+  }
+
+  .memo-cal-heat-2 {
+    background-color: color-mix(in srgb, var(--memo-heat-2) 22%, transparent);
+  }
+
+  .memo-cal-heat-3 {
+    background-color: color-mix(in srgb, var(--memo-heat-3) 32%, transparent);
+  }
+
+  .memo-cal-heat-4 {
+    background-color: color-mix(in srgb, var(--memo-heat-4) 42%, transparent);
+  }
+}

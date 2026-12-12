@@ -106,7 +106,7 @@ div[data-type='memos_view'] .queries-wrapper {
         .flex(row, flex-start, center);
         // 文字起点与导航行统一（16 内边 + 18 图标槽 + 10 间距 = x44；2026-09-06 polish 悬案收口）
         gap: 10px;
-        max-width: calc(100% - 24px);
+        max-width: calc(100% - 36px);
         color: var(--memo-text);
         overflow: hidden;
         text-overflow: ellipsis;
@@ -114,10 +114,17 @@ div[data-type='memos_view'] .queries-wrapper {
         line-height: 20px;
 
         > .icon-text {
-          display: block;
+          .flex(row, center, center);
           width: 18px;
-          text-align: center; // # 字符在槽内居中（与导航图标同 x 中线）
+          text-align: center; // 图标在槽内居中（与导航图标同 x 中线）
           flex-shrink: 0;
+
+          > .icon-img {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            opacity: 0.8;
+          }
         }
 
         > .query-text {
@@ -141,6 +148,18 @@ div[data-type='memos_view'] .queries-wrapper {
           }
         }
 
+        // 三点按钮：适当加宽成圆角矩形热区 + 独立 hover 高亮（行本身也有 hover 底，需更深一档）
+        > .toggle-btn {
+          width: 30px;
+          height: 26px;
+          border-radius: var(--memo-radius-s);
+          transition: background-color var(--memo-transition-fast);
+
+          &:hover {
+            background-color: color-mix(in srgb, var(--memo-text) 10%, transparent);
+          }
+        }
+
         > .action-btns-wrapper {
           .flex(column, flex-start, flex-start);
           position: absolute;
@@ -154,8 +173,9 @@ div[data-type='memos_view'] .queries-wrapper {
           > .action-btns-container {
             // 菜单观感与卡片三点菜单同族（2026-09-06 polish）：shadow-l、radius-m、Q 弹
             .flex(column, flex-start, flex-start);
+            // 宽度随按钮内容自适应（旧 min-width:112 让「置顶/编辑/删除」这种两字按钮特别宽）
             width: max-content;
-            min-width: 112px;
+            min-width: 0;
             height: auto;
             white-space: nowrap;
             border-radius: var(--memo-radius-m);
@@ -168,7 +188,7 @@ div[data-type='memos_view'] .queries-wrapper {
 
             > .btn {
               width: 100%;
-              padding: 8px 0 8px 24px;
+              padding: 8px 24px;
               border-radius: var(--memo-radius-s);
               font-size: 13px;
               height: unset;

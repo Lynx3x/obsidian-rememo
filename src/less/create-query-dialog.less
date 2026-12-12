@@ -2,7 +2,9 @@
 
 .dialog-wrapper.create-query-dialog {
   > .dialog-container {
-    width: 420px;
+    // 略加宽，补偿标签列 40→64（保证所有行标签右缘对齐 + 内容区不缩水）
+    width: 440px;
+    max-width: 100%;
 
     > .dialog-content-container {
       .flex(column, flex-start, flex-start);
@@ -16,7 +18,9 @@
         > .normal-text {
           display: block;
           flex-shrink: 0;
-          width: 40px;
+          // 所有行共用同一标签列宽 → 右缘对齐；64px 能放下「显示位置 / Display in」不换行
+          width: 64px;
+          white-space: nowrap;
           margin-right: 12px;
           text-align: right;
           color: var(--memo-text-muted);
@@ -34,8 +38,13 @@
           resize: none;
         }
 
+        > .show-in-selector {
+          width: 160px;
+          height: 30px;
+        }
+
         > .filters-wrapper {
-          width: calc(100% - 56px);
+          width: calc(100% - 76px);
           .flex(column, flex-start, flex-start);
 
           > .create-filter-btn {
@@ -61,6 +70,16 @@
           color: var(--memo-text-muted);
           margin-right: 8px;
           white-space: nowrap;
+        }
+
+        > .delete-btn {
+          margin-right: 8px;
+          font-size: 13px;
+          color: var(--memo-danger);
+
+          &.final-confirm {
+            font-weight: bold;
+          }
         }
 
         > .btn {
@@ -103,6 +122,7 @@
   // 过滤行（仅 CreateQueryDialog 内使用）
   .memo-filter-input-wrapper {
     .flex(row, flex-start, center);
+    flex-wrap: wrap; // DATE 区间整行换到第二行，日期框才有足够宽度
     width: 100%;
     margin-top: 8px;
     flex-shrink: 0;
@@ -119,7 +139,8 @@
 
       &.relation-selector {
         width: 48px;
-        margin-left: -52px;
+        // 标签列加宽后不再向标签区借位，关系词留在内容列内（避免压到标签文字）
+        margin-left: 0;
       }
 
       &.type-selector {
@@ -128,6 +149,10 @@
 
       &.operator-selector {
         width: 62px;
+      }
+
+      &.date-mode-selector {
+        width: 110px;
       }
 
       &.value-selector {
@@ -150,6 +175,72 @@
 
       &:hover {
         background-color: var(--memo-surface-hover);
+      }
+    }
+
+    // DATE 区间模式（operator='RANGE'）：整行换到第二行，两个日期框平分宽度
+    > .date-range-container {
+      .flex(row, flex-start, center);
+      order: 1;
+      gap: 6px;
+      flex: 1 1 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin-top: 6px;
+      margin-right: 0;
+
+      > .date-input-wrapper {
+        position: relative;
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+
+        > .date-input {
+          width: 100%;
+          min-width: 0;
+          height: 34px;
+          padding: 0 24px 0 6px; // 右侧留给自己画的日历钮
+          border-radius: var(--memo-radius-s);
+          border: 1px solid var(--memo-border);
+          background-color: var(--memo-bg);
+          color: var(--memo-text);
+          font-size: 11px;
+
+          // 隐藏 UA 自带的日历指示器（位置不受控，会压字），改用下面的 date-pick-btn
+          &::-webkit-calendar-picker-indicator {
+            display: none;
+          }
+        }
+
+        > .date-pick-btn {
+          .flex(row, center, center);
+          position: absolute;
+          top: 50%;
+          right: 2px;
+          width: 22px;
+          height: 22px;
+          transform: translateY(-50%);
+          border-radius: var(--memo-radius-s);
+          color: var(--memo-text-muted);
+          cursor: pointer;
+
+          &:hover {
+            color: var(--memo-accent);
+            background-color: var(--memo-surface-hover);
+          }
+
+          > .icon-img {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+          }
+        }
+      }
+
+      > .date-range-sep {
+        flex-shrink: 0;
+        font-size: 12px;
+        color: var(--memo-text-faint);
       }
     }
 

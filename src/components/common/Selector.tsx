@@ -36,18 +36,28 @@ const Selector: React.FC<Props> = (props: Props) => {
     }
   }
 
+  // 点外面 / Esc 收起。监听随开合挂卸（旧实现用 once:true 一次性监听且无清理，
+  // 打开后第一次任意点击就把监听消耗掉，偶发"展开后关不掉"；2026-12-12）
   useEffect(() => {
-    if (showSelector) {
-      const handleClickOutside = (event: MouseEvent) => {
-        if (!seletorElRef.current?.contains(event.target as Node)) {
-          toggleSelectorStatus(false);
-        }
-      };
-      window.addEventListener('click', handleClickOutside, {
-        capture: true,
-        once: true,
-      });
+    if (!showSelector) {
+      return;
     }
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!seletorElRef.current?.contains(event.target as Node)) {
+        toggleSelectorStatus(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        toggleSelectorStatus(false);
+      }
+    };
+    window.addEventListener('click', handleClickOutside, { capture: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('click', handleClickOutside, { capture: true });
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [showSelector]);
 
   const handleItemClick = (item: TVObject) => {

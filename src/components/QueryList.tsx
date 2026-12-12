@@ -6,9 +6,12 @@ import Only from './common/OnlyWhen';
 import utils from '../helpers/utils';
 import { locationService, queryService } from '../services';
 import showCreateQueryDialog from './CreateQueryDialog';
+import showRandomMemoDialog from './RandomMemoDialog';
 import '../less/query-list.less';
 import More from '../icons/more.svg?component';
 import MoreWhite from '../icons/more-white.svg?component';
+import FilterIcon from '../icons/filter.svg?component';
+import Casino from '../icons/casino.svg?component';
 import { Notice } from 'obsidian';
 import { t } from '../translations/helper';
 
@@ -22,7 +25,9 @@ const QueryList: React.FC<Props> = () => {
     },
   } = useContext(appContext);
   const loadingState = useLoading();
+  // 侧栏只列 showIn='sidebar' 的检索式；'quick' 的活在搜索框旁快速筛选面板（2026-12-12）
   const sortedQueries = queries
+    .filter((q) => (q.showIn ?? 'sidebar') === 'sidebar')
     .sort((a, b) => utils.getTimeStampByDate(b.createdAt) - utils.getTimeStampByDate(a.createdAt))
     .sort((a, b) => utils.getTimeStampByDate(b.pinnedAt ?? 0) - utils.getTimeStampByDate(a.pinnedAt ?? 0));
 
@@ -72,12 +77,21 @@ const QueryItemContainer: React.FC<QueryItemContainerProps> = (props: QueryItemC
   const [showConfirmDeleteBtn, toggleConfirmDeleteBtn] = useToggle(false);
 
   const handleQueryClick = () => {
+    // 随机访问检索式：直接在该范围里抽一张，不改变当前列表筛选
+    if (query.random) {
+      let filters: Filter[] | undefined;
+      try {
+        const parsed: unknown = JSON.parse(query.querystring);
+        if (Array.isArray(parsed)) filters = parsed as Filter[];
+      } catch {
+        // 无效 querystring 时按全局随机处理
+      }
+      showRandomMemoDialog({ title: query.title, filters });
+      return;
+    }
     if (isActive) {
       locationService.setMemoFilter('');
     } else {
-      // if (!["/", "/recycle"].includes(locationService.getState().pathname)) {
-      //   locationService.setPathname("/");
-      // }
       locationService.setMemoFilter(query.id);
     }
   };
@@ -114,19 +128,13 @@ const QueryItemContainer: React.FC<QueryItemContainerProps> = (props: QueryItemC
     event.stopPropagation();
 
     try {
-      if (query.pinnedAt) {
-        await queryService.unpinQuery(query.id);
-        queryService.editQuery({
-          ...query,
-          pinnedAt: '',
-        });
-      } else {
-        await queryService.pinQuery(query.id);
-        queryService.editQuery({
-          ...query,
-          pinnedAt: utils.getDateTimeString(Date.now()),
-        });
-      }
+      const pinnedAt = query.pinnedAt
+        ? await queryService.unpinQuery(query.id)
+        : await queryService.pinQuery(query.id);
+      queryService.editQuery({
+        ...query,
+        pinnedAt,
+      });
     } catch {
       // do nth
     }
@@ -138,9 +146,16 @@ const QueryItemContainer: React.FC<QueryItemContainerProps> = (props: QueryItemC
 
   return (
     <>
-      <div className={`query-item-container ${isActive ? 'active' : ''}`} onClick={handleQueryClick}>
+      <div
+        className={`query-item-container ${isActive ? 'active' : ''}`}
+        onClick={handleQueryClick}
+        title={query.random ? t('Random memo') : undefined}
+      >
         <div className="query-text-container">
-          <span className="icon-text">#</span>
+          {/* 漏斗=筛选列表；骰子=随机访问（井号留给标签，避免混淆） */}
+          <span className="icon-text">
+            {query.random ? <Casino className="icon-img" /> : <FilterIcon className="icon-img" />}
+          </span>
           <span className="query-text">{query.title}</span>
         </div>
         <div className="btns-container">

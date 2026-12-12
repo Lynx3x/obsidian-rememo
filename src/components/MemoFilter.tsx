@@ -55,8 +55,11 @@ const MemoFilter: React.FC<FilterProps> = () => {
               locationService.setFromAndToQuery(0, 0);
             }}
           >
-            <span className="icon-text">🗓️</span> {moment(duration.from, 'x').format('YYYY/MM/DD')} {t('to')}{' '}
-            {moment(duration.to, 'x').add(1, 'days').format('YYYY/MM/DD')}
+            {/* 结束时间存的是当天 23:59:59，显示不能再 +1 天（旧 bug：单日筛选显示成两天） */}
+            <span className="icon-text">🗓️</span> {moment(duration.from, 'x').format('YYYY/MM/DD')}
+            {!moment(duration.from, 'x').isSame(moment(duration.to, 'x'), 'day') ? (
+              <> {t('to')} {moment(duration.to, 'x').format('YYYY/MM/DD')}</>
+            ) : null}
           </div>
         ) : null}
         <div

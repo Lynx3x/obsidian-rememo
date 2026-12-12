@@ -28,7 +28,8 @@ export class Memos extends ItemView {
   }
 
   getIcon(): string {
-    return 'Memos';
+    // Obsidian 内置图标（与 ribbon 一致）：气泡堆
+    return 'bubbles';
   }
 
   getViewType(): string {

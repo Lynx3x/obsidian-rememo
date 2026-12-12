@@ -42,6 +42,7 @@ const UsageHeatMap: React.FC<Props> = () => {
   const {
     memoState: { memos },
     settingsState: { settings },
+    locationState: { query },
   } = useContext(appContext);
 
   // 周起点（2026-09-10 设置项）：'sunday'（默认）| 'monday'；列 = 周，行 0 = 周起点
@@ -62,8 +63,12 @@ const UsageHeatMap: React.FC<Props> = () => {
   const newMemos = memos.filter((memo) => memo.linkId === '' && !memo.isDeleted);
   const [allStat, setAllStat] = useState<DailyUsageStat[]>(getInitialUsageStat(usedDaysAmount, beginDayTimestamp));
   const [popupStat, setPopupStat] = useState<DailyUsageStat | null>(null);
-  const [currentStat, setCurrentStat] = useState<DailyUsageStat | null>(null);
   const [, setFromTo, fromToRef] = useState('');
+  // 选中高亮直接从 store 的 duration 派生（不再用本地 currentStat）——
+  // 从筛选条清掉时间条件、或从日历改选区间时，高亮会跟着消失/更新（2026-12-12 修复残留高亮）
+  const duration = query.duration && query.duration.from < query.duration.to ? query.duration : null;
+  const isInDuration = (timestamp: number) =>
+    !!duration && timestamp <= duration.to && timestamp + DAILY_TIMESTAMP - 1 >= duration.from;
   const containerElRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
 
@@ -115,7 +120,6 @@ const UsageHeatMap: React.FC<Props> = () => {
       ) == 0
     ) {
       locationService.setFromAndToQuery(0, 0);
-      setCurrentStat(null);
       setFromTo(null);
     } else if (
       locationService.getState().query.duration?.from !== item.timestamp &&
@@ -207,7 +211,6 @@ const UsageHeatMap: React.FC<Props> = () => {
             .format('YYYY-MM-DD HH:mm:ss'),
         ),
       );
-      setCurrentStat(item);
     }
   }, []);
 
@@ -242,7 +245,7 @@ const UsageHeatMap: React.FC<Props> = () => {
           return (
             <span
               className={`stat-container ${colorLevel} ${count > 0 ? 'has-memos' : ''} ${
-                currentStat?.timestamp === v.timestamp ? 'current' : ''
+                isInDuration(v.timestamp) ? 'current' : ''
               } ${todayTimeStamp === v.timestamp ? 'today' : ''}`}
               key={i}
               onMouseEnter={(e) => handleUsageStatItemMouseEnter(e, v)}

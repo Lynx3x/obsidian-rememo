@@ -128,7 +128,7 @@ const MemoList: React.FC<Props> = () => {
               shouldShow = false;
             }
           }
-          if (textQuery && !memo.content.includes(textQuery)) {
+          if (textQuery && !memo.content.toLowerCase().includes(textQuery.toLowerCase())) {
             shouldShow = false;
           }
 

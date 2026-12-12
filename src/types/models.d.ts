@@ -27,6 +27,10 @@ declare namespace Model {
     title: string;
     querystring: string;
     pinnedAt: string;
+    /** 显示位置：'sidebar' 侧栏检索式列表（默认）；'quick' 搜索框旁快速筛选面板 */
+    showIn?: 'sidebar' | 'quick';
+    /** 打开方式：true = 点击后在该检索范围内随机抽一张（不筛选列表）；缺省 false = 筛选列表 */
+    random?: boolean;
   }
 
   interface Resource {
