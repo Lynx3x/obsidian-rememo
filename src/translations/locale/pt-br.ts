@@ -351,4 +351,58 @@ export default {
   'Indexing: {done}/{total}': 'Indexando: {done}/{total}',
   'Index build failed: ': 'Falha ao criar o índice: ',
   'AI tag index ready: {n} memos indexed': 'Índice de tags com IA pronto: {n} memos indexados',
+
+  // AI tag suggestions (Copilot import / chat rules)
+  'Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.':
+    'Sugere tags existentes enquanto você digita, com um modelo de embedding local. Tudo fica na sua máquina.',
+  'AI service address': 'Endereço do serviço de IA',
+  'OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1':
+    'Endpoint compatível com OpenAI. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1',
+  'Embedding model': 'Modelo de embedding',
+  'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.':
+    'Nome do modelo no seu servidor local. Com Ollama, execute uma vez "ollama pull qwen3-embedding:0.6b". Reconstrua o índice depois de alterá-lo.',
+  'Connected: {dims} dimensions in {ms} ms': 'Conectado: {dims} dimensões em {ms} ms',
+  'Connection failed: ': 'Falha na conexão: ',
+  'Reading memos…': 'Lendo os memos…',
+  'Rebuilding index for {n} memos…': 'Reconstruindo o índice para {n} memos…',
+  'Loading…': 'Carregando…',
+  '{indexed} of {total} memos indexed': '{indexed} de {total} memos indexados',
+  'Use Copilot notes index (experimental)': 'Usar o índice de notas do Copilot (experimental)',
+  'Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.':
+    'Lê tags e embeddings do índice semântico local criado pelo plugin Copilot. O modelo de embedding precisa corresponder ao indicado acima; nada sai da sua máquina.',
+  'Sync Copilot index': 'Sincronizar índice do Copilot',
+  'Importing Copilot index…': 'Importando o índice do Copilot…',
+  'Copilot index unavailable: ': 'Índice do Copilot indisponível: ',
+  'Copilot index ready: {notes} tagged notes, {chunks} chunks':
+    'Índice do Copilot pronto: {notes} notas com tags, {chunks} fragmentos',
+  'Skipped {stale} stale / {missing} missing':
+    'Ignorados {stale} desatualizados / {missing} ausentes',
+  'Copilot index': 'Índice do Copilot',
+  'Copilot index model mismatch (index: {model}, current: {current})':
+    'Modelo do índice do Copilot diferente (índice: {model}, atual: {current})',
+  'Copilot index not found': 'Índice do Copilot não encontrado',
+  '{notes} tagged notes · {chunks} chunks · built {date}':
+    '{notes} notas com tags · {chunks} fragmentos · criado em {date}',
+  'Chat model for tag rules': 'Modelo de chat para regras de tags',
+  'Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.':
+    'Modelo Ollama local usado pelo botão de IA manual, por exemplo qwen3.5:9b. Deixe vazio para desativar.',
+  'Allow new tag candidates': 'Permitir novas tags candidatas',
+  'When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.':
+    'Desativado, o modelo de chat só pode sugerir tags que já existem no seu cofre. Ativado, também pode propor novas tags; elas aparecem em um grupo separado e só são inseridas quando clicadas.',
+  'Tag rules (natural language)': 'Regras de tags (linguagem natural)',
+  'The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.':
+    'O modelo de chat segue estas regras ao sugerir tags. Escreva suas preferências em linguagem natural, por exemplo quais tags preferir ou evitar.',
+  'Suggest tags with local AI': 'Sugerir tags com IA local',
+  'Asking the local model…': 'Perguntando ao modelo local…',
+  'Configure a chat model in settings first':
+    'Configure primeiro um modelo de chat nas configurações',
+  'The local model returned no usable tags': 'O modelo local não retornou tags utilizáveis',
+  'New': 'Novo',
+  'Rules': 'Regras',
+  'New tag candidates': 'Novas tags candidatas',
+  'New tag, not used in your vault yet': 'Nova tag, ainda não usada no seu cofre',
+  'Chat system prompt': 'Prompt de sistema do chat',
+  'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.':
+    'Enviado como instrução de sistema em cada solicitação manual. Mantenha o formato JSON {"existing": [...], "new": [...]} para que o plugin possa analisar o resultado. Deixe vazio para não enviar instrução de sistema.',
+  'Reset to default': 'Restaurar padrão',
 };
