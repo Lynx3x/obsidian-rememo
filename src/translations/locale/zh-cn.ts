@@ -404,4 +404,70 @@ export default {
   'This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost — run the data health check to convert them into card blocks.':
     '库里检测到 {n} 行旧版 Memos 格式的 memo，Rememo 目前不渲染它们。数据没有丢——跑一次「数据体检」即可把它们转成卡片块。',
   'Open data health check': '打开数据体检',
+
+  // AI 标签建议（本地 embedding 模型）
+  'AI tag suggestions': 'AI 标签建议',
+  'Enable AI tag suggestions': '启用 AI 标签建议',
+  'Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.':
+    '输入停顿后，用本地 embedding 模型从已有 memo 中借标签。所有数据都留在你的电脑上。',
+  'AI service address': 'AI 服务地址',
+  'OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1':
+    'OpenAI 兼容接口。Ollama：http://127.0.0.1:11434/v1；LM Studio：http://127.0.0.1:1234/v1',
+  'Embedding model': 'Embedding 模型',
+  'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.':
+    '本地服务上的模型名。用 Ollama 时先执行一次 "ollama pull qwen3-embedding:0.6b"；更换模型后需重建索引。',
+  'Test connection': '测试连接',
+  'Connected: {dims} dimensions in {ms} ms': '连接成功：{dims} 维，用时 {ms} ms',
+  'Connection failed: ': '连接失败：',
+  'Rebuild index': '重建索引',
+  'Reading memos…': '正在读取 memo…',
+  'Rebuilding index for {n} memos…': '正在为 {n} 条 memo 重建索引…',
+  'Tag index': '标签索引',
+  'Loading…': '加载中…',
+  '{indexed} of {total} memos indexed': '已索引 {indexed} / {total} 条 memo',
+  'Looking for tags…': '正在寻找标签…',
+  'Building tag index': '正在建立标签索引',
+  'Indexing': '索引中',
+  'Not enough tagged memos yet': '带标签的 memo 还不够多',
+  'AI tag suggestions unavailable': 'AI 标签建议不可用',
+  'Indexing: {done}/{total}': '正在建立索引：{done}/{total}',
+  'Index build failed: ': '索引建立失败：',
+  'AI tag index ready: {n} memos indexed': 'AI 标签索引已就绪：已索引 {n} 条 memo',
+  'Use Copilot notes index (experimental)': '使用 Copilot 笔记索引（实验）',
+  'Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.':
+    '读取 Copilot 插件已建好的本地语义索引（标签 + 向量），把普通笔记的标签也纳入建议。索引模型必须与上面的 embedding 模型一致；数据不离开本机。',
+  'Sync Copilot index': '同步 Copilot 索引',
+  'Importing Copilot index…': '正在导入 Copilot 索引…',
+  'Copilot index unavailable: ': 'Copilot 索引不可用：',
+  'Copilot index ready: {notes} tagged notes, {chunks} chunks':
+    'Copilot 索引已就绪：{notes} 篇带标签笔记、{chunks} 个片段',
+  'Skipped {stale} stale / {missing} missing': '已跳过 {stale} 个过期片段 / {missing} 个缺失文件',
+  'Copilot index': 'Copilot 索引',
+  'Copilot index model mismatch (index: {model}, current: {current})':
+    'Copilot 索引模型不一致（索引：{model}，当前：{current}）',
+  'Copilot index not found': '未找到 Copilot 索引',
+  'Not imported yet': '尚未导入',
+  '{notes} tagged notes · {chunks} chunks · built {date}':
+    '{notes} 篇带标签笔记 · {chunks} 个片段 · 构建于 {date}',
+  'Chat model for tag rules': '规则建议用的 Chat 模型',
+  'Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.':
+    '手动 AI 按钮使用的本地 Ollama 模型，例如 qwen3.5:9b；留空则隐藏按钮。',
+  'Allow new tag candidates': '允许新标签候选',
+  'When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.':
+    '关闭后只建议库里已有的标签；开启后模型也可以提出新标签，新标签会单独一组显示，点击后才插入。',
+  'Tag rules (natural language)': '标签规则（自然语言）',
+  'The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.':
+    'Chat 模型按这些规则建议标签。用自然语言写你的偏好即可，例如希望优先或避免哪些标签。',
+  'Suggest tags with local AI': '用本地 AI 按规则建议标签',
+  'Asking the local model…': '正在询问本地模型…',
+  'Configure a chat model in settings first': '请先在设置里填写 Chat 模型',
+  'The local model returned no usable tags': '本地模型没有返回可用标签',
+  'New': '新',
+  'Rules': '规则',
+  'New tag candidates': '新标签候选',
+  'New tag, not used in your vault yet': '库里还没用过的新标签',
+  'Chat system prompt': '系统指令',
+  'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.':
+    '每次手动请求时作为系统指令发给本地模型。请保留 JSON 输出格式 {"existing": [...], "new": [...]}，插件才能解析结果；清空则不发送系统指令。',
+  'Reset to default': '恢复默认',
 };

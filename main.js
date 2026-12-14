@@ -2069,7 +2069,60 @@ var en = {
   "first seen at line {n}": "first seen at line {n}",
   "Your old memos are still here": "Your old memos are still here",
   "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.": "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.",
-  "Open data health check": "Open data health check"
+  "Open data health check": "Open data health check",
+  "AI tag suggestions": "AI tag suggestions",
+  "Enable AI tag suggestions": "Enable AI tag suggestions",
+  "Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.": "Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.",
+  "AI service address": "AI service address",
+  "OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 \xB7 LM Studio: http://127.0.0.1:1234/v1": "OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 \xB7 LM Studio: http://127.0.0.1:1234/v1",
+  "Embedding model": "Embedding model",
+  'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.': 'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.',
+  "Test connection": "Test connection",
+  "Connected: {dims} dimensions in {ms} ms": "Connected: {dims} dimensions in {ms} ms",
+  "Connection failed: ": "Connection failed: ",
+  "Rebuild index": "Rebuild index",
+  "Reading memos\u2026": "Reading memos\u2026",
+  "Rebuilding index for {n} memos\u2026": "Rebuilding index for {n} memos\u2026",
+  "Tag index": "Tag index",
+  "Loading\u2026": "Loading\u2026",
+  "{indexed} of {total} memos indexed": "{indexed} of {total} memos indexed",
+  "Looking for tags\u2026": "Looking for tags\u2026",
+  "Building tag index": "Building tag index",
+  "Indexing": "Indexing",
+  "Not enough tagged memos yet": "Not enough tagged memos yet",
+  "AI tag suggestions unavailable": "AI tag suggestions unavailable",
+  "Indexing: {done}/{total}": "Indexing: {done}/{total}",
+  "Index build failed: ": "Index build failed: ",
+  "AI tag index ready: {n} memos indexed": "AI tag index ready: {n} memos indexed",
+  "Use Copilot notes index (experimental)": "Use Copilot notes index (experimental)",
+  "Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.": "Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.",
+  "Sync Copilot index": "Sync Copilot index",
+  "Importing Copilot index\u2026": "Importing Copilot index\u2026",
+  "Copilot index unavailable: ": "Copilot index unavailable: ",
+  "Copilot index ready: {notes} tagged notes, {chunks} chunks": "Copilot index ready: {notes} tagged notes, {chunks} chunks",
+  "Skipped {stale} stale / {missing} missing": "Skipped {stale} stale / {missing} missing",
+  "Copilot index": "Copilot index",
+  "Copilot index model mismatch (index: {model}, current: {current})": "Copilot index model mismatch (index: {model}, current: {current})",
+  "Copilot index not found": "Copilot index not found",
+  "Not imported yet": "Not imported yet",
+  "{notes} tagged notes \xB7 {chunks} chunks \xB7 built {date}": "{notes} tagged notes \xB7 {chunks} chunks \xB7 built {date}",
+  "Chat model for tag rules": "Chat model for tag rules",
+  "Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.": "Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.",
+  "Allow new tag candidates": "Allow new tag candidates",
+  "When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.": "When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.",
+  "Tag rules (natural language)": "Tag rules (natural language)",
+  "The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.": "The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.",
+  "Suggest tags with local AI": "Suggest tags with local AI",
+  "Asking the local model\u2026": "Asking the local model\u2026",
+  "Configure a chat model in settings first": "Configure a chat model in settings first",
+  "The local model returned no usable tags": "The local model returned no usable tags",
+  "New": "New",
+  "Rules": "Rules",
+  "New tag candidates": "New tag candidates",
+  "New tag, not used in your vault yet": "New tag, not used in your vault yet",
+  "Chat system prompt": "Chat system prompt",
+  'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.': 'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.',
+  "Reset to default": "Reset to default"
 };
 var enGB = {};
 var es = {};
@@ -2308,7 +2361,20 @@ var fr = {
   "Missing ^id": "^id manquant",
   "Your old memos are still here": "Vos anciens memos sont toujours l\xE0",
   "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.": "Ce coffre contient {n} lignes de memos \xE0 l'ancien format Memos, que Rememo n'affiche pas encore. Rien n'est perdu \u2014 lancez la v\xE9rification des donn\xE9es pour les convertir en blocs-cartes.",
-  "Open data health check": "Ouvrir la v\xE9rification des donn\xE9es"
+  "Open data health check": "Ouvrir la v\xE9rification des donn\xE9es",
+  "AI tag suggestions": "Suggestions de tags IA",
+  "Enable AI tag suggestions": "Activer les suggestions de tags IA",
+  "Test connection": "Tester la connexion",
+  "Rebuild index": "Reconstruire l'index",
+  "Tag index": "Index des tags",
+  "Looking for tags\u2026": "Recherche de tags\u2026",
+  "Building tag index": "Construction de l'index des tags",
+  "Indexing": "Indexation",
+  "Not enough tagged memos yet": "Pas encore assez de m\xE9mos avec des tags",
+  "AI tag suggestions unavailable": "Suggestions de tags IA indisponibles",
+  "Indexing: {done}/{total}": "Indexation : {done}/{total}",
+  "Index build failed: ": "\xC9chec de l'indexation : ",
+  "AI tag index ready: {n} memos indexed": "Index de tags IA pr\xEAt : {n} m\xE9mos index\xE9s"
 };
 var hi$1 = {};
 var id$1 = {};
@@ -2591,7 +2657,20 @@ var pt = {
   "Missing ^id": "^id em falta",
   "Your old memos are still here": "Os seus memos antigos continuam aqui",
   "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.": "Este cofre cont\xE9m {n} linhas de memos no formato antigo do Memos, que o Rememo ainda n\xE3o apresenta. Nada foi perdido \u2014 execute a verifica\xE7\xE3o de dados para as converter em blocos-cart\xE3o.",
-  "Open data health check": "Abrir verifica\xE7\xE3o de dados"
+  "Open data health check": "Abrir verifica\xE7\xE3o de dados",
+  "AI tag suggestions": "Sugest\xF5es de tags com IA",
+  "Enable AI tag suggestions": "Ativar sugest\xF5es de tags com IA",
+  "Test connection": "Testar liga\xE7\xE3o",
+  "Rebuild index": "Reconstruir \xEDndice",
+  "Tag index": "\xCDndice de tags",
+  "Looking for tags\u2026": "A procurar tags\u2026",
+  "Building tag index": "A construir \xEDndice de tags",
+  "Indexing": "A indexar",
+  "Not enough tagged memos yet": "Ainda n\xE3o h\xE1 memos com tags suficientes",
+  "AI tag suggestions unavailable": "Sugest\xF5es de tags com IA indispon\xEDveis",
+  "Indexing: {done}/{total}": "A indexar: {done}/{total}",
+  "Index build failed: ": "Falha ao construir o \xEDndice: ",
+  "AI tag index ready: {n} memos indexed": "\xCDndice de tags com IA pronto: {n} memos indexados"
 };
 var ptBR = {
   welcome: "Bem-vindo ao Memos!",
@@ -2866,7 +2945,20 @@ var ptBR = {
   "Missing ^id": "^id ausente",
   "Your old memos are still here": "Seus memos antigos continuam aqui",
   "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.": "Este cofre cont\xE9m {n} linhas de memos no formato antigo do Memos, que o Rememo ainda n\xE3o exibe. Nada foi perdido \u2014 rode a verifica\xE7\xE3o de dados para convert\xEA-las em blocos-cart\xE3o.",
-  "Open data health check": "Abrir verifica\xE7\xE3o de dados"
+  "Open data health check": "Abrir verifica\xE7\xE3o de dados",
+  "AI tag suggestions": "Sugest\xF5es de tags com IA",
+  "Enable AI tag suggestions": "Ativar sugest\xF5es de tags com IA",
+  "Test connection": "Testar conex\xE3o",
+  "Rebuild index": "Reconstruir \xEDndice",
+  "Tag index": "\xCDndice de tags",
+  "Looking for tags\u2026": "Procurando tags\u2026",
+  "Building tag index": "Criando \xEDndice de tags",
+  "Indexing": "Indexando",
+  "Not enough tagged memos yet": "Ainda n\xE3o h\xE1 memos com tags suficientes",
+  "AI tag suggestions unavailable": "Sugest\xF5es de tags com IA indispon\xEDveis",
+  "Indexing: {done}/{total}": "Indexando: {done}/{total}",
+  "Index build failed: ": "Falha ao criar o \xEDndice: ",
+  "AI tag index ready: {n} memos indexed": "\xCDndice de tags com IA pronto: {n} memos indexados"
 };
 var ro = {};
 var ru = {};
@@ -3206,7 +3298,60 @@ var zhCN = {
   "first seen at line {n}": "\u9996\u6B21\u51FA\u73B0\u5728\u7B2C {n} \u884C",
   "Your old memos are still here": "\u4F60\u7684\u65E7 memo \u8FD8\u5728",
   "This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost \u2014 run the data health check to convert them into card blocks.": "\u5E93\u91CC\u68C0\u6D4B\u5230 {n} \u884C\u65E7\u7248 Memos \u683C\u5F0F\u7684 memo\uFF0CRememo \u76EE\u524D\u4E0D\u6E32\u67D3\u5B83\u4EEC\u3002\u6570\u636E\u6CA1\u6709\u4E22\u2014\u2014\u8DD1\u4E00\u6B21\u300C\u6570\u636E\u4F53\u68C0\u300D\u5373\u53EF\u628A\u5B83\u4EEC\u8F6C\u6210\u5361\u7247\u5757\u3002",
-  "Open data health check": "\u6253\u5F00\u6570\u636E\u4F53\u68C0"
+  "Open data health check": "\u6253\u5F00\u6570\u636E\u4F53\u68C0",
+  "AI tag suggestions": "AI \u6807\u7B7E\u5EFA\u8BAE",
+  "Enable AI tag suggestions": "\u542F\u7528 AI \u6807\u7B7E\u5EFA\u8BAE",
+  "Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.": "\u8F93\u5165\u505C\u987F\u540E\uFF0C\u7528\u672C\u5730 embedding \u6A21\u578B\u4ECE\u5DF2\u6709 memo \u4E2D\u501F\u6807\u7B7E\u3002\u6240\u6709\u6570\u636E\u90FD\u7559\u5728\u4F60\u7684\u7535\u8111\u4E0A\u3002",
+  "AI service address": "AI \u670D\u52A1\u5730\u5740",
+  "OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 \xB7 LM Studio: http://127.0.0.1:1234/v1": "OpenAI \u517C\u5BB9\u63A5\u53E3\u3002Ollama\uFF1Ahttp://127.0.0.1:11434/v1\uFF1BLM Studio\uFF1Ahttp://127.0.0.1:1234/v1",
+  "Embedding model": "Embedding \u6A21\u578B",
+  'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.': '\u672C\u5730\u670D\u52A1\u4E0A\u7684\u6A21\u578B\u540D\u3002\u7528 Ollama \u65F6\u5148\u6267\u884C\u4E00\u6B21 "ollama pull qwen3-embedding:0.6b"\uFF1B\u66F4\u6362\u6A21\u578B\u540E\u9700\u91CD\u5EFA\u7D22\u5F15\u3002',
+  "Test connection": "\u6D4B\u8BD5\u8FDE\u63A5",
+  "Connected: {dims} dimensions in {ms} ms": "\u8FDE\u63A5\u6210\u529F\uFF1A{dims} \u7EF4\uFF0C\u7528\u65F6 {ms} ms",
+  "Connection failed: ": "\u8FDE\u63A5\u5931\u8D25\uFF1A",
+  "Rebuild index": "\u91CD\u5EFA\u7D22\u5F15",
+  "Reading memos\u2026": "\u6B63\u5728\u8BFB\u53D6 memo\u2026",
+  "Rebuilding index for {n} memos\u2026": "\u6B63\u5728\u4E3A {n} \u6761 memo \u91CD\u5EFA\u7D22\u5F15\u2026",
+  "Tag index": "\u6807\u7B7E\u7D22\u5F15",
+  "Loading\u2026": "\u52A0\u8F7D\u4E2D\u2026",
+  "{indexed} of {total} memos indexed": "\u5DF2\u7D22\u5F15 {indexed} / {total} \u6761 memo",
+  "Looking for tags\u2026": "\u6B63\u5728\u5BFB\u627E\u6807\u7B7E\u2026",
+  "Building tag index": "\u6B63\u5728\u5EFA\u7ACB\u6807\u7B7E\u7D22\u5F15",
+  "Indexing": "\u7D22\u5F15\u4E2D",
+  "Not enough tagged memos yet": "\u5E26\u6807\u7B7E\u7684 memo \u8FD8\u4E0D\u591F\u591A",
+  "AI tag suggestions unavailable": "AI \u6807\u7B7E\u5EFA\u8BAE\u4E0D\u53EF\u7528",
+  "Indexing: {done}/{total}": "\u6B63\u5728\u5EFA\u7ACB\u7D22\u5F15\uFF1A{done}/{total}",
+  "Index build failed: ": "\u7D22\u5F15\u5EFA\u7ACB\u5931\u8D25\uFF1A",
+  "AI tag index ready: {n} memos indexed": "AI \u6807\u7B7E\u7D22\u5F15\u5DF2\u5C31\u7EEA\uFF1A\u5DF2\u7D22\u5F15 {n} \u6761 memo",
+  "Use Copilot notes index (experimental)": "\u4F7F\u7528 Copilot \u7B14\u8BB0\u7D22\u5F15\uFF08\u5B9E\u9A8C\uFF09",
+  "Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.": "\u8BFB\u53D6 Copilot \u63D2\u4EF6\u5DF2\u5EFA\u597D\u7684\u672C\u5730\u8BED\u4E49\u7D22\u5F15\uFF08\u6807\u7B7E + \u5411\u91CF\uFF09\uFF0C\u628A\u666E\u901A\u7B14\u8BB0\u7684\u6807\u7B7E\u4E5F\u7EB3\u5165\u5EFA\u8BAE\u3002\u7D22\u5F15\u6A21\u578B\u5FC5\u987B\u4E0E\u4E0A\u9762\u7684 embedding \u6A21\u578B\u4E00\u81F4\uFF1B\u6570\u636E\u4E0D\u79BB\u5F00\u672C\u673A\u3002",
+  "Sync Copilot index": "\u540C\u6B65 Copilot \u7D22\u5F15",
+  "Importing Copilot index\u2026": "\u6B63\u5728\u5BFC\u5165 Copilot \u7D22\u5F15\u2026",
+  "Copilot index unavailable: ": "Copilot \u7D22\u5F15\u4E0D\u53EF\u7528\uFF1A",
+  "Copilot index ready: {notes} tagged notes, {chunks} chunks": "Copilot \u7D22\u5F15\u5DF2\u5C31\u7EEA\uFF1A{notes} \u7BC7\u5E26\u6807\u7B7E\u7B14\u8BB0\u3001{chunks} \u4E2A\u7247\u6BB5",
+  "Skipped {stale} stale / {missing} missing": "\u5DF2\u8DF3\u8FC7 {stale} \u4E2A\u8FC7\u671F\u7247\u6BB5 / {missing} \u4E2A\u7F3A\u5931\u6587\u4EF6",
+  "Copilot index": "Copilot \u7D22\u5F15",
+  "Copilot index model mismatch (index: {model}, current: {current})": "Copilot \u7D22\u5F15\u6A21\u578B\u4E0D\u4E00\u81F4\uFF08\u7D22\u5F15\uFF1A{model}\uFF0C\u5F53\u524D\uFF1A{current}\uFF09",
+  "Copilot index not found": "\u672A\u627E\u5230 Copilot \u7D22\u5F15",
+  "Not imported yet": "\u5C1A\u672A\u5BFC\u5165",
+  "{notes} tagged notes \xB7 {chunks} chunks \xB7 built {date}": "{notes} \u7BC7\u5E26\u6807\u7B7E\u7B14\u8BB0 \xB7 {chunks} \u4E2A\u7247\u6BB5 \xB7 \u6784\u5EFA\u4E8E {date}",
+  "Chat model for tag rules": "\u89C4\u5219\u5EFA\u8BAE\u7528\u7684 Chat \u6A21\u578B",
+  "Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.": "\u624B\u52A8 AI \u6309\u94AE\u4F7F\u7528\u7684\u672C\u5730 Ollama \u6A21\u578B\uFF0C\u4F8B\u5982 qwen3.5:9b\uFF1B\u7559\u7A7A\u5219\u9690\u85CF\u6309\u94AE\u3002",
+  "Allow new tag candidates": "\u5141\u8BB8\u65B0\u6807\u7B7E\u5019\u9009",
+  "When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.": "\u5173\u95ED\u540E\u53EA\u5EFA\u8BAE\u5E93\u91CC\u5DF2\u6709\u7684\u6807\u7B7E\uFF1B\u5F00\u542F\u540E\u6A21\u578B\u4E5F\u53EF\u4EE5\u63D0\u51FA\u65B0\u6807\u7B7E\uFF0C\u65B0\u6807\u7B7E\u4F1A\u5355\u72EC\u4E00\u7EC4\u663E\u793A\uFF0C\u70B9\u51FB\u540E\u624D\u63D2\u5165\u3002",
+  "Tag rules (natural language)": "\u6807\u7B7E\u89C4\u5219\uFF08\u81EA\u7136\u8BED\u8A00\uFF09",
+  "The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.": "Chat \u6A21\u578B\u6309\u8FD9\u4E9B\u89C4\u5219\u5EFA\u8BAE\u6807\u7B7E\u3002\u7528\u81EA\u7136\u8BED\u8A00\u5199\u4F60\u7684\u504F\u597D\u5373\u53EF\uFF0C\u4F8B\u5982\u5E0C\u671B\u4F18\u5148\u6216\u907F\u514D\u54EA\u4E9B\u6807\u7B7E\u3002",
+  "Suggest tags with local AI": "\u7528\u672C\u5730 AI \u6309\u89C4\u5219\u5EFA\u8BAE\u6807\u7B7E",
+  "Asking the local model\u2026": "\u6B63\u5728\u8BE2\u95EE\u672C\u5730\u6A21\u578B\u2026",
+  "Configure a chat model in settings first": "\u8BF7\u5148\u5728\u8BBE\u7F6E\u91CC\u586B\u5199 Chat \u6A21\u578B",
+  "The local model returned no usable tags": "\u672C\u5730\u6A21\u578B\u6CA1\u6709\u8FD4\u56DE\u53EF\u7528\u6807\u7B7E",
+  "New": "\u65B0",
+  "Rules": "\u89C4\u5219",
+  "New tag candidates": "\u65B0\u6807\u7B7E\u5019\u9009",
+  "New tag, not used in your vault yet": "\u5E93\u91CC\u8FD8\u6CA1\u7528\u8FC7\u7684\u65B0\u6807\u7B7E",
+  "Chat system prompt": "\u7CFB\u7EDF\u6307\u4EE4",
+  'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.': '\u6BCF\u6B21\u624B\u52A8\u8BF7\u6C42\u65F6\u4F5C\u4E3A\u7CFB\u7EDF\u6307\u4EE4\u53D1\u7ED9\u672C\u5730\u6A21\u578B\u3002\u8BF7\u4FDD\u7559 JSON \u8F93\u51FA\u683C\u5F0F {"existing": [...], "new": [...]}\uFF0C\u63D2\u4EF6\u624D\u80FD\u89E3\u6790\u7ED3\u679C\uFF1B\u6E05\u7A7A\u5219\u4E0D\u53D1\u9001\u7CFB\u7EDF\u6307\u4EE4\u3002',
+  "Reset to default": "\u6062\u590D\u9ED8\u8BA4"
 };
 var zhTW = {};
 const localeMap = {
@@ -3498,7 +3643,7 @@ async function getMemos(onBatch) {
   }
   return memos;
 }
-const getAllLinesFromFile = (cache) => cache.split(/\r?\n/);
+const getAllLinesFromFile = (cache2) => cache2.split(/\r?\n/);
 class MemoService {
   constructor() {
     this.initialized = false;
@@ -3869,6 +4014,998 @@ class LocationService {
   }
 }
 const locationService = new LocationService();
+const TAG_RE = new RegExp(TAG_REG.source, "gu");
+const IMAGE_RE = /!\[\[[^\]]*\]\]|!\[[^\]]*\]\([^)]*\)/g;
+const MEMO_REF_RE = /\[@[^\]]*\]\([^)]*\)/g;
+const MD_LINK_RE = /\[([^\]]*)\]\([^)]*\)/g;
+function extractTagsFromText(content) {
+  var _a;
+  const found = /* @__PURE__ */ new Set();
+  const text = ` ${content}`;
+  TAG_RE.lastIndex = 0;
+  let match;
+  while ((match = TAG_RE.exec(text)) !== null) {
+    const tag = (_a = match[1]) == null ? void 0 : _a.trim();
+    if (tag && !tag.startsWith("/") && !tag.endsWith("/")) {
+      found.add(tag);
+    }
+  }
+  return found;
+}
+function prepareMemoText(content) {
+  let text = content.replace(IMAGE_RE, " ").replace(MEMO_REF_RE, " ").replace(MD_LINK_RE, "$1");
+  text = ` ${text}`.replace(TAG_RE, " ").replace(/\s+/g, " ").trim();
+  if (text.length > 4e3) {
+    text = text.slice(0, 4e3);
+  }
+  return text;
+}
+function hashText(text) {
+  let h1 = 2166136261;
+  let h2 = 2654435769;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ code, 16777619) >>> 0;
+    h2 = Math.imul(h2 ^ code + i, 2246822507) >>> 0;
+  }
+  return `${h1.toString(36)}-${h2.toString(36)}-${text.length.toString(36)}`;
+}
+function cosineSimilarity(a, b) {
+  const len = Math.min(a.length, b.length);
+  if (len === 0) {
+    return 0;
+  }
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < len; i++) {
+    const x2 = a[i];
+    const y2 = b[i];
+    dot += x2 * y2;
+    normA += x2 * x2;
+    normB += y2 * y2;
+  }
+  if (normA === 0 || normB === 0) {
+    return 0;
+  }
+  return dot / Math.sqrt(normA * normB);
+}
+function aggregateTagScores(neighbors, exclude, limit = 5) {
+  var _a;
+  const scores = /* @__PURE__ */ new Map();
+  for (const neighbor of neighbors) {
+    if (!Number.isFinite(neighbor.sim) || neighbor.sim <= 0) {
+      continue;
+    }
+    const weight = neighbor.sim * neighbor.sim * neighbor.sim;
+    for (const tag of neighbor.tags) {
+      if (exclude.has(tag)) {
+        continue;
+      }
+      scores.set(tag, ((_a = scores.get(tag)) != null ? _a : 0) + weight);
+    }
+  }
+  return Array.from(scores, ([tag, score]) => ({ tag, score })).sort((left2, right2) => right2.score - left2.score).slice(0, limit);
+}
+function encodeVector(vector) {
+  const bytes = new Uint8Array(new Float32Array(vector).buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 32768) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  }
+  return btoa(binary);
+}
+function decodeVector(encoded) {
+  const binary = atob(encoded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return Array.from(new Float32Array(bytes.buffer));
+}
+function getPluginDataDir(app2) {
+  var _a, _b, _c, _d;
+  const registry = app2.plugins;
+  return (_d = (_c = (_b = (_a = registry == null ? void 0 : registry.plugins) == null ? void 0 : _a.rememo) == null ? void 0 : _b.manifest) == null ? void 0 : _c.dir) != null ? _d : `${app2.vault.configDir}/plugins/rememo`;
+}
+async function ensureParentFolder(app2, filePath) {
+  const folder = filePath.slice(0, filePath.lastIndexOf("/"));
+  if (folder && !await app2.vault.adapter.exists(folder)) {
+    await app2.vault.adapter.mkdir(folder);
+  }
+}
+const CACHE_VERSION$1 = 1;
+const CACHE_FILE = "copilot-note-index.json";
+const METADATA_RE = /^(copilot-index-chunk-.+)-metadata\.json$/;
+const STALE_TOLERANCE_MS = 1500;
+let cachedEntries = null;
+let cachedModel = "";
+let syncing = null;
+function emptyInfo(error) {
+  return {
+    available: false,
+    synced: false,
+    model: "",
+    dims: 0,
+    notes: 0,
+    chunks: 0,
+    builtAt: 0,
+    importedAt: 0,
+    sourceName: "",
+    modelMismatch: false,
+    error
+  };
+}
+function normalizeModelName(model) {
+  return model.trim().split("|")[0].trim().toLowerCase();
+}
+function modelMatches(settings, indexModel) {
+  const source = normalizeModelName(indexModel);
+  return !source || source === normalizeModelName(settings.AiEmbeddingModel);
+}
+function normalizeTags(raw) {
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(/[\s,]+/) : [];
+  const out = /* @__PURE__ */ new Set();
+  for (const item of list) {
+    if (typeof item !== "string" && typeof item !== "number") {
+      continue;
+    }
+    const tag = String(item).trim().replace(/^#+/, "").trim();
+    if (!tag || tag.startsWith("/") || tag.endsWith("/")) {
+      continue;
+    }
+    out.add(tag);
+  }
+  return [...out];
+}
+function infoFromCache(file) {
+  return {
+    available: true,
+    synced: true,
+    model: file.model,
+    dims: file.dims,
+    notes: new Set(file.entries.map((entry) => entry.p)).size,
+    chunks: file.entries.length,
+    builtAt: file.sourceLastModified,
+    importedAt: file.importedAt,
+    sourceName: file.sourceName,
+    modelMismatch: false
+  };
+}
+function cacheFilePath$1(app2) {
+  return `${getPluginDataDir(app2)}/${CACHE_FILE}`;
+}
+async function findSource(app2) {
+  const adapter = app2.vault.adapter;
+  let listing;
+  try {
+    listing = await adapter.list(app2.vault.configDir);
+  } catch {
+    return null;
+  }
+  const names = listing.files.map((filePath) => {
+    var _a;
+    return (_a = filePath.split("/").pop()) != null ? _a : "";
+  });
+  const metadataNames = names.filter((name) => METADATA_RE.test(name));
+  if (metadataNames.length === 0) {
+    const legacyNames = names.filter(
+      (name) => /^copilot-index-.+\.json$/i.test(name) && !name.includes("-chunk-") && !name.endsWith("-metadata.json")
+    );
+    let legacyName = "";
+    let legacyMtime = -1;
+    let legacySize = 0;
+    for (const name of legacyNames) {
+      const filePath = `${app2.vault.configDir}/${name}`;
+      try {
+        const stat = await adapter.stat(filePath);
+        if (stat && stat.mtime > legacyMtime) {
+          legacyMtime = stat.mtime;
+          legacySize = stat.size;
+          legacyName = name;
+        }
+      } catch {
+      }
+    }
+    if (!legacyName) {
+      return null;
+    }
+    return {
+      metadataName: legacyName,
+      signature: `legacy|${legacyName}|${legacySize}|${legacyMtime}`,
+      lastModified: legacyMtime,
+      chunkPaths: [`${app2.vault.configDir}/${legacyName}`]
+    };
+  }
+  let bestName = "";
+  let bestMtime = -1;
+  for (const name of metadataNames) {
+    const metadataPath = `${app2.vault.configDir}/${name}`;
+    try {
+      const stat = await adapter.stat(metadataPath);
+      if (stat && stat.mtime > bestMtime) {
+        bestMtime = stat.mtime;
+        bestName = name;
+      }
+    } catch {
+    }
+  }
+  if (!bestName) {
+    return null;
+  }
+  const match = bestName.match(METADATA_RE);
+  if (!match) {
+    return null;
+  }
+  const prefix = match[1];
+  let metadata;
+  try {
+    metadata = JSON.parse(await adapter.read(`${app2.vault.configDir}/${bestName}`));
+  } catch {
+    return null;
+  }
+  const meta = metadata;
+  const rawPartitions = typeof meta.numPartitions === "number" ? meta.numPartitions : 1;
+  const numPartitions = Number.isFinite(rawPartitions) ? Math.min(Math.max(1, Math.floor(rawPartitions)), 64) : 1;
+  const lastModified = typeof meta.lastModified === "number" ? meta.lastModified : bestMtime;
+  const chunkPaths = [];
+  const signatureParts = [bestName, String(lastModified)];
+  for (let index = 0; index < numPartitions; index++) {
+    const chunkPath = `${app2.vault.configDir}/${prefix}-${index}.json`;
+    try {
+      const stat = await adapter.stat(chunkPath);
+      if (stat) {
+        chunkPaths.push(chunkPath);
+        signatureParts.push(`${index}:${stat.size}:${stat.mtime}`);
+      }
+    } catch {
+    }
+  }
+  if (chunkPaths.length === 0) {
+    return null;
+  }
+  return {
+    metadataName: bestName,
+    signature: signatureParts.join("|"),
+    lastModified,
+    chunkPaths
+  };
+}
+async function readCache$1(app2) {
+  try {
+    const filePath = cacheFilePath$1(app2);
+    const adapter = app2.vault.adapter;
+    if (!await adapter.exists(filePath)) {
+      return null;
+    }
+    const parsed = JSON.parse(await adapter.read(filePath));
+    const candidate = parsed;
+    if (candidate.version !== CACHE_VERSION$1 || !Array.isArray(candidate.entries)) {
+      return null;
+    }
+    const entries = [];
+    for (const raw of candidate.entries) {
+      const entry = raw;
+      if (entry && typeof entry.p === "string" && Array.isArray(entry.t) && typeof entry.v === "string") {
+        entries.push({
+          p: entry.p,
+          t: entry.t.map(String),
+          m: typeof entry.m === "number" ? entry.m : 0,
+          v: entry.v
+        });
+      }
+    }
+    return {
+      version: CACHE_VERSION$1,
+      signature: typeof candidate.signature === "string" ? candidate.signature : "",
+      sourceName: typeof candidate.sourceName === "string" ? candidate.sourceName : "",
+      sourceLastModified: typeof candidate.sourceLastModified === "number" ? candidate.sourceLastModified : 0,
+      model: typeof candidate.model === "string" ? candidate.model : "",
+      dims: typeof candidate.dims === "number" ? candidate.dims : 0,
+      importedAt: typeof candidate.importedAt === "number" ? candidate.importedAt : 0,
+      entries
+    };
+  } catch {
+    return null;
+  }
+}
+async function writeCache$1(app2, file) {
+  const filePath = cacheFilePath$1(app2);
+  await ensureParentFolder(app2, filePath);
+  await app2.vault.adapter.write(filePath, JSON.stringify(file));
+}
+function getVaultFileInfo(app2, vaultPath, cache2) {
+  const hit = cache2.get(vaultPath);
+  if (hit) {
+    return hit;
+  }
+  let result = { found: false, mtime: 0 };
+  const file = app2.vault.getAbstractFileByPath(vaultPath);
+  if (file && "stat" in file) {
+    const stat = file.stat;
+    result = { found: true, mtime: stat.mtime };
+  }
+  cache2.set(vaultPath, result);
+  return result;
+}
+async function yieldToUi() {
+  await new Promise((resolve) => window.setTimeout(resolve, 0));
+}
+function parseCacheEntries(file) {
+  const entries = [];
+  for (const entry of file.entries) {
+    try {
+      const vec = decodeVector(entry.v);
+      if (vec.length === 0 || vec.some((value) => !Number.isFinite(value))) {
+        continue;
+      }
+      entries.push({
+        path: entry.p,
+        tags: normalizeTags(entry.t),
+        vec,
+        mtime: entry.m
+      });
+    } catch {
+    }
+  }
+  return entries;
+}
+async function syncCopilotIndex(app2, settings, options) {
+  if (syncing !== null) {
+    return syncing;
+  }
+  const task = (async () => {
+    var _a;
+    try {
+      const source = await findSource(app2);
+      if (!source) {
+        const info2 = emptyInfo("Copilot index not found");
+        return { info: info2, error: info2.error, staleSkipped: 0, missingSkipped: 0 };
+      }
+      if (!(options == null ? void 0 : options.force)) {
+        const cached = await readCache$1(app2);
+        if (cached && cached.signature === source.signature) {
+          const info2 = infoFromCache(cached);
+          if (!modelMatches(settings, cached.model)) {
+            info2.modelMismatch = true;
+            info2.error = `model mismatch: ${cached.model} vs ${settings.AiEmbeddingModel.trim()}`;
+            cachedEntries = null;
+          } else {
+            cachedEntries = null;
+          }
+          cachedModel = cached.model;
+          return { info: info2, error: info2.error, staleSkipped: 0, missingSkipped: 0 };
+        }
+      }
+      const adapter = app2.vault.adapter;
+      const collected = [];
+      const fileInfoCache = /* @__PURE__ */ new Map();
+      let model = "";
+      let dims = 0;
+      let staleSkipped = 0;
+      let missingSkipped = 0;
+      for (const chunkPath of source.chunkPaths) {
+        let parsed;
+        try {
+          parsed = JSON.parse(await adapter.read(chunkPath));
+        } catch (error) {
+          console.error("[rememo] Failed to read Copilot index chunk", chunkPath, error);
+          continue;
+        }
+        const docs = (_a = parsed.docs) == null ? void 0 : _a.docs;
+        if (!docs || typeof docs !== "object") {
+          continue;
+        }
+        for (const raw of Object.values(docs)) {
+          const doc = raw;
+          if (typeof doc.path !== "string" || !Array.isArray(doc.embedding) || !Array.isArray(doc.tags)) {
+            continue;
+          }
+          const tags = normalizeTags(doc.tags);
+          if (tags.length === 0) {
+            continue;
+          }
+          if (typeof doc.embeddingModel === "string" && doc.embeddingModel.trim() && !model) {
+            model = doc.embeddingModel.trim();
+          }
+          const vec = doc.embedding.map((value) => Number(value));
+          if (vec.length < 8 || vec.some((value) => !Number.isFinite(value))) {
+            continue;
+          }
+          if (dims === 0) {
+            dims = vec.length;
+          } else if (vec.length !== dims) {
+            continue;
+          }
+          const fileInfo = getVaultFileInfo(app2, doc.path, fileInfoCache);
+          if (!fileInfo.found) {
+            missingSkipped++;
+            continue;
+          }
+          const rawMtime = typeof doc.mtime === "number" ? doc.mtime : 0;
+          const indexedMtime = rawMtime > 0 && rawMtime < 1e12 ? rawMtime * 1e3 : rawMtime;
+          if (indexedMtime > 0 && fileInfo.mtime > indexedMtime + STALE_TOLERANCE_MS) {
+            staleSkipped++;
+            continue;
+          }
+          collected.push({ path: doc.path, tags, vec, mtime: indexedMtime });
+        }
+        await yieldToUi();
+      }
+      const importedAt = Date.now();
+      const cacheFile = {
+        version: CACHE_VERSION$1,
+        signature: source.signature,
+        sourceName: source.metadataName,
+        sourceLastModified: source.lastModified,
+        model,
+        dims,
+        importedAt,
+        entries: collected.map((entry) => ({
+          p: entry.path,
+          t: entry.tags,
+          m: entry.mtime,
+          v: encodeVector(entry.vec)
+        }))
+      };
+      await writeCache$1(app2, cacheFile);
+      cachedModel = model;
+      cachedEntries = modelMatches(settings, model) ? collected : null;
+      const info = infoFromCache(cacheFile);
+      if (!modelMatches(settings, model)) {
+        info.modelMismatch = true;
+        info.error = `model mismatch: ${model || "unknown"} vs ${settings.AiEmbeddingModel.trim()}`;
+      }
+      return { info, error: info.error, staleSkipped, missingSkipped };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const info = emptyInfo(message);
+      return { info, error: message, staleSkipped: 0, missingSkipped: 0 };
+    }
+  })();
+  syncing = task;
+  try {
+    return await task;
+  } finally {
+    syncing = null;
+  }
+}
+async function loadCopilotEntries(app2, settings) {
+  if (!settings.AiUseCopilotIndex) {
+    return [];
+  }
+  if (cachedEntries && modelMatches(settings, cachedModel)) {
+    return cachedEntries;
+  }
+  const file = await readCache$1(app2);
+  if (!file) {
+    return [];
+  }
+  cachedModel = file.model;
+  if (!modelMatches(settings, file.model)) {
+    cachedEntries = null;
+    return [];
+  }
+  cachedEntries = parseCacheEntries(file);
+  return cachedEntries;
+}
+async function getCopilotIndexInfo(app2, settings) {
+  const file = await readCache$1(app2);
+  if (!file) {
+    const source = await findSource(app2);
+    if (source) {
+      return { ...emptyInfo(), available: true };
+    }
+    return emptyInfo();
+  }
+  const info = infoFromCache(file);
+  if (!modelMatches(settings, file.model)) {
+    info.modelMismatch = true;
+    info.error = `model mismatch: ${file.model} vs ${settings.AiEmbeddingModel.trim()}`;
+  }
+  return info;
+}
+const CACHE_VERSION = 1;
+const EMBED_BATCH_SIZE = 8;
+const TOP_K = 30;
+const MIN_SIMILARITY = 0.15;
+const RELATIVE_SIMILARITY = 0.8;
+const MIN_BEST_SIMILARITY = 0.45;
+const MIN_TAGGED_MEMOS = 5;
+const SUGGEST_LIMIT = 5;
+const DRAFT_VECTOR_CACHE_LIMIT = 24;
+const REQUEST_TIMEOUT_MS$1 = 9e4;
+const CACHE_WRITE_INTERVAL_MS = 5e3;
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.name = "HttpError";
+    this.status = status;
+  }
+}
+let cache = null;
+let cacheKey = "";
+let building = false;
+let buildToken = 0;
+let lastCacheWrite = 0;
+let lastBuildError = "";
+let buildState = { building: false, done: 0, total: 0, error: "", generation: 0 };
+function getAiBuildState() {
+  return { ...buildState };
+}
+const draftVectorCache = /* @__PURE__ */ new Map();
+function isAiTagConfigured(settings) {
+  var _a, _b;
+  return Boolean(((_a = settings == null ? void 0 : settings.AiBaseUrl) == null ? void 0 : _a.trim()) && ((_b = settings == null ? void 0 : settings.AiEmbeddingModel) == null ? void 0 : _b.trim()));
+}
+function toErrorMessage$1(error) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (typeof error === "string") {
+    return error;
+  }
+  if (error && typeof error === "object" && "message" in error) {
+    const message = error.message;
+    if (typeof message === "string") {
+      return message;
+    }
+  }
+  return "Unknown error";
+}
+function currentMemos() {
+  return memoService.getState().memos.filter(
+    (memo2) => !memo2.isDeleted && prepareMemoText(memo2.content).length > 0
+  );
+}
+function memoKey(memo2) {
+  var _a;
+  return memo2.hasId ? `${(_a = memo2.path) != null ? _a : ""}#${memo2.hasId}` : memo2.id;
+}
+function cacheIdentity(settings) {
+  return `${settings.AiBaseUrl.trim().replace(/\/+$/, "")}|${settings.AiEmbeddingModel.trim()}`;
+}
+function emptyCache(settings) {
+  return {
+    version: CACHE_VERSION,
+    baseUrl: settings.AiBaseUrl.trim(),
+    model: settings.AiEmbeddingModel.trim(),
+    dims: 0,
+    entries: {}
+  };
+}
+function cacheFilePath(app2) {
+  return `${getPluginDataDir(app2)}/ai-tag-index.json`;
+}
+async function readCache(app2, settings) {
+  const identity = cacheIdentity(settings);
+  if (cache && cacheKey === identity) {
+    return cache;
+  }
+  cache = null;
+  cacheKey = identity;
+  try {
+    const path = cacheFilePath(app2);
+    if (await app2.vault.adapter.exists(path)) {
+      const parsed = JSON.parse(await app2.vault.adapter.read(path));
+      const candidate = parsed;
+      if (candidate.version === CACHE_VERSION && candidate.baseUrl === settings.AiBaseUrl.trim() && candidate.model === settings.AiEmbeddingModel.trim() && candidate.entries && typeof candidate.entries === "object") {
+        const entries = {};
+        for (const [key, raw] of Object.entries(candidate.entries)) {
+          if (!raw || typeof raw.h !== "string" || typeof raw.v !== "string") {
+            continue;
+          }
+          try {
+            const vector = decodeVector(raw.v);
+            if (vector.length > 0 && vector.every(Number.isFinite)) {
+              entries[key] = { h: raw.h, v: vector };
+            }
+          } catch {
+          }
+        }
+        cache = {
+          version: CACHE_VERSION,
+          baseUrl: settings.AiBaseUrl.trim(),
+          model: settings.AiEmbeddingModel.trim(),
+          dims: typeof candidate.dims === "number" ? candidate.dims : 0,
+          entries
+        };
+      }
+    }
+  } catch (error) {
+    console.error("[rememo] Failed to read AI tag index", error);
+  }
+  if (!cache) {
+    cache = emptyCache(settings);
+  }
+  return cache;
+}
+async function writeCache(app2) {
+  if (!cache) {
+    return;
+  }
+  const entries = {};
+  for (const [key, entry] of Object.entries(cache.entries)) {
+    entries[key] = { h: entry.h, v: encodeVector(entry.v) };
+  }
+  const payload = JSON.stringify({
+    version: cache.version,
+    baseUrl: cache.baseUrl,
+    model: cache.model,
+    dims: cache.dims,
+    entries
+  });
+  await ensureParentFolder(app2, cacheFilePath(app2));
+  await app2.vault.adapter.write(cacheFilePath(app2), payload);
+  lastCacheWrite = Date.now();
+}
+async function persistCache(app2, force = false) {
+  if (!force && Date.now() - lastCacheWrite < CACHE_WRITE_INTERVAL_MS) {
+    return;
+  }
+  try {
+    await writeCache(app2);
+  } catch (error) {
+    console.error("[rememo] Failed to write AI tag index", error);
+  }
+}
+function withTimeout$1(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => {
+      reject(new Error(`Request timed out after ${Math.round(ms / 1e3)}s`));
+    }, ms);
+    promise.then(
+      (value) => {
+        window.clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        window.clearTimeout(timer);
+        reject(error instanceof Error ? error : new Error(toErrorMessage$1(error)));
+      }
+    );
+  });
+}
+function embeddingsUrl(baseUrl) {
+  const base = baseUrl.trim().replace(/\/+$/, "");
+  return /\/embeddings$/i.test(base) ? base : `${base}/embeddings`;
+}
+async function requestEmbeddingBatch(settings, inputs) {
+  const response = await withTimeout$1(
+    require$$0.requestUrl({
+      url: embeddingsUrl(settings.AiBaseUrl),
+      method: "POST",
+      contentType: "application/json",
+      body: JSON.stringify({
+        model: settings.AiEmbeddingModel.trim(),
+        input: inputs
+      }),
+      throw: false
+    }),
+    REQUEST_TIMEOUT_MS$1
+  );
+  if (response.status < 200 || response.status >= 300) {
+    const detail = response.text.slice(0, 300).replace(/\s+/g, " ").trim();
+    throw new HttpError(response.status, `HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
+  }
+  let payload;
+  try {
+    payload = response.json;
+  } catch {
+    throw new Error("Embedding response is not valid JSON");
+  }
+  const data = payload == null ? void 0 : payload.data;
+  if (!Array.isArray(data)) {
+    throw new Error('Embedding response has no "data" array');
+  }
+  const rows = [];
+  data.forEach((item, fallbackIndex) => {
+    const row = item;
+    if (!Array.isArray(row.embedding) || row.embedding.length === 0) {
+      return;
+    }
+    const vector = row.embedding.map((value) => Number(value));
+    if (vector.some((value) => !Number.isFinite(value))) {
+      return;
+    }
+    rows.push({
+      index: typeof row.index === "number" ? row.index : fallbackIndex,
+      embedding: vector
+    });
+  });
+  if (rows.length !== inputs.length) {
+    throw new Error(`Expected ${inputs.length} embeddings, got ${rows.length}`);
+  }
+  rows.sort((left2, right2) => left2.index - right2.index);
+  return rows.map((row) => row.embedding);
+}
+async function embedTexts(settings, inputs) {
+  try {
+    return await requestEmbeddingBatch(settings, inputs);
+  } catch (error) {
+    if (inputs.length > 1 && error instanceof HttpError && (error.status === 400 || error.status === 422)) {
+      const vectors = [];
+      for (const input of inputs) {
+        const [vector] = await requestEmbeddingBatch(settings, [input]);
+        vectors.push(vector);
+      }
+      return vectors;
+    }
+    throw error;
+  }
+}
+async function embedDraft(settings, text) {
+  const key = `${cacheIdentity(settings)}|${hashText(text)}`;
+  const cached = draftVectorCache.get(key);
+  if (cached) {
+    return cached;
+  }
+  const [vector] = await embedTexts(settings, [text]);
+  if (!vector || vector.length === 0) {
+    throw new Error("Empty embedding for draft");
+  }
+  draftVectorCache.set(key, vector);
+  if (draftVectorCache.size > DRAFT_VECTOR_CACHE_LIMIT) {
+    const oldest = draftVectorCache.keys().next().value;
+    if (oldest !== void 0) {
+      draftVectorCache.delete(oldest);
+    }
+  }
+  return vector;
+}
+function pendingMemos(cached, memos) {
+  const pending = [];
+  for (const memo2 of memos) {
+    const text = prepareMemoText(memo2.content);
+    if (!text) {
+      continue;
+    }
+    const hash2 = hashText(text);
+    const key = memoKey(memo2);
+    const entry = cached.entries[key];
+    if (!entry || entry.h !== hash2) {
+      pending.push({ key, text, hash: hash2 });
+    }
+  }
+  return pending;
+}
+function pruneEntries(cached, memos) {
+  if (memos.length === 0) {
+    return false;
+  }
+  const keys = new Set(memos.map(memoKey));
+  let changed = false;
+  for (const key of Object.keys(cached.entries)) {
+    if (!keys.has(key)) {
+      delete cached.entries[key];
+      changed = true;
+    }
+  }
+  return changed;
+}
+function invalidateBuild() {
+  buildToken++;
+  building = false;
+  buildState = { ...buildState, building: false };
+}
+async function runBuild(app2, settings, mode, budget = EMBED_BATCH_SIZE) {
+  if (building) {
+    return;
+  }
+  building = true;
+  lastBuildError = "";
+  let embedded = 0;
+  buildState = { building: true, done: 0, total: 0, error: "", generation: buildState.generation };
+  const token = ++buildToken;
+  const identity = cacheIdentity(settings);
+  try {
+    const cached = await readCache(app2, settings);
+    if (token !== buildToken || identity !== cacheIdentity(settings)) {
+      return;
+    }
+    const memos = currentMemos();
+    let dirty = pruneEntries(cached, memos);
+    const pending = pendingMemos(cached, memos);
+    const limit = mode === "full" ? pending.length : Math.min(budget, pending.length);
+    buildState = { ...buildState, total: pending.length };
+    for (let start2 = 0; start2 < limit; start2 += EMBED_BATCH_SIZE) {
+      if (token !== buildToken || identity !== cacheIdentity(settings)) {
+        break;
+      }
+      const batch = pending.slice(start2, Math.min(start2 + EMBED_BATCH_SIZE, limit));
+      const vectors = await embedTexts(settings, batch.map((item) => item.text));
+      if (token !== buildToken) {
+        break;
+      }
+      batch.forEach((item, index) => {
+        const vector = vectors[index];
+        if (!vector || vector.length === 0) {
+          return;
+        }
+        cached.dims = vector.length;
+        cached.entries[item.key] = { h: item.hash, v: vector };
+      });
+      embedded += batch.length;
+      dirty = true;
+      buildState = { ...buildState, done: Math.min(start2 + batch.length, pending.length) };
+      await persistCache(app2);
+      await new Promise((resolve) => window.setTimeout(resolve, 20));
+    }
+    const remaining = pendingMemos(cached, currentMemos()).length;
+    if (dirty) {
+      await persistCache(app2, true);
+    }
+    if (token === buildToken && remaining === 0 && embedded > 0 && (mode === "full" || buildState.total > 2)) {
+      new require$$0.Notice(
+        tf$1("AI tag index ready: {n} memos indexed", { n: Object.keys(cached.entries).length })
+      );
+    }
+  } catch (error) {
+    lastBuildError = toErrorMessage$1(error);
+    console.error("[rememo] AI tag index build failed", error);
+  } finally {
+    if (token === buildToken) {
+      building = false;
+      buildState = {
+        ...buildState,
+        building: false,
+        error: lastBuildError,
+        generation: embedded > 0 ? buildState.generation + 1 : buildState.generation
+      };
+    }
+  }
+}
+async function testAiConnection(settings) {
+  var _a;
+  if (!isAiTagConfigured(settings)) {
+    return { ok: false, error: "Service address and embedding model are required" };
+  }
+  const started = Date.now();
+  try {
+    const [vector] = await embedTexts(settings, ["ping"]);
+    return { ok: true, dims: (_a = vector == null ? void 0 : vector.length) != null ? _a : 0, ms: Date.now() - started };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage$1(error) };
+  }
+}
+async function suggestAiTags(app2, settings, draft, options) {
+  var _a, _b, _c, _d;
+  const base = {
+    suggestions: [],
+    indexed: 0,
+    total: 0,
+    indexing: false,
+    cold: false
+  };
+  if (!isAiTagConfigured(settings)) {
+    return { ...base, error: "AI tag suggestions are not configured" };
+  }
+  const prepared = prepareMemoText(draft);
+  if (!prepared) {
+    return base;
+  }
+  try {
+    const cached = await readCache(app2, settings);
+    let memos = currentMemos();
+    if (pruneEntries(cached, memos)) {
+      void persistCache(app2);
+    }
+    let pending = pendingMemos(cached, memos);
+    if (!building && pending.length > 0) {
+      await runBuild(app2, settings, "budget", EMBED_BATCH_SIZE);
+      memos = currentMemos();
+      pending = pendingMemos(cached, memos);
+    }
+    const indexing = building || pending.length > 0;
+    const buildError = !building && pending.length > 0 ? lastBuildError : "";
+    if (pending.length > 0) {
+      void runBuild(app2, settings, "full");
+    }
+    const excludeId = options == null ? void 0 : options.excludeMemoId;
+    const excludePath = excludeId ? (_a = memoService.getMemoById(excludeId)) == null ? void 0 : _a.path : void 0;
+    const memoByKey = new Map(memos.map((memo2) => [memoKey(memo2), memo2]));
+    const excludedTags = extractTagsFromText(draft);
+    const draftVector = await embedDraft(settings, prepared);
+    const scored = [];
+    let taggedMemoEntries = 0;
+    for (const [key, entry] of Object.entries(cached.entries)) {
+      const memo2 = memoByKey.get(key);
+      if (!memo2 || entry.v.length !== draftVector.length) {
+        continue;
+      }
+      const tags = [...extractTagsFromText(memo2.content)];
+      if (tags.length > 0) {
+        taggedMemoEntries++;
+      }
+      if (excludeId && memo2.id === excludeId) {
+        continue;
+      }
+      const sim = cosineSimilarity(draftVector, entry.v);
+      if (Number.isFinite(sim) && sim >= MIN_SIMILARITY) {
+        scored.push({ tags, sim });
+      }
+    }
+    let taggedNotePaths = /* @__PURE__ */ new Set();
+    if (settings.AiUseCopilotIndex) {
+      try {
+        const notes = await loadCopilotEntries(app2, settings);
+        taggedNotePaths = new Set(notes.map((note) => note.path));
+        const bestByPath = /* @__PURE__ */ new Map();
+        for (const note of notes) {
+          if (excludePath && note.path === excludePath) {
+            continue;
+          }
+          if (note.vec.length !== draftVector.length) {
+            continue;
+          }
+          const sim = cosineSimilarity(draftVector, note.vec);
+          if (!Number.isFinite(sim) || sim < MIN_SIMILARITY) {
+            continue;
+          }
+          const previous = bestByPath.get(note.path);
+          if (!previous || sim > previous.sim) {
+            bestByPath.set(note.path, { tags: note.tags, sim });
+          }
+        }
+        scored.push(...bestByPath.values());
+      } catch (error) {
+        console.error("[rememo] Failed to use Copilot notes index", error);
+      }
+    }
+    scored.sort((left2, right2) => right2.sim - left2.sim);
+    const bestSim = (_c = (_b = scored[0]) == null ? void 0 : _b.sim) != null ? _c : 0;
+    const cutoff = Math.max(MIN_SIMILARITY, bestSim * RELATIVE_SIMILARITY);
+    const neighbors = bestSim >= MIN_BEST_SIMILARITY ? scored.filter((neighbor) => neighbor.sim >= cutoff).slice(0, TOP_K) : [];
+    const suggestions = neighbors.length === 0 ? [] : aggregateTagScores(neighbors, excludedTags, (_d = options == null ? void 0 : options.limit) != null ? _d : SUGGEST_LIMIT);
+    return {
+      suggestions,
+      indexed: Object.keys(cached.entries).length,
+      total: memos.length,
+      indexing,
+      cold: taggedMemoEntries + taggedNotePaths.size < MIN_TAGGED_MEMOS,
+      error: buildError || void 0
+    };
+  } catch (error) {
+    return { ...base, error: toErrorMessage$1(error) };
+  }
+}
+async function rebuildAiIndex(app2, settings) {
+  if (!isAiTagConfigured(settings)) {
+    return { total: 0, error: "Service address and embedding model are required" };
+  }
+  try {
+    if (memoService.getState().memos.length === 0) {
+      await memoService.fetchAllMemos({ silent: true });
+    }
+    invalidateBuild();
+    const fresh = emptyCache(settings);
+    cache = fresh;
+    cacheKey = cacheIdentity(settings);
+    draftVectorCache.clear();
+    await writeCache(app2);
+    const total = pendingMemos(fresh, currentMemos()).length;
+    void runBuild(app2, settings, "full");
+    return { total };
+  } catch (error) {
+    return { total: 0, error: toErrorMessage$1(error) };
+  }
+}
+async function getAiIndexSummary(app2, settings) {
+  if (!isAiTagConfigured(settings)) {
+    return { indexed: 0, total: 0, pending: 0, dims: 0 };
+  }
+  const cached = await readCache(app2, settings);
+  const memos = currentMemos();
+  if (pruneEntries(cached, memos)) {
+    void persistCache(app2);
+  }
+  return {
+    indexed: Object.keys(cached.entries).length,
+    total: memos.length,
+    pending: pendingMemos(cached, memos).length,
+    dims: cached.dims
+  };
+}
 var storage;
 ((storage2) => {
   function get(keys) {
@@ -4383,12 +5520,15 @@ async function playSendSound(settings, options) {
     return false;
   }
 }
+var aiTags = "";
 const TIME_FORMAT_OPTIONS = [
   { value: "HH:mm", label: "HH:mm" },
   { value: "HH:mm:ss", label: "HH:mm:ss" }
 ];
 const DONATE_AFDIAN_URL = "";
 const DONATE_KOFI_URL = "https://ko-fi.com/lynx3x";
+const DEFAULT_AI_CHAT_SYSTEM_PROMPT = 'You assign tags to short notes in an Obsidian memo app.\nReturn ONLY one JSON object with exactly two arrays: {"existing": ["tag"], "new": ["tag"]}.\nexisting = accurate tags from ALLOWED TAGS (up to 5).\nnew = optional new tag candidates, only when the tag scope allows them (up to 5).\nNew tags follow the same naming conventions as the existing tags, with no leading # and no spaces.\nFollow the user rules. Do not add other keys. Do not explain.';
+const LEGACY_AI_CHAT_SYSTEM_PROMPT = 'You assign tags to short notes in an Obsidian memo app. Return ONLY one JSON object with exactly two arrays: {"existing": ["tag"], "new": ["tag"]}. existing = accurate tags from ALLOWED TAGS (up to 5). new = up to 5 more specific tags that are NOT in ALLOWED TAGS. Propose new tags whenever they add specificity (for example, an existing broad tag \u9886\u57DF/\u7F16\u7A0B plus a new \u9886\u57DF/\u7F16\u7A0B/Rust). Do not force a loosely related existing tag; prefer a precise new tag. New tags follow the same hierarchical naming style, contain no spaces and no # prefix. Follow the user rules. Do not add other keys. Do not explain.';
 const DEFAULT_SETTINGS = {
   MemoHeading: "## Memo",
   ShareFooterStart: "{MemosNum} Memos {UsedDay} Day",
@@ -4421,7 +5561,15 @@ const DEFAULT_SETTINGS = {
   DefaultDarkBackgroundImage: "",
   ShowLeftSideBar: false,
   TimeFormat: "HH:mm",
-  ContentFontSize: "16"
+  ContentFontSize: "16",
+  AiTagEnabled: false,
+  AiBaseUrl: "http://127.0.0.1:11434/v1",
+  AiEmbeddingModel: "qwen3-embedding:0.6b",
+  AiUseCopilotIndex: false,
+  AiChatModel: "qwen3.5:9b",
+  AiTagAllowNewTags: true,
+  AiChatSystemPrompt: DEFAULT_AI_CHAT_SYSTEM_PROMPT,
+  AiTagRules: ""
 };
 function applyContentFontSize(settings) {
   const els = document.querySelectorAll(`div[data-type='${MEMOS_VIEW_TYPE}']`);
@@ -4437,7 +5585,39 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
   constructor(app2, plugin) {
     super(app2, plugin);
     this.applyDebounceTimer = 0;
+    this.aiStatusTimer = 0;
+    this.aiStatusSetting = null;
+    this.aiStatusGen = -1;
+    this.aiStatusError = "";
     this.plugin = plugin;
+  }
+  hide() {
+    window.clearInterval(this.aiStatusTimer);
+    this.aiStatusTimer = 0;
+    this.aiStatusSetting = null;
+    super.hide();
+  }
+  describeCopilotInfo(info) {
+    if (info.modelMismatch) {
+      return tf$1("Copilot index model mismatch (index: {model}, current: {current})", {
+        model: info.model || "?",
+        current: this.plugin.settings.AiEmbeddingModel
+      });
+    }
+    if (info.error) {
+      return t$1("Copilot index unavailable: ") + info.error;
+    }
+    if (!info.available) {
+      return t$1("Copilot index not found");
+    }
+    if (!info.synced) {
+      return t$1("Not imported yet");
+    }
+    return tf$1("{notes} tagged notes \xB7 {chunks} chunks \xB7 built {date}", {
+      notes: info.notes,
+      chunks: info.chunks,
+      date: info.builtAt > 0 ? new Date(info.builtAt).toLocaleDateString() : "-"
+    });
   }
   applySettingsUpdate() {
     window.clearTimeout(this.applyDebounceTimer);
@@ -4451,6 +5631,9 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
     await this.plugin.loadSettings();
     const { containerEl } = this;
     this.containerEl.empty();
+    window.clearInterval(this.aiStatusTimer);
+    this.aiStatusTimer = 0;
+    this.aiStatusSetting = null;
     new require$$0.Setting(containerEl).setName(t$1("Memo")).setHeading();
     new require$$0.Setting(containerEl).setName(t$1("Memo heading")).setDesc(
       t$1(
@@ -4537,6 +5720,223 @@ class MemosSettingTab extends require$$0.PluginSettingTab {
         this.applySettingsUpdate();
       })
     );
+    new require$$0.Setting(containerEl).setName(t$1("AI tag suggestions")).setHeading();
+    new require$$0.Setting(containerEl).setName(t$1("Enable AI tag suggestions")).setDesc(
+      t$1(
+        "Suggest existing tags as you type, using a local embedding model. Everything stays on your machine."
+      )
+    ).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.AiTagEnabled).onChange(async (value) => {
+        this.plugin.settings.AiTagEnabled = value;
+        await this.plugin.saveSettings();
+        void this.display();
+      })
+    );
+    if (this.plugin.settings.AiTagEnabled) {
+      new require$$0.Setting(containerEl).setName(t$1("AI service address")).setDesc(
+        t$1(
+          "OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 \xB7 LM Studio: http://127.0.0.1:1234/v1"
+        )
+      ).addText(
+        (text) => text.setPlaceholder(DEFAULT_SETTINGS.AiBaseUrl).setValue(this.plugin.settings.AiBaseUrl).onChange((value) => {
+          this.plugin.settings.AiBaseUrl = value.trim();
+          this.applySettingsUpdate();
+        })
+      );
+      new require$$0.Setting(containerEl).setName(t$1("Embedding model")).setDesc(
+        t$1(
+          'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.'
+        )
+      ).addText(
+        (text) => text.setPlaceholder(DEFAULT_SETTINGS.AiEmbeddingModel).setValue(this.plugin.settings.AiEmbeddingModel).onChange((value) => {
+          this.plugin.settings.AiEmbeddingModel = value.trim();
+          this.applySettingsUpdate();
+        })
+      ).addButton(
+        (button) => button.setButtonText(t$1("Test connection")).onClick(async () => {
+          var _a, _b, _c;
+          const result = await testAiConnection(this.plugin.settings);
+          if (result.ok) {
+            new require$$0.Notice(
+              tf$1("Connected: {dims} dimensions in {ms} ms", {
+                dims: (_a = result.dims) != null ? _a : 0,
+                ms: (_b = result.ms) != null ? _b : 0
+              })
+            );
+          } else {
+            new require$$0.Notice(t$1("Connection failed: ") + ((_c = result.error) != null ? _c : ""), 8e3);
+          }
+        })
+      ).addButton(
+        (button) => button.setButtonText(t$1("Rebuild index")).onClick(async () => {
+          new require$$0.Notice(t$1("Reading memos\u2026"));
+          const result = await rebuildAiIndex(this.app, this.plugin.settings);
+          if (result.error) {
+            new require$$0.Notice(t$1("Connection failed: ") + result.error, 8e3);
+            return;
+          }
+          new require$$0.Notice(tf$1("Rebuilding index for {n} memos\u2026", { n: result.total }));
+        })
+      );
+      const statusSetting = new require$$0.Setting(containerEl).setName(t$1("Tag index")).setDesc(t$1("Loading\u2026"));
+      this.aiStatusSetting = statusSetting;
+      const showSummary = async () => {
+        const summary = await getAiIndexSummary(this.app, this.plugin.settings);
+        if (this.aiStatusSetting !== statusSetting) {
+          return;
+        }
+        const state = getAiBuildState();
+        if (state.building) {
+          statusSetting.setDesc(
+            tf$1("Indexing: {done}/{total}", { done: state.done, total: state.total })
+          );
+        } else if (state.error) {
+          statusSetting.setDesc(t$1("Index build failed: ") + state.error);
+        } else {
+          statusSetting.setDesc(
+            tf$1("{indexed} of {total} memos indexed", {
+              indexed: summary.indexed,
+              total: summary.total
+            })
+          );
+        }
+        this.aiStatusGen = state.generation;
+        this.aiStatusError = state.error;
+      };
+      void showSummary();
+      this.aiStatusTimer = window.setInterval(() => {
+        const state = getAiBuildState();
+        const current = this.aiStatusSetting;
+        if (current === null) {
+          return;
+        }
+        if (state.building) {
+          current.setDesc(
+            tf$1("Indexing: {done}/{total}", { done: state.done, total: state.total })
+          );
+          return;
+        }
+        if (state.error && state.error !== this.aiStatusError) {
+          this.aiStatusError = state.error;
+          current.setDesc(t$1("Index build failed: ") + state.error);
+          return;
+        }
+        if (state.generation !== this.aiStatusGen) {
+          this.aiStatusGen = state.generation;
+          this.aiStatusError = state.error;
+          void getAiIndexSummary(this.app, this.plugin.settings).then((summary) => {
+            if (this.aiStatusSetting !== current || getAiBuildState().building) {
+              return;
+            }
+            current.setDesc(
+              tf$1("{indexed} of {total} memos indexed", {
+                indexed: summary.indexed,
+                total: summary.total
+              })
+            );
+          });
+        }
+      }, 1e3);
+      new require$$0.Setting(containerEl).setName(t$1("Use Copilot notes index (experimental)")).setDesc(
+        t$1(
+          "Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine."
+        )
+      ).addToggle(
+        (toggle) => toggle.setValue(this.plugin.settings.AiUseCopilotIndex).onChange(async (value) => {
+          this.plugin.settings.AiUseCopilotIndex = value;
+          await this.plugin.saveSettings();
+          if (value) {
+            new require$$0.Notice(t$1("Importing Copilot index\u2026"));
+            const result = await syncCopilotIndex(this.app, this.plugin.settings);
+            if (result.error) {
+              new require$$0.Notice(t$1("Copilot index unavailable: ") + result.error, 8e3);
+            } else {
+              new require$$0.Notice(
+                tf$1("Copilot index ready: {notes} tagged notes, {chunks} chunks", {
+                  notes: result.info.notes,
+                  chunks: result.info.chunks
+                }),
+                6e3
+              );
+            }
+          }
+          void this.display();
+        })
+      ).addButton(
+        (button) => button.setButtonText(t$1("Sync Copilot index")).onClick(async () => {
+          new require$$0.Notice(t$1("Importing Copilot index\u2026"));
+          const result = await syncCopilotIndex(this.app, this.plugin.settings, { force: true });
+          if (result.error) {
+            new require$$0.Notice(t$1("Copilot index unavailable: ") + result.error, 8e3);
+          } else {
+            let message = tf$1("Copilot index ready: {notes} tagged notes, {chunks} chunks", {
+              notes: result.info.notes,
+              chunks: result.info.chunks
+            });
+            if (result.staleSkipped > 0 || result.missingSkipped > 0) {
+              message += " \xB7 " + tf$1("Skipped {stale} stale / {missing} missing", {
+                stale: result.staleSkipped,
+                missing: result.missingSkipped
+              });
+            }
+            new require$$0.Notice(message, 6e3);
+          }
+          void this.display();
+        })
+      );
+      const copilotStatus = new require$$0.Setting(containerEl).setName(t$1("Copilot index")).setDesc(t$1("Loading\u2026"));
+      void getCopilotIndexInfo(this.app, this.plugin.settings).then((info) => {
+        copilotStatus.setDesc(this.describeCopilotInfo(info));
+      });
+      new require$$0.Setting(containerEl).setName(t$1("Chat model for tag rules")).setDesc(
+        t$1(
+          "Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable."
+        )
+      ).addText(
+        (text) => text.setPlaceholder("qwen3.5:9b").setValue(this.plugin.settings.AiChatModel).onChange((value) => {
+          this.plugin.settings.AiChatModel = value.trim();
+          this.applySettingsUpdate();
+        })
+      );
+      new require$$0.Setting(containerEl).setName(t$1("Allow new tag candidates")).setDesc(
+        t$1(
+          "When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked."
+        )
+      ).addToggle(
+        (toggle) => toggle.setValue(this.plugin.settings.AiTagAllowNewTags).onChange((value) => {
+          this.plugin.settings.AiTagAllowNewTags = value;
+          this.applySettingsUpdate();
+        })
+      );
+      new require$$0.Setting(containerEl).setName(t$1("Chat system prompt")).setDesc(
+        t$1(
+          'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.'
+        )
+      ).setClass("rememo-ai-prompt-setting").addTextArea((area) => {
+        area.setValue(this.plugin.settings.AiChatSystemPrompt).onChange((value) => {
+          this.plugin.settings.AiChatSystemPrompt = value;
+          this.applySettingsUpdate();
+        });
+        area.inputEl.rows = 10;
+      }).addExtraButton(
+        (button) => button.setIcon("rotate-ccw").setTooltip(t$1("Reset to default")).onClick(async () => {
+          this.plugin.settings.AiChatSystemPrompt = DEFAULT_SETTINGS.AiChatSystemPrompt;
+          await this.plugin.saveSettings();
+          void this.display();
+        })
+      );
+      new require$$0.Setting(containerEl).setName(t$1("Tag rules (natural language)")).setDesc(
+        t$1(
+          "The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid."
+        )
+      ).setClass("rememo-ai-prompt-setting").addTextArea((area) => {
+        area.setValue(this.plugin.settings.AiTagRules).onChange((value) => {
+          this.plugin.settings.AiTagRules = value;
+          this.applySettingsUpdate();
+        });
+        area.inputEl.rows = 6;
+      });
+    }
     new require$$0.Setting(containerEl).setName(t$1("List & Sidebar")).setHeading();
     new require$$0.Setting(containerEl).setName(t$1("Tag position")).setDesc(t$1("Show tags at the bottom of the card, or keep them where they appear in the text.")).addDropdown((d) => {
       d.addOption("bottom", t$1("Bottom"));
@@ -18380,6 +19780,15 @@ function SvgAt(props) {
     d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10h5v-2h-5c-4.34 0-8-3.66-8-8s3.66-8 8-8 8 3.66 8 8v1.43c0 .79-.58 1.43-1.3 1.43-.72 0-1.3-.64-1.3-1.43V12c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5c1.38 0 2.64-.56 3.54-1.47.65.89 1.77 1.47 2.96 1.47 1.97 0 3.5-1.6 3.5-3.57V12c0-5.52-4.48-10-10-10zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"
   }));
 }
+function SvgAutoAwesome(props) {
+  return /* @__PURE__ */ react.exports.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    ...props
+  }, /* @__PURE__ */ react.exports.createElement("path", {
+    d: "M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"
+  }));
+}
 var showEditorSvg = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgY2xhc3M9Imljb24iIHAtaWQ9IjYxOTQiIHQ9IjE2NDI1NjQ0NTIyMDgiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCI+PHBhdGggZmlsbD0iI0ZGRiIgZD0iTTUxMiAzMkMyNDggMzIgMzIgMjQ4IDMyIDUxMnMyMTYgNDgwIDQ4MCA0ODAgNDgwLTIxNiA0ODAtNDgwUzc3NiAzMiA1MTIgMzJ6IiBwLWlkPSI2MTk1Ii8+PHBhdGggZD0iTTUxMiAwQzIyOC44IDAgMCAyMjguOCAwIDUxMnMyMjguOCA1MTIgNTEyIDUxMiA1MTItMjI4LjggNTEyLTUxMlM3OTUuMiAwIDUxMiAweiBtMCA5OTJDMjQ4IDk5MiAzMiA3NzYgMzIgNTEyUzI0OCAzMiA1MTIgMzJzNDgwIDIxNiA0ODAgNDgwLTIxNiA0ODAtNDgwIDQ4MHoiIHAtaWQ9IjYxOTYiLz48cGF0aCBmaWxsPSIjOURFOEY3IiBkPSJNNTEyIDUxMm0tMzkyIDBhMzkyIDM5MiAwIDEgMCA3ODQgMCAzOTIgMzkyIDAgMSAwLTc4NCAwWiIgcC1pZD0iNjE5NyIvPjxwYXRoIGZpbGw9IiMxQTE3MTgiIGQ9Ik03ODQgNDk2SDUyOFYyNDBoLTMydjI1NkgyNDB2MzJoMjU2djI1NmgzMlY1MjhoMjU2eiIgcC1pZD0iNjE5OCIvPjwvc3ZnPg==";
 var fromEntries = function fromEntries2(entries) {
   return entries.reduce(function(acc, _ref) {
@@ -20217,14 +21626,286 @@ const RefMemoPicker = ({
     })]
   });
 };
+const REQUEST_TIMEOUT_MS = 12e4;
+const MAX_TAG_VOCAB = 200;
+const TEMPERATURE = 0.2;
+const MAX_OUTPUT_TOKENS = 300;
+const MAX_NEW_TAGS = 5;
+const TAG_NAME_RE = /^[\p{Letter}\p{Emoji_Presentation}\p{Number}/_-]+$/u;
+function toErrorMessage(error) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (typeof error === "string") {
+    return error;
+  }
+  return "Unknown error";
+}
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => {
+      reject(new Error(`Request timed out after ${Math.round(ms / 1e3)}s`));
+    }, ms);
+    promise.then(
+      (value) => {
+        window.clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        window.clearTimeout(timer);
+        reject(error instanceof Error ? error : new Error(toErrorMessage(error)));
+      }
+    );
+  });
+}
+function normalizeBase(baseUrl) {
+  return baseUrl.trim().replace(/\/+$/, "");
+}
+function nativeChatUrl(baseUrl) {
+  const base = normalizeBase(baseUrl);
+  const index = base.toLowerCase().indexOf("/v1");
+  if (index === -1) {
+    return null;
+  }
+  return `${base.slice(0, index)}/api/chat`;
+}
+function completionsUrl(baseUrl) {
+  const base = normalizeBase(baseUrl);
+  return /\/chat\/completions$/i.test(base) ? base : `${base}/chat/completions`;
+}
+function normalizeTagName(value) {
+  if (typeof value !== "string" && typeof value !== "number") {
+    return "";
+  }
+  return String(value).trim().replace(/^#+/, "").trim();
+}
+function collectTagCandidates(text) {
+  if (!text) {
+    return [];
+  }
+  const cleaned = text.replace(/```(?:json)?/gi, " ").trim();
+  const parseSlice = (slice) => {
+    try {
+      return JSON.parse(slice);
+    } catch {
+      return void 0;
+    }
+  };
+  let parsed;
+  const objectStart = cleaned.indexOf("{");
+  const objectEnd = cleaned.lastIndexOf("}");
+  if (objectStart !== -1 && objectEnd > objectStart) {
+    parsed = parseSlice(cleaned.slice(objectStart, objectEnd + 1));
+  }
+  if (parsed === void 0) {
+    const arrayStart = cleaned.indexOf("[");
+    const arrayEnd = cleaned.lastIndexOf("]");
+    if (arrayStart !== -1 && arrayEnd > arrayStart) {
+      parsed = parseSlice(cleaned.slice(arrayStart, arrayEnd + 1));
+    }
+  }
+  if (parsed === void 0) {
+    return [];
+  }
+  const out = [];
+  const visit = (value) => {
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        visit(item);
+      }
+      return;
+    }
+    if (typeof value === "string" || typeof value === "number") {
+      const tag = normalizeTagName(value);
+      if (tag) {
+        out.push(tag);
+      }
+    }
+  };
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    for (const value of Object.values(parsed)) {
+      visit(value);
+    }
+  } else {
+    visit(parsed);
+  }
+  return [...new Set(out)];
+}
+function isValidNewTag(tag) {
+  return tag.length > 0 && tag.length <= 40 && !tag.startsWith("/") && !tag.endsWith("/") && TAG_NAME_RE.test(tag);
+}
+async function requestNativeOllama(baseUrl, model, messages) {
+  var _a;
+  const url = nativeChatUrl(baseUrl);
+  if (!url) {
+    return null;
+  }
+  let response;
+  try {
+    response = await withTimeout(
+      require$$0.requestUrl({
+        url,
+        method: "POST",
+        contentType: "application/json",
+        body: JSON.stringify({
+          model,
+          messages,
+          stream: false,
+          think: false,
+          options: { temperature: TEMPERATURE, num_predict: MAX_OUTPUT_TOKENS }
+        }),
+        throw: false
+      }),
+      REQUEST_TIMEOUT_MS
+    );
+  } catch {
+    return null;
+  }
+  if (response.status < 200 || response.status >= 300) {
+    return null;
+  }
+  let payload;
+  try {
+    payload = response.json;
+  } catch {
+    return null;
+  }
+  const content = (_a = payload == null ? void 0 : payload.message) == null ? void 0 : _a.content;
+  return typeof content === "string" && content.trim() ? content : null;
+}
+async function requestOpenAiCompatChat(baseUrl, model, messages) {
+  var _a, _b, _c;
+  const response = await withTimeout(
+    require$$0.requestUrl({
+      url: completionsUrl(baseUrl),
+      method: "POST",
+      contentType: "application/json",
+      body: JSON.stringify({
+        model,
+        messages,
+        stream: false,
+        temperature: TEMPERATURE,
+        max_tokens: MAX_OUTPUT_TOKENS
+      }),
+      throw: false
+    }),
+    REQUEST_TIMEOUT_MS
+  );
+  if (response.status < 200 || response.status >= 300) {
+    const detail = response.text.slice(0, 300).replace(/\s+/g, " ").trim();
+    throw new Error(`HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
+  }
+  const payload = response.json;
+  const content = (_c = (_b = (_a = payload == null ? void 0 : payload.choices) == null ? void 0 : _a[0]) == null ? void 0 : _b.message) == null ? void 0 : _c.content;
+  if (typeof content !== "string") {
+    throw new Error("Chat response has no message content");
+  }
+  return content;
+}
+async function collectTagVocabulary(app2, settings) {
+  var _a, _b;
+  const counts = /* @__PURE__ */ new Map();
+  for (const memo2 of memoService.getState().memos) {
+    if (memo2.isDeleted) {
+      continue;
+    }
+    for (const tag of extractTagsFromText(memo2.content)) {
+      counts.set(tag, ((_a = counts.get(tag)) != null ? _a : 0) + 1);
+    }
+  }
+  if (settings.AiUseCopilotIndex) {
+    try {
+      for (const note of await loadCopilotEntries(app2, settings)) {
+        for (const tag of note.tags) {
+          counts.set(tag, ((_b = counts.get(tag)) != null ? _b : 0) + 1);
+        }
+      }
+    } catch {
+    }
+  }
+  return Array.from(counts.entries()).sort((left2, right2) => right2[1] - left2[1]).slice(0, MAX_TAG_VOCAB).map(([tag]) => tag);
+}
+async function suggestTagsWithRules(app2, settings, draft, options) {
+  var _a, _b, _c, _d, _e, _f, _g;
+  const model = (_b = (_a = settings.AiChatModel) == null ? void 0 : _a.trim()) != null ? _b : "";
+  if (!model) {
+    return { suggestions: [], newTags: [], error: "Chat model is not configured" };
+  }
+  if (!((_c = settings.AiBaseUrl) == null ? void 0 : _c.trim())) {
+    return { suggestions: [], newTags: [], error: "AI service address is required" };
+  }
+  const text = draft.trim().slice(0, 4e3);
+  if (!text) {
+    return { suggestions: [], newTags: [] };
+  }
+  const excluded = extractTagsFromText(text);
+  const vocabulary = await collectTagVocabulary(app2, settings);
+  if (vocabulary.length === 0) {
+    return { suggestions: [], newTags: [], error: "No existing tags are available" };
+  }
+  const rules2 = ((_d = settings.AiTagRules) == null ? void 0 : _d.trim()) || "(no extra rules)";
+  const baseSystemPrompt = (_f = (_e = settings.AiChatSystemPrompt) == null ? void 0 : _e.trim()) != null ? _f : "";
+  const scopeRule = settings.AiTagAllowNewTags ? 'Tag scope: ALLOWED TAGS may be broader than the memo topic. When the memo is about a specific subject that no allowed tag names directly, propose one or more more-specific new tags in "new" (up to 5). Do not force a loosely related allowed tag. Return existing and new tags together when both apply.' : 'Tag scope: use ONLY tags from ALLOWED TAGS. Return an empty "new" array.';
+  const systemPrompt = [baseSystemPrompt, scopeRule].filter((part) => part.length > 0).join("\n\n");
+  const messages = [];
+  if (systemPrompt) {
+    messages.push({ role: "system", content: systemPrompt });
+  }
+  messages.push({
+    role: "user",
+    content: `MEMO:
+${text}
+
+ALLOWED TAGS:
+${vocabulary.join(", ")}
+
+RULES:
+${rules2}`
+  });
+  try {
+    const nativeContent = await requestNativeOllama(settings.AiBaseUrl, model, messages);
+    const content = nativeContent != null ? nativeContent : await requestOpenAiCompatChat(settings.AiBaseUrl, model, messages);
+    const candidates = collectTagCandidates(content);
+    const allowed = new Set(vocabulary);
+    const allowedLower = new Set(vocabulary.map((tag) => tag.toLowerCase()));
+    const excludedLower = excluded;
+    const seen = /* @__PURE__ */ new Set();
+    const existing = [];
+    const newTags = [];
+    for (const tag of candidates) {
+      if (!tag || excludedLower.has(tag) || seen.has(tag) || !isValidNewTag(tag)) {
+        continue;
+      }
+      if (allowed.has(tag)) {
+        seen.add(tag);
+        existing.push({ tag, score: 1 });
+        continue;
+      }
+      if (allowedLower.has(tag.toLowerCase())) {
+        continue;
+      }
+      seen.add(tag);
+      newTags.push(tag);
+    }
+    return {
+      suggestions: existing.slice(0, (_g = options == null ? void 0 : options.limit) != null ? _g : 5),
+      newTags: settings.AiTagAllowNewTags ? newTags.slice(0, MAX_NEW_TAGS) : []
+    };
+  } catch (error) {
+    return { suggestions: [], newTags: [], error: toErrorMessage(error) };
+  }
+}
 let isList;
 let isEditor = false;
 let isEditorGo = false;
 const SQUASH_TOTAL_MS = 130;
 const SQUASH_LAUNCH_MS = 90;
 const SEND_SOUND_LEAD_MS = 30;
+const AI_SUGGEST_DEBOUNCE_MS = 1200;
+const AI_SUGGEST_RETRY_MS = 4e3;
+const AI_SUGGEST_MAX_RETRIES = 15;
 const MemoEditor = () => {
-  var _a, _b;
+  var _a, _b, _c;
   const {
     globalState
   } = react.exports.useContext(appContext);
@@ -20250,6 +21931,161 @@ const MemoEditor = () => {
   const sendingRef = react.exports.useRef(false);
   const skipNextFocusRef = react.exports.useRef(false);
   const prevGlobalStateRef = react.exports.useRef(globalState);
+  const settingsRef = react.exports.useRef(settings);
+  const appRef = react.exports.useRef(app2);
+  const globalStateRef = react.exports.useRef(globalState);
+  settingsRef.current = settings;
+  appRef.current = app2;
+  globalStateRef.current = globalState;
+  const aiTimerRef = react.exports.useRef(0);
+  const aiRetryRef = react.exports.useRef(0);
+  const aiRetryCountRef = react.exports.useRef(0);
+  const aiSeqRef = react.exports.useRef(0);
+  const aiDraftRef = react.exports.useRef("");
+  const runAiSuggestRef = react.exports.useRef(() => void 0);
+  const [aiSuggestions, setAiSuggestions] = dist([]);
+  const [aiChatTags, setAiChatTags] = dist([]);
+  const [aiNewTags, setAiNewTags] = dist([]);
+  const [aiPhase, setAiPhase] = dist("");
+  const [aiIndexInfo, setAiIndexInfo] = dist({
+    indexed: 0,
+    total: 0
+  });
+  const [aiError, setAiError] = dist("");
+  const runAiSuggest = react.exports.useCallback(async (seq) => {
+    var _a2, _b2;
+    const draft = aiDraftRef.current;
+    const settingsNow = settingsRef.current;
+    const appNow = appRef.current;
+    if (seq !== aiSeqRef.current || !draft.trim() || !(settingsNow == null ? void 0 : settingsNow.AiTagEnabled) || !appNow) {
+      return;
+    }
+    setAiPhase("loading");
+    const result = await suggestAiTags(appNow, settingsNow, draft, {
+      excludeMemoId: ((_a2 = globalStateRef.current) == null ? void 0 : _a2.editMemoId) || void 0
+    });
+    if (seq !== aiSeqRef.current) {
+      return;
+    }
+    setAiSuggestions(result.suggestions);
+    setAiIndexInfo({
+      indexed: result.indexed,
+      total: result.total
+    });
+    setAiError((_b2 = result.error) != null ? _b2 : "");
+    if (result.error) {
+      setAiPhase("error");
+      return;
+    }
+    if (result.indexing) {
+      setAiPhase("indexing");
+      if (aiRetryCountRef.current < AI_SUGGEST_MAX_RETRIES) {
+        aiRetryCountRef.current += 1;
+        aiRetryRef.current = window.setTimeout(() => {
+          if (seq === aiSeqRef.current) {
+            runAiSuggestRef.current(seq);
+          }
+        }, AI_SUGGEST_RETRY_MS);
+      }
+      return;
+    }
+    setAiPhase(result.cold && result.suggestions.length === 0 ? "cold" : "");
+  }, []);
+  runAiSuggestRef.current = (seq) => {
+    void runAiSuggest(seq);
+  };
+  const scheduleAiSuggest = react.exports.useCallback((content) => {
+    var _a2;
+    aiDraftRef.current = content;
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    aiRetryCountRef.current = 0;
+    setAiChatTags([]);
+    setAiNewTags([]);
+    const seq = ++aiSeqRef.current;
+    if (!((_a2 = settingsRef.current) == null ? void 0 : _a2.AiTagEnabled) || !content.trim()) {
+      setAiSuggestions([]);
+      setAiPhase("");
+      return;
+    }
+    aiTimerRef.current = window.setTimeout(() => {
+      runAiSuggestRef.current(seq);
+    }, AI_SUGGEST_DEBOUNCE_MS);
+  }, []);
+  react.exports.useEffect(() => {
+    if (settings.AiTagEnabled) {
+      return;
+    }
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    aiSeqRef.current += 1;
+    setAiSuggestions([]);
+    setAiChatTags([]);
+    setAiNewTags([]);
+    setAiPhase("");
+  }, [settings.AiTagEnabled]);
+  react.exports.useEffect(() => () => {
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    aiSeqRef.current += 1;
+  }, []);
+  react.exports.useEffect(() => {
+    var _a2, _b2;
+    if (!settings.AiTagEnabled) {
+      return;
+    }
+    const content = (_b2 = (_a2 = editorRef.current) == null ? void 0 : _a2.getContent()) != null ? _b2 : getEditorContentCache();
+    if (content.trim()) {
+      scheduleAiSuggest(content);
+    }
+  }, [settings.AiTagEnabled, scheduleAiSuggest]);
+  const handleAiTagClick = react.exports.useCallback((tag) => {
+    var _a2;
+    (_a2 = editorRef.current) == null ? void 0 : _a2.insertText(` #${tag} `);
+  }, []);
+  const handleAiNewTagClick = react.exports.useCallback((tag) => {
+    var _a2;
+    (_a2 = editorRef.current) == null ? void 0 : _a2.insertText(` #${tag} `);
+    setAiNewTags((previous) => previous.filter((item) => item !== tag));
+  }, []);
+  const handleAiRulesClick = react.exports.useCallback(async () => {
+    var _a2, _b2, _c2, _d;
+    const settingsNow = settingsRef.current;
+    const appNow = appRef.current;
+    const content = (_b2 = (_a2 = editorRef.current) == null ? void 0 : _a2.getContent()) != null ? _b2 : "";
+    if (!(settingsNow == null ? void 0 : settingsNow.AiTagEnabled) || !content.trim() || !appNow) {
+      return;
+    }
+    if (!((_c2 = settingsNow.AiChatModel) == null ? void 0 : _c2.trim())) {
+      new require$$0.Notice(t$1("Configure a chat model in settings first"));
+      return;
+    }
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    const seq = ++aiSeqRef.current;
+    aiDraftRef.current = content;
+    setAiError("");
+    setAiPhase("chat");
+    const result = await suggestTagsWithRules(appNow, settingsNow, content, {
+      limit: 5
+    });
+    if (seq !== aiSeqRef.current) {
+      return;
+    }
+    setAiError((_d = result.error) != null ? _d : "");
+    if (result.error) {
+      setAiPhase("error");
+      return;
+    }
+    if (result.suggestions.length === 0 && result.newTags.length === 0) {
+      setAiPhase("");
+      new require$$0.Notice(t$1("The local model returned no usable tags"));
+      return;
+    }
+    setAiChatTags(result.suggestions.map((suggestion) => suggestion.tag));
+    setAiNewTags(result.newTags);
+    setAiPhase("");
+  }, []);
   const [targetDate, setTargetDate, targetDateRef] = dist(null);
   const [isWriteDateOpen, setIsWriteDateOpen] = dist(false);
   const [calAnchor, setCalAnchor] = dist(null);
@@ -20401,12 +22237,12 @@ const MemoEditor = () => {
     }
   }, []);
   react.exports.useEffect(() => {
-    var _a2, _b2, _c;
+    var _a2, _b2, _c2;
     if (globalState.editMemoId && globalState.editMemoId !== prevGlobalStateRef.current.editMemoId) {
       const editMemo = memoService.getMemoById(globalState.editMemoId);
       if (editMemo) {
         (_b2 = editorRef.current) == null ? void 0 : _b2.setContent((_a2 = editMemo.content) != null ? _a2 : "");
-        (_c = editorRef.current) == null ? void 0 : _c.focus();
+        (_c2 = editorRef.current) == null ? void 0 : _c2.focus();
         const taskCard = editMemo.memoType.startsWith("TASK");
         if (isList !== taskCard) {
           isList = taskCard;
@@ -20585,12 +22421,12 @@ ${content.trimStart()}`.trimEnd();
     }
   }, []);
   const handleCancelBtnClick = react.exports.useCallback(() => {
-    var _a2, _b2, _c;
+    var _a2, _b2, _c2;
     globalStateService.setEditMemoId("");
     skipNextFocusRef.current = true;
     (_a2 = editorRef.current) == null ? void 0 : _a2.setContent("");
     setEditorContentCache("");
-    (_c = (_b2 = editorRef.current) == null ? void 0 : _b2.contentEl) == null ? void 0 : _c.blur();
+    (_c2 = (_b2 = editorRef.current) == null ? void 0 : _b2.contentEl) == null ? void 0 : _c2.blur();
   }, []);
   const handleContentChange = react.exports.useCallback((content) => {
     const plainText = new DOMParser().parseFromString(content, "text/html").body.textContent;
@@ -20598,6 +22434,7 @@ ${content.trimStart()}`.trimEnd();
       content = "";
     }
     setEditorContentCache(content);
+    scheduleAiSuggest(content);
     if (!editorRef.current) {
       return;
     }
@@ -20609,7 +22446,7 @@ ${content.trimStart()}`.trimEnd();
       }
       (_a2 = editorRef.current) == null ? void 0 : _a2.focus();
     });
-  }, []);
+  }, [scheduleAiSuggest]);
   const handleChangeStatus = () => {
     if (!editorRef.current) {
       return;
@@ -20697,6 +22534,13 @@ ${content.trimStart()}`.trimEnd();
         }), /* @__PURE__ */ jsx(SvgTag, {
           className: "action-btn add-tag",
           onClick: handleTagTextBtnClick
+        }), settings.AiTagEnabled && ((_b = settings.AiChatModel) == null ? void 0 : _b.trim()) && /* @__PURE__ */ jsx(SvgAutoAwesome, {
+          className: "action-btn ai-rules-btn",
+          title: t$1("Suggest tags with local AI"),
+          onClick: (e) => {
+            e.stopPropagation();
+            void handleAiRulesClick();
+          }
         }), /* @__PURE__ */ jsx("span", {
           ref: setRefPickAnchor,
           className: `memo-ref-pick-anchor ${isRefPickerOpen ? "active" : ""}`,
@@ -20728,6 +22572,60 @@ ${content.trimStart()}`.trimEnd();
           children: /* @__PURE__ */ jsx(SvgCheckboxActive, {})
         })]
       })
+    }), settings.AiTagEnabled && (aiSuggestions.length > 0 || aiChatTags.length > 0 || aiNewTags.length > 0 || aiPhase !== "") && /* @__PURE__ */ jsxs("div", {
+      className: "ai-tag-suggest",
+      children: [/* @__PURE__ */ jsx("span", {
+        className: "ai-tag-suggest-label",
+        title: t$1("AI tag suggestions"),
+        children: /* @__PURE__ */ jsx(SvgAutoAwesome, {
+          className: "ai-tag-suggest-icon"
+        })
+      }), aiSuggestions.map((suggestion) => /* @__PURE__ */ jsxs("button", {
+        type: "button",
+        className: "ai-tag-chip",
+        title: `#${suggestion.tag}`,
+        onClick: () => handleAiTagClick(suggestion.tag),
+        children: ["#", suggestion.tag]
+      }, suggestion.tag)), aiChatTags.length > 0 && /* @__PURE__ */ jsxs(Fragment, {
+        children: [/* @__PURE__ */ jsx("span", {
+          className: "ai-tag-divider",
+          children: t$1("Rules")
+        }), aiChatTags.map((tag) => /* @__PURE__ */ jsxs("button", {
+          type: "button",
+          className: "ai-tag-chip",
+          title: `#${tag}`,
+          onClick: () => handleAiTagClick(tag),
+          children: ["#", tag]
+        }, `rule-${tag}`))]
+      }), aiNewTags.length > 0 && /* @__PURE__ */ jsxs(Fragment, {
+        children: [/* @__PURE__ */ jsx("span", {
+          className: "ai-tag-divider",
+          title: t$1("New tag candidates"),
+          children: t$1("New")
+        }), aiNewTags.map((tag) => /* @__PURE__ */ jsxs("button", {
+          type: "button",
+          className: "ai-tag-chip ai-tag-chip-new",
+          title: t$1("New tag, not used in your vault yet"),
+          onClick: () => handleAiNewTagClick(tag),
+          children: ["+", tag]
+        }, `new-${tag}`))]
+      }), aiPhase === "loading" && aiSuggestions.length === 0 && /* @__PURE__ */ jsx("span", {
+        className: "ai-tag-hint",
+        children: t$1("Looking for tags\u2026")
+      }), aiPhase === "chat" && /* @__PURE__ */ jsx("span", {
+        className: "ai-tag-hint",
+        children: t$1("Asking the local model\u2026")
+      }), aiPhase === "indexing" && /* @__PURE__ */ jsxs("span", {
+        className: "ai-tag-hint",
+        children: [aiSuggestions.length > 0 ? t$1("Indexing") : t$1("Building tag index"), " ", aiIndexInfo.indexed, "/", aiIndexInfo.total]
+      }), aiPhase === "cold" && /* @__PURE__ */ jsx("span", {
+        className: "ai-tag-hint",
+        children: t$1("Not enough tagged memos yet")
+      }), aiPhase === "error" && /* @__PURE__ */ jsx("span", {
+        className: "ai-tag-hint",
+        title: aiError,
+        children: t$1("AI tag suggestions unavailable")
+      })]
     }), markMemos.length > 0 && /* @__PURE__ */ jsxs("div", {
       className: "memo-ref-target",
       children: [/* @__PURE__ */ jsx(SvgReply, {
@@ -20772,7 +22670,7 @@ ${content.trimStart()}`.trimEnd();
       })]
     }), isRefPickerOpen && /* @__PURE__ */ jsx(RefMemoPicker, {
       anchorEl: refPickAnchor,
-      selectedIds: (_b = globalState.markMemoIds) != null ? _b : [],
+      selectedIds: (_c = globalState.markMemoIds) != null ? _c : [],
       onPick: (m2) => {
         globalStateService.setMarkMemoId(m2.id);
       },
@@ -23294,6 +25192,9 @@ class MemosPlugin extends require$$0.Plugin {
       if (loaded[key] !== void 0) {
         this.settings[key] = loaded[key];
       }
+    }
+    if (this.settings.AiChatSystemPrompt === LEGACY_AI_CHAT_SYSTEM_PROMPT) {
+      this.settings.AiChatSystemPrompt = DEFAULT_SETTINGS.AiChatSystemPrompt;
     }
     if (!loaded.MemoHeading && typeof loaded.InsertAfter === "string" && loaded.InsertAfter.trim() !== "") {
       this.settings.MemoHeading = loaded.InsertAfter;

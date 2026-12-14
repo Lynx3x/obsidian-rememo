@@ -1,9 +1,17 @@
-import { App, DropdownComponent, PluginSettingTab, Setting } from 'obsidian';
+import { App, DropdownComponent, Notice, PluginSettingTab, Setting } from 'obsidian';
 import type MemosPlugin from './index';
 import { MEMOS_VIEW_TYPE } from './constants';
 import memoService from './services/memoService';
 import locationService from './services/locationService';
-import { t } from './translations/helper';
+import { t, tf } from './translations/helper';
+import {
+  getAiBuildState,
+  getAiIndexSummary,
+  rebuildAiIndex,
+  testAiConnection,
+} from './services/aiTagService';
+import { getCopilotIndexInfo, syncCopilotIndex } from './services/aiCopilotIndex';
+import type { CopilotIndexInfo } from './services/aiCopilotIndex';
 
 /** 时间显示格式选项：值是 moment 格式串、不是自然语言文案（sentence-case 规则会误判，故集中成表） */
 const TIME_FORMAT_OPTIONS: { value: 'HH:mm' | 'HH:mm:ss'; label: string }[] = [
@@ -11,10 +19,25 @@ const TIME_FORMAT_OPTIONS: { value: 'HH:mm' | 'HH:mm:ss'; label: string }[] = [
   { value: 'HH:mm:ss', label: 'HH:mm:ss' },
 ];
 import { playSendSound, attachAudioPathSuggest } from './helpers/sendSound';
+import './less/ai-tags.less';
 
 /** 捐赠链接（2026-09-11 上架准备）：拿到自己的链接后填这里（空串 = 该渠道不显示；两个都空则「捐赠」行隐藏） */
 const DONATE_AFDIAN_URL = '';
 const DONATE_KOFI_URL = 'https://ko-fi.com/lynx3x';
+
+/** Chat 规则建议的默认系统指令：只作为设置页默认值/「恢复默认」使用，实际请求读 setting。
+ *  只写通用输出格式，不写与具体用法/语言相关的示例。 */
+const DEFAULT_AI_CHAT_SYSTEM_PROMPT =
+  'You assign tags to short notes in an Obsidian memo app.\n' +
+  'Return ONLY one JSON object with exactly two arrays: {"existing": ["tag"], "new": ["tag"]}.\n' +
+  'existing = accurate tags from ALLOWED TAGS (up to 5).\n' +
+  'new = optional new tag candidates, only when the tag scope allows them (up to 5).\n' +
+  'New tags follow the same naming conventions as the existing tags, with no leading # and no spaces.\n' +
+  'Follow the user rules. Do not add other keys. Do not explain.';
+
+/** 2026-12-13: 旧默认带中文示例，用户没改过时自动迁移到通用默认 */
+export const LEGACY_AI_CHAT_SYSTEM_PROMPT =
+  'You assign tags to short notes in an Obsidian memo app. Return ONLY one JSON object with exactly two arrays: {"existing": ["tag"], "new": ["tag"]}. existing = accurate tags from ALLOWED TAGS (up to 5). new = up to 5 more specific tags that are NOT in ALLOWED TAGS. Propose new tags whenever they add specificity (for example, an existing broad tag 领域/编程 plus a new 领域/编程/Rust). Do not force a loosely related existing tag; prefer a precise new tag. New tags follow the same hierarchical naming style, contain no spaces and no # prefix. Follow the user rules. Do not add other keys. Do not explain.';
 
 export interface MemosSettings {
   /** Memo 区标题（2026-09-10 合并旧「插入标题/解析标题」两键）：默认 '## Memo'；写入其下、只读其下；缺失时写入端自动创建 */
@@ -69,6 +92,22 @@ export interface MemosSettings {
   TimeFormat: 'HH:mm:ss' | 'HH:mm';
   /** Rememo 内正文/编辑器字号（2026-09-13）：'' = 跟随 Obsidian 正文字号（默认）；'15'|'16'|'17'|'18'|'20' = 该 px 值。只影响 Rememo 界面，不动全局笔记 */
   ContentFontSize: string;
+  /** AI 标签建议（2026-12-12）：输入停顿后，用本地 embedding 找相似旧 memo，复用它们已有的 #标签 */
+  AiTagEnabled: boolean;
+  /** OpenAI 兼容服务地址（Ollama 默认 http://127.0.0.1:11434/v1；LM Studio 默认 :1234/v1） */
+  AiBaseUrl: string;
+  /** embedding 模型名（Ollama 需先 ollama pull，如 qwen3-embedding:0.6b） */
+  AiEmbeddingModel: string;
+  /** 可选：读取 Copilot 插件已构建的笔记语义索引（实验性；索引模型必须与上面一致） */
+  AiUseCopilotIndex: boolean;
+  /** Chat 规则建议用的本地模型（Ollama OpenAI 兼容口；空 = 手动按钮提示未配置） */
+  AiChatModel: string;
+  /** 是否允许 chat 提出库内没有的新标签候选（false = 只建议已有标签） */
+  AiTagAllowNewTags: boolean;
+  /** Chat 规则建议的系统指令（完整可编辑；空 = 不发送 system 消息；标签范围规则由设置追加） */
+  AiChatSystemPrompt: string;
+  /** Chat 规则建议的自然语言标签规则（作为用户消息的 RULES 段） */
+  AiTagRules: string;
 }
 
 export const DEFAULT_SETTINGS: MemosSettings = {
@@ -106,6 +145,14 @@ export const DEFAULT_SETTINGS: MemosSettings = {
   // 默认 16px：大字号库（19px）下跟随全局会让卡片一行仅 ≈31 字、界面件显小（2026-09-13 owner 报）；
   // 想要跟全局同步在设置里选「跟随 Obsidian」
   ContentFontSize: '16',
+  AiTagEnabled: false,
+  AiBaseUrl: 'http://127.0.0.1:11434/v1',
+  AiEmbeddingModel: 'qwen3-embedding:0.6b',
+  AiUseCopilotIndex: false,
+  AiChatModel: 'qwen3.5:9b',
+  AiTagAllowNewTags: true,
+  AiChatSystemPrompt: DEFAULT_AI_CHAT_SYSTEM_PROMPT,
+  AiTagRules: '',
 };
 
 /** Rememo 内字号自定义（setting.ts ContentFontSize）：'' = 跟随 Obsidian 正文字号。
@@ -125,10 +172,45 @@ export function applyContentFontSize(settings: MemosSettings): void {
 export class MemosSettingTab extends PluginSettingTab {
   plugin: MemosPlugin;
   private applyDebounceTimer: number = 0;
+  /** AI 索引状态行：设置页开着时轮询刷新（1s），关闭页面即停 */
+  private aiStatusTimer = 0;
+  private aiStatusSetting: Setting | null = null;
+  private aiStatusGen = -1;
+  private aiStatusError = '';
 
   constructor(app: App, plugin: MemosPlugin) {
     super(app, plugin);
     this.plugin = plugin;
+  }
+
+  hide(): void {
+    window.clearInterval(this.aiStatusTimer);
+    this.aiStatusTimer = 0;
+    this.aiStatusSetting = null;
+    super.hide();
+  }
+
+  private describeCopilotInfo(info: CopilotIndexInfo): string {
+    if (info.modelMismatch) {
+      return tf('Copilot index model mismatch (index: {model}, current: {current})', {
+        model: info.model || '?',
+        current: this.plugin.settings.AiEmbeddingModel,
+      });
+    }
+    if (info.error) {
+      return t('Copilot index unavailable: ') + info.error;
+    }
+    if (!info.available) {
+      return t('Copilot index not found');
+    }
+    if (!info.synced) {
+      return t('Not imported yet');
+    }
+    return tf('{notes} tagged notes · {chunks} chunks · built {date}', {
+      notes: info.notes,
+      chunks: info.chunks,
+      date: info.builtAt > 0 ? new Date(info.builtAt).toLocaleDateString() : '-',
+    });
   }
 
   applySettingsUpdate() {
@@ -145,6 +227,9 @@ export class MemosSettingTab extends PluginSettingTab {
 
     const { containerEl } = this;
     this.containerEl.empty();
+    window.clearInterval(this.aiStatusTimer);
+    this.aiStatusTimer = 0;
+    this.aiStatusSetting = null;
 
     // ===== 记录（写入 / 输入）=====
     new Setting(containerEl).setName(t('Memo')).setHeading();
@@ -282,6 +367,294 @@ export class MemosSettingTab extends PluginSettingTab {
           this.applySettingsUpdate();
         }),
       );
+
+    // ===== AI 标签建议（2026-12-12）=====
+    // 只接用户本机的 OpenAI 兼容 embedding 服务；标签只复用库内已有的，不生成新标签。
+    new Setting(containerEl).setName(t('AI tag suggestions')).setHeading();
+
+    new Setting(containerEl)
+      .setName(t('Enable AI tag suggestions'))
+      .setDesc(
+        t(
+          'Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.',
+        ),
+      )
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.AiTagEnabled).onChange(async (value) => {
+          this.plugin.settings.AiTagEnabled = value;
+          // 需要立即回显下面的服务/模型行：先落盘再重渲染（display 会 loadSettings 回读）
+          await this.plugin.saveSettings();
+          void this.display();
+        }),
+      );
+
+    if (this.plugin.settings.AiTagEnabled) {
+      new Setting(containerEl)
+        .setName(t('AI service address'))
+        .setDesc(
+          t(
+            'OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1',
+          ),
+        )
+        .addText((text) =>
+          text
+            .setPlaceholder(DEFAULT_SETTINGS.AiBaseUrl)
+            .setValue(this.plugin.settings.AiBaseUrl)
+            .onChange((value) => {
+              this.plugin.settings.AiBaseUrl = value.trim();
+              this.applySettingsUpdate();
+            }),
+        );
+
+      new Setting(containerEl)
+        .setName(t('Embedding model'))
+        .setDesc(
+          t(
+            'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.',
+          ),
+        )
+        .addText((text) =>
+          text
+            .setPlaceholder(DEFAULT_SETTINGS.AiEmbeddingModel)
+            .setValue(this.plugin.settings.AiEmbeddingModel)
+            .onChange((value) => {
+              this.plugin.settings.AiEmbeddingModel = value.trim();
+              this.applySettingsUpdate();
+            }),
+        )
+        .addButton((button) =>
+          button.setButtonText(t('Test connection')).onClick(async () => {
+            const result = await testAiConnection(this.plugin.settings);
+            if (result.ok) {
+              new Notice(
+                tf('Connected: {dims} dimensions in {ms} ms', {
+                  dims: result.dims ?? 0,
+                  ms: result.ms ?? 0,
+                }),
+              );
+            } else {
+              new Notice(t('Connection failed: ') + (result.error ?? ''), 8000);
+            }
+          }),
+        )
+        .addButton((button) =>
+          button.setButtonText(t('Rebuild index')).onClick(async () => {
+            new Notice(t('Reading memos…'));
+            const result = await rebuildAiIndex(this.app, this.plugin.settings);
+            if (result.error) {
+              new Notice(t('Connection failed: ') + result.error, 8000);
+              return;
+            }
+            new Notice(tf('Rebuilding index for {n} memos…', { n: result.total }));
+          }),
+        );
+
+      const statusSetting = new Setting(containerEl)
+        .setName(t('Tag index'))
+        .setDesc(t('Loading…'));
+      this.aiStatusSetting = statusSetting;
+
+      const showSummary = async () => {
+        const summary = await getAiIndexSummary(this.app, this.plugin.settings);
+        if (this.aiStatusSetting !== statusSetting) {
+          return;
+        }
+        const state = getAiBuildState();
+        if (state.building) {
+          statusSetting.setDesc(
+            tf('Indexing: {done}/{total}', { done: state.done, total: state.total }),
+          );
+        } else if (state.error) {
+          statusSetting.setDesc(t('Index build failed: ') + state.error);
+        } else {
+          statusSetting.setDesc(
+            tf('{indexed} of {total} memos indexed', {
+              indexed: summary.indexed,
+              total: summary.total,
+            }),
+          );
+        }
+        this.aiStatusGen = state.generation;
+        this.aiStatusError = state.error;
+      };
+      void showSummary();
+
+      // 构建在后台进行时 1s 刷新一次；完成代际变化后再回读一次统计（不在每次轮询解码整个缓存）
+      this.aiStatusTimer = window.setInterval(() => {
+        const state = getAiBuildState();
+        const current = this.aiStatusSetting;
+        // Setting 自带 then()（thenable），不能写成 if (!current)，否则会被 no-misused-promises 判为 Promise
+        if (current === null) {
+          return;
+        }
+        if (state.building) {
+          current.setDesc(
+            tf('Indexing: {done}/{total}', { done: state.done, total: state.total }),
+          );
+          return;
+        }
+        if (state.error && state.error !== this.aiStatusError) {
+          this.aiStatusError = state.error;
+          current.setDesc(t('Index build failed: ') + state.error);
+          return;
+        }
+        if (state.generation !== this.aiStatusGen) {
+          this.aiStatusGen = state.generation;
+          this.aiStatusError = state.error;
+          void getAiIndexSummary(this.app, this.plugin.settings).then((summary) => {
+            if (this.aiStatusSetting !== current || getAiBuildState().building) {
+              return;
+            }
+            current.setDesc(
+              tf('{indexed} of {total} memos indexed', {
+                indexed: summary.indexed,
+                total: summary.total,
+              }),
+            );
+          });
+        }
+      }, 1000);
+
+      // ===== Copilot 笔记索引（可选）=====
+      new Setting(containerEl)
+        .setName(t('Use Copilot notes index (experimental)'))
+        .setDesc(
+          t(
+            'Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.',
+          ),
+        )
+        .addToggle((toggle) =>
+          toggle.setValue(this.plugin.settings.AiUseCopilotIndex).onChange(async (value) => {
+            this.plugin.settings.AiUseCopilotIndex = value;
+            await this.plugin.saveSettings();
+            if (value) {
+              new Notice(t('Importing Copilot index…'));
+              const result = await syncCopilotIndex(this.app, this.plugin.settings);
+              if (result.error) {
+                new Notice(t('Copilot index unavailable: ') + result.error, 8000);
+              } else {
+                new Notice(
+                  tf('Copilot index ready: {notes} tagged notes, {chunks} chunks', {
+                    notes: result.info.notes,
+                    chunks: result.info.chunks,
+                  }),
+                  6000,
+                );
+              }
+            }
+            void this.display();
+          }),
+        )
+        .addButton((button) =>
+          button.setButtonText(t('Sync Copilot index')).onClick(async () => {
+            new Notice(t('Importing Copilot index…'));
+            const result = await syncCopilotIndex(this.app, this.plugin.settings, { force: true });
+            if (result.error) {
+              new Notice(t('Copilot index unavailable: ') + result.error, 8000);
+            } else {
+              let message = tf('Copilot index ready: {notes} tagged notes, {chunks} chunks', {
+                notes: result.info.notes,
+                chunks: result.info.chunks,
+              });
+              if (result.staleSkipped > 0 || result.missingSkipped > 0) {
+                message +=
+                  ' · ' +
+                  tf('Skipped {stale} stale / {missing} missing', {
+                    stale: result.staleSkipped,
+                    missing: result.missingSkipped,
+                  });
+              }
+              new Notice(message, 6000);
+            }
+            void this.display();
+          }),
+        );
+
+      const copilotStatus = new Setting(containerEl)
+        .setName(t('Copilot index'))
+        .setDesc(t('Loading…'));
+      void getCopilotIndexInfo(this.app, this.plugin.settings).then((info) => {
+        copilotStatus.setDesc(this.describeCopilotInfo(info));
+      });
+
+      // ===== Chat 自由规则 =====
+      new Setting(containerEl)
+        .setName(t('Chat model for tag rules'))
+        .setDesc(
+          t(
+            'Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.',
+          ),
+        )
+        .addText((text) =>
+          text
+            .setPlaceholder('qwen3.5:9b')
+            .setValue(this.plugin.settings.AiChatModel)
+            .onChange((value) => {
+              this.plugin.settings.AiChatModel = value.trim();
+              this.applySettingsUpdate();
+            }),
+        );
+
+      new Setting(containerEl)
+        .setName(t('Allow new tag candidates'))
+        .setDesc(
+          t(
+            'When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.',
+          ),
+        )
+        .addToggle((toggle) =>
+          toggle.setValue(this.plugin.settings.AiTagAllowNewTags).onChange((value) => {
+            this.plugin.settings.AiTagAllowNewTags = value;
+            this.applySettingsUpdate();
+          }),
+        );
+
+      new Setting(containerEl)
+        .setName(t('Chat system prompt'))
+        .setDesc(
+          t(
+            'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.',
+          ),
+        )
+        .setClass('rememo-ai-prompt-setting')
+        .addTextArea((area) => {
+          area
+            .setValue(this.plugin.settings.AiChatSystemPrompt)
+            .onChange((value) => {
+              this.plugin.settings.AiChatSystemPrompt = value;
+              this.applySettingsUpdate();
+            });
+          area.inputEl.rows = 10;
+        })
+        .addExtraButton((button) =>
+          button
+            .setIcon('rotate-ccw')
+            .setTooltip(t('Reset to default'))
+            .onClick(async () => {
+              this.plugin.settings.AiChatSystemPrompt = DEFAULT_SETTINGS.AiChatSystemPrompt;
+              await this.plugin.saveSettings();
+              void this.display();
+            }),
+        );
+
+      new Setting(containerEl)
+        .setName(t('Tag rules (natural language)'))
+        .setDesc(
+          t(
+            'The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.',
+          ),
+        )
+        .setClass('rememo-ai-prompt-setting')
+        .addTextArea((area) => {
+          area
+            .setValue(this.plugin.settings.AiTagRules)
+            .onChange((value) => {
+              this.plugin.settings.AiTagRules = value;
+              this.applySettingsUpdate();
+            });
+          area.inputEl.rows = 6;
+        });
+    }
 
     // ===== 列表与侧栏 =====
     new Setting(containerEl).setName(t('List & Sidebar')).setHeading();

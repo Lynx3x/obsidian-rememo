@@ -336,4 +336,19 @@ export default {
   'Your old memos are still here': 'Seus memos antigos continuam aqui',
   'This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost — run the data health check to convert them into card blocks.': 'Este cofre contém {n} linhas de memos no formato antigo do Memos, que o Rememo ainda não exibe. Nada foi perdido — rode a verificação de dados para convertê-las em blocos-cartão.',
   'Open data health check': 'Abrir verificação de dados',
+
+  // Sugestões de tags com IA (rótulos curtos; descrições longas recaem no inglês)
+  'AI tag suggestions': 'Sugestões de tags com IA',
+  'Enable AI tag suggestions': 'Ativar sugestões de tags com IA',
+  'Test connection': 'Testar conexão',
+  'Rebuild index': 'Reconstruir índice',
+  'Tag index': 'Índice de tags',
+  'Looking for tags…': 'Procurando tags…',
+  'Building tag index': 'Criando índice de tags',
+  'Indexing': 'Indexando',
+  'Not enough tagged memos yet': 'Ainda não há memos com tags suficientes',
+  'AI tag suggestions unavailable': 'Sugestões de tags com IA indisponíveis',
+  'Indexing: {done}/{total}': 'Indexando: {done}/{total}',
+  'Index build failed: ': 'Falha ao criar o índice: ',
+  'AI tag index ready: {n} memos indexed': 'Índice de tags com IA pronto: {n} memos indexados',
 };

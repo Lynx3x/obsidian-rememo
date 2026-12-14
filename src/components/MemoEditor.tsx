@@ -16,6 +16,7 @@ import TaskSvg from '../icons/checkbox-active.svg?component';
 import CalendarSvg from '../icons/calendar.svg?component';
 import Reply from '../icons/reply.svg?component';
 import AtSvg from '../icons/at.svg?component';
+import AiSparkle from '../icons/auto-awesome.svg?component';
 import showEditorSvg from '../icons/show-editor.svg';
 import useState from 'react-usestateref';
 import WriteDatePopover from './common/WriteDatePopover';
@@ -26,6 +27,10 @@ import useToggle from '../hooks/useToggle';
 import { MEMOS_VIEW_TYPE } from '../constants';
 import { t } from '../translations/helper';
 import { errorMessage } from '../helpers/errorMessage';
+import { suggestAiTags } from '../services/aiTagService';
+import { suggestTagsWithRules } from '../services/aiChatTagService';
+import type { AiTagSuggestion } from '../helpers/aiTags';
+import '../less/ai-tags.less';
 
 type Props = object;
 
@@ -39,6 +44,12 @@ const SQUASH_TOTAL_MS = 130;
 const SQUASH_LAUNCH_MS = 90;
 /** 发送音效相对"发射"时刻的提前量（ms）：音频解码/启动有固有延迟，听感要略早于画面才"对得上"（2026-09-10 owner 定） */
 const SEND_SOUND_LEAD_MS = 30;
+/** AI 标签建议：输入停顿多久后计算（本地 embedding 很快，留出思考节奏即可） */
+const AI_SUGGEST_DEBOUNCE_MS = 1200;
+/** 索引仍在后台增长时，隔多久用当前索引重算一次 */
+const AI_SUGGEST_RETRY_MS = 4000;
+/** 自动重试上限（防止某个 memo 一直嵌不进去时无限请求；用户再输入会重新开始） */
+const AI_SUGGEST_MAX_RETRIES = 15;
 
 const MemoEditor: React.FC<Props> = () => {
   const { globalState } = useContext(appContext);
@@ -56,6 +67,176 @@ const MemoEditor: React.FC<Props> = () => {
   const sendingRef = useRef(false);
   const skipNextFocusRef = useRef(false);
   const prevGlobalStateRef = useRef(globalState);
+
+  // ===== AI 标签建议（输入停顿自动触发；只复用库内已有标签）=====
+  // 回调里要读最新设置/草稿，但 handleContentChange 是空依赖 useCallback，故走 ref。
+  const settingsRef = useRef(settings);
+  const appRef = useRef(app);
+  const globalStateRef = useRef(globalState);
+  settingsRef.current = settings;
+  appRef.current = app;
+  globalStateRef.current = globalState;
+
+  const aiTimerRef = useRef(0);
+  const aiRetryRef = useRef(0);
+  const aiRetryCountRef = useRef(0);
+  /** 序号防过期：输入一变就作废还在路上的建议结果 */
+  const aiSeqRef = useRef(0);
+  const aiDraftRef = useRef('');
+  /** runAiSuggest 自引用（索引未建完时定时重试） */
+  const runAiSuggestRef = useRef<(seq: number) => void>(() => undefined);
+
+  const [aiSuggestions, setAiSuggestions] = useState<AiTagSuggestion[]>([]);
+  const [aiChatTags, setAiChatTags] = useState<string[]>([]);
+  const [aiNewTags, setAiNewTags] = useState<string[]>([]);
+  const [aiPhase, setAiPhase] = useState<'' | 'loading' | 'chat' | 'indexing' | 'cold' | 'error'>('');
+  const [aiIndexInfo, setAiIndexInfo] = useState({ indexed: 0, total: 0 });
+  const [aiError, setAiError] = useState('');
+
+  const runAiSuggest = useCallback(async (seq: number) => {
+    const draft = aiDraftRef.current;
+    const settingsNow = settingsRef.current;
+    const appNow = appRef.current;
+    if (seq !== aiSeqRef.current || !draft.trim() || !settingsNow?.AiTagEnabled || !appNow) {
+      return;
+    }
+
+    setAiPhase('loading');
+    const result = await suggestAiTags(appNow, settingsNow, draft, {
+      excludeMemoId: globalStateRef.current?.editMemoId || undefined,
+    });
+    if (seq !== aiSeqRef.current) {
+      return; // 输入已经变了，丢弃过期结果
+    }
+
+    setAiSuggestions(result.suggestions);
+    setAiIndexInfo({ indexed: result.indexed, total: result.total });
+    setAiError(result.error ?? '');
+    if (result.error) {
+      setAiPhase('error');
+      return;
+    }
+    if (result.indexing) {
+      setAiPhase('indexing');
+      // 索引还在后台增长：草稿没变就隔几秒拿当前索引重算，别让用户干等首轮建完
+      if (aiRetryCountRef.current < AI_SUGGEST_MAX_RETRIES) {
+        aiRetryCountRef.current += 1;
+        aiRetryRef.current = window.setTimeout(() => {
+          if (seq === aiSeqRef.current) {
+            runAiSuggestRef.current(seq);
+          }
+        }, AI_SUGGEST_RETRY_MS);
+      }
+      return;
+    }
+    setAiPhase(result.cold && result.suggestions.length === 0 ? 'cold' : '');
+  }, []);
+
+  runAiSuggestRef.current = (seq) => {
+    void runAiSuggest(seq);
+  };
+
+  const scheduleAiSuggest = useCallback((content: string) => {
+    aiDraftRef.current = content;
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    aiRetryCountRef.current = 0;
+    setAiChatTags([]);
+    setAiNewTags([]);
+    const seq = ++aiSeqRef.current;
+    if (!settingsRef.current?.AiTagEnabled || !content.trim()) {
+      setAiSuggestions([]);
+      setAiPhase('');
+      return;
+    }
+    aiTimerRef.current = window.setTimeout(() => {
+      runAiSuggestRef.current(seq);
+    }, AI_SUGGEST_DEBOUNCE_MS);
+  }, []);
+
+  // 关闭功能 / 卸载组件：清定时器并作废在途结果
+  useEffect(() => {
+    if (settings.AiTagEnabled) {
+      return;
+    }
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    aiSeqRef.current += 1;
+    setAiSuggestions([]);
+    setAiChatTags([]);
+    setAiNewTags([]);
+    setAiPhase('');
+  }, [settings.AiTagEnabled]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(aiTimerRef.current);
+      window.clearTimeout(aiRetryRef.current);
+      aiSeqRef.current += 1;
+    },
+    [],
+  );
+
+  // 打开视图（或重新启用功能）时，若草稿里已有字，先算一轮
+  useEffect(() => {
+    if (!settings.AiTagEnabled) {
+      return;
+    }
+    const content = editorRef.current?.getContent() ?? getEditorContentCache();
+    if (content.trim()) {
+      scheduleAiSuggest(content);
+    }
+  }, [settings.AiTagEnabled, scheduleAiSuggest]);
+
+  const handleAiTagClick = useCallback((tag: string) => {
+    // 前后都留空格：CJK 紧跟 # 会并进标签名；发送时 trimStart 会去掉行首空格
+    editorRef.current?.insertText(` #${tag} `);
+  }, []);
+
+  const handleAiNewTagClick = useCallback((tag: string) => {
+    editorRef.current?.insertText(` #${tag} `);
+    setAiNewTags((previous) => previous.filter((item) => item !== tag));
+  }, []);
+
+  // 手动触发：让本地 chat 模型按自然语言规则给建议（不自动跑，避免每次停顿都慢几秒）
+  const handleAiRulesClick = useCallback(async () => {
+    const settingsNow = settingsRef.current;
+    const appNow = appRef.current;
+    const content = editorRef.current?.getContent() ?? '';
+    if (!settingsNow?.AiTagEnabled || !content.trim() || !appNow) {
+      return;
+    }
+    if (!settingsNow.AiChatModel?.trim()) {
+      new Notice(t('Configure a chat model in settings first'));
+      return;
+    }
+
+    window.clearTimeout(aiTimerRef.current);
+    window.clearTimeout(aiRetryRef.current);
+    const seq = ++aiSeqRef.current;
+    aiDraftRef.current = content;
+    setAiError('');
+    setAiPhase('chat');
+
+    const result = await suggestTagsWithRules(appNow, settingsNow, content, { limit: 5 });
+    if (seq !== aiSeqRef.current) {
+      return; // 期间输入变了
+    }
+    setAiError(result.error ?? '');
+    if (result.error) {
+      setAiPhase('error');
+      return;
+    }
+    if (result.suggestions.length === 0 && result.newTags.length === 0) {
+      setAiPhase('');
+      new Notice(t('The local model returned no usable tags'));
+      return;
+    }
+    // 规则建议与 embedding 建议分组共存，互不覆盖
+    setAiChatTags(result.suggestions.map((suggestion) => suggestion.tag));
+    setAiNewTags(result.newTags);
+    setAiPhase('');
+  }, []);
 
   // 指定日期写入：targetDate = 发送时的写入目标（moment）；null = 写"现在/今天"
   // 用 usestateref 的 ref 保持空依赖回调（handleSaveBtnClick）能读到最新值
@@ -458,6 +639,7 @@ const MemoEditor: React.FC<Props> = () => {
       content = '';
     }
     setEditorContentCache(content);
+    scheduleAiSuggest(content);
 
     if (!editorRef.current) {
       return;
@@ -471,7 +653,7 @@ const MemoEditor: React.FC<Props> = () => {
       }
       editorRef.current?.focus();
     });
-  }, []);
+  }, [scheduleAiSuggest]);
 
   // Toggle List OR TASK（滑块两格都是"切换"：点哪格都翻转；位置即当前模式）
   const handleChangeStatus = () => {
@@ -577,6 +759,16 @@ const MemoEditor: React.FC<Props> = () => {
             )}
             {/*<img className="action-btn add-tag" src={tag}  />*/}
             <Tag className="action-btn add-tag" onClick={handleTagTextBtnClick} />
+            {settings.AiTagEnabled && settings.AiChatModel?.trim() && (
+              <AiSparkle
+                className="action-btn ai-rules-btn"
+                title={t('Suggest tags with local AI')}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void handleAiRulesClick();
+                }}
+              />
+            )}
             <span
               ref={setRefPickAnchor}
               className={`memo-ref-pick-anchor ${isRefPickerOpen ? 'active' : ''}`}
@@ -620,6 +812,78 @@ const MemoEditor: React.FC<Props> = () => {
           </span>
         }
       />
+      {settings.AiTagEnabled &&
+        (aiSuggestions.length > 0 ||
+          aiChatTags.length > 0 ||
+          aiNewTags.length > 0 ||
+          aiPhase !== '') && (
+        <div className="ai-tag-suggest">
+          <span className="ai-tag-suggest-label" title={t('AI tag suggestions')}>
+            <AiSparkle className="ai-tag-suggest-icon" />
+          </span>
+          {aiSuggestions.map((suggestion) => (
+            <button
+              key={suggestion.tag}
+              type="button"
+              className="ai-tag-chip"
+              title={`#${suggestion.tag}`}
+              onClick={() => handleAiTagClick(suggestion.tag)}
+            >
+              #{suggestion.tag}
+            </button>
+          ))}
+          {aiChatTags.length > 0 && (
+            <>
+              <span className="ai-tag-divider">{t('Rules')}</span>
+              {aiChatTags.map((tag) => (
+                <button
+                  key={`rule-${tag}`}
+                  type="button"
+                  className="ai-tag-chip"
+                  title={`#${tag}`}
+                  onClick={() => handleAiTagClick(tag)}
+                >
+                  #{tag}
+                </button>
+              ))}
+            </>
+          )}
+          {aiNewTags.length > 0 && (
+            <>
+              <span className="ai-tag-divider" title={t('New tag candidates')}>
+                {t('New')}
+              </span>
+              {aiNewTags.map((tag) => (
+                <button
+                  key={`new-${tag}`}
+                  type="button"
+                  className="ai-tag-chip ai-tag-chip-new"
+                  title={t('New tag, not used in your vault yet')}
+                  onClick={() => handleAiNewTagClick(tag)}
+                >
+                  +{tag}
+                </button>
+              ))}
+            </>
+          )}
+          {aiPhase === 'loading' && aiSuggestions.length === 0 && (
+            <span className="ai-tag-hint">{t('Looking for tags…')}</span>
+          )}
+          {aiPhase === 'chat' && <span className="ai-tag-hint">{t('Asking the local model…')}</span>}
+          {aiPhase === 'indexing' && (
+            <span className="ai-tag-hint">
+              {aiSuggestions.length > 0 ? t('Indexing') : t('Building tag index')}{' '}
+              {aiIndexInfo.indexed}/{aiIndexInfo.total}
+            </span>
+          )}
+          {aiPhase === 'cold' && <span className="ai-tag-hint">{t('Not enough tagged memos yet')}</span>}
+          {aiPhase === 'error' && (
+            <span className="ai-tag-hint" title={aiError}>
+              {t('AI tag suggestions unavailable')}
+            </span>
+          )}
+        </div>
+      )}
       {markMemos.length > 0 && (
         <div className="memo-ref-target">
           <Reply className="icon-img" />

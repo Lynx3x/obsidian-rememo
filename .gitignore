@@ -20,6 +20,9 @@ main.js.map
 
 .vscode/*
 data.json
+# AI 标签建议的本地向量索引（每台机器各自生成，不进版本库）
+ai-tag-index.json
+copilot-note-index.json
 
 # impeccable-ignore-start
 # Impeccable 设计工作文件(文档快照/引擎缓存),不进版本库;DESIGN.md 本身照常跟踪

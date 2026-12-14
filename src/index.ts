@@ -1,7 +1,13 @@
 import { Platform, Plugin, TFile } from 'obsidian';
 import { FocusOnEditor, Memos } from './memos';
 import { MEMOS_VIEW_TYPE } from './constants';
-import { DEFAULT_SETTINGS, MemosSettings, MemosSettingTab, applyContentFontSize } from './setting';
+import {
+    DEFAULT_SETTINGS,
+    LEGACY_AI_CHAT_SYSTEM_PROMPT,
+    MemosSettings,
+    MemosSettingTab,
+    applyContentFontSize,
+} from './setting';
 import { t } from './translations/helper';
 import { memoService } from './services';
 import appStore from './stores/appStore';
@@ -25,6 +31,10 @@ export default class MemosPlugin extends Plugin {
             if (loaded[key] !== undefined) {
                 (this.settings as Record<string, unknown>)[key] = loaded[key];
             }
+        }
+        // 历史键迁移（2026-12-13）：旧默认系统指令带中文示例，用户没改过时换成通用默认
+        if (this.settings.AiChatSystemPrompt === LEGACY_AI_CHAT_SYSTEM_PROMPT) {
+            this.settings.AiChatSystemPrompt = DEFAULT_SETTINGS.AiChatSystemPrompt;
         }
         // 历史键迁移（2026-09-10 合并「插入标题/解析标题」）：InsertAfter → MemoHeading
         if (!loaded.MemoHeading && typeof loaded.InsertAfter === 'string' && loaded.InsertAfter.trim() !== '') {

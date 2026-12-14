@@ -1,0 +1,122 @@
+@import './mixin.less';
+@import './theme.less';
+
+// AI 标签建议条（输入停顿后自动出现；虚线提示条视觉语言对齐 .memo-ref-target）
+div[data-type='memos_view'] .ai-tag-suggest {
+  .flex(row, flex-start, center);
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  width: calc(100% - 20px);
+  margin: 2px 10px 6px;
+  padding: 4px 10px;
+  border: 1px dashed var(--memo-border);
+  border-radius: var(--memo-radius-s);
+  background: var(--memo-surface-hover);
+  font-size: 12px;
+  color: var(--memo-text-muted);
+
+  > .ai-tag-suggest-label {
+    .flex(row, center, center);
+    flex-shrink: 0;
+    width: 14px;
+    height: 18px;
+    user-select: none;
+
+    > .ai-tag-suggest-icon {
+      width: 14px;
+      height: 14px;
+      fill: var(--memo-accent);
+    }
+  }
+
+  > .ai-tag-chip {
+    // 真按钮：一次清掉 UA/主题可能带进来的外观（按钮化三连坑，见 UI-STYLE.md）
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    margin: 0;
+    border: 1px solid var(--memo-border);
+    border-radius: 999px;
+    background: var(--memo-bg);
+    box-shadow: none;
+    color: var(--memo-accent);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 18px;
+    cursor: pointer;
+    transition:
+      background-color var(--memo-transition-fast),
+      border-color var(--memo-transition-fast);
+
+    &:hover {
+      background: color-mix(in srgb, var(--memo-accent) 12%, var(--memo-bg));
+      border-color: var(--memo-accent);
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--memo-accent) 20%, var(--memo-bg));
+    }
+
+    &:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--memo-accent) 60%, transparent);
+      outline-offset: 1px;
+    }
+
+    // 库里还没有的新标签候选：虚线框 + ＋ 前缀，与已有标签视觉区分
+    &.ai-tag-chip-new {
+      border-style: dashed;
+    }
+  }
+
+  > .ai-tag-divider {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    margin-left: 2px;
+    padding-left: 7px;
+    border-left: 1px solid var(--memo-border);
+    color: var(--memo-text-faint);
+    line-height: 18px;
+    user-select: none;
+  }
+
+  > .ai-tag-hint {
+    color: var(--memo-text-faint);
+    line-height: 18px;
+    user-select: none;
+  }
+}
+
+// 设置页的大文本框（Chat 系统指令 / 标签规则）：说明在上、输入框在下，固定大框，不再左右分栏
+.setting-item.rememo-ai-prompt-setting {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+
+  > .setting-item-info {
+    margin-right: 0;
+  }
+
+  > .setting-item-control {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .extra-setting-button {
+    margin-left: auto;
+  }
+}

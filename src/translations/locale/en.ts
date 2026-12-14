@@ -418,4 +418,70 @@ export default {
   'This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost — run the data health check to convert them into card blocks.':
     'This vault contains {n} memo lines in the old Memos format, which Rememo does not render yet. Nothing is lost — run the data health check to convert them into card blocks.',
   'Open data health check': 'Open data health check',
+
+  // AI tag suggestions (local embedding model)
+  'AI tag suggestions': 'AI tag suggestions',
+  'Enable AI tag suggestions': 'Enable AI tag suggestions',
+  'Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.':
+    'Suggest existing tags as you type, using a local embedding model. Everything stays on your machine.',
+  'AI service address': 'AI service address',
+  'OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1':
+    'OpenAI-compatible endpoint. Ollama: http://127.0.0.1:11434/v1 · LM Studio: http://127.0.0.1:1234/v1',
+  'Embedding model': 'Embedding model',
+  'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.':
+    'Model name on your local server. For Ollama, run "ollama pull qwen3-embedding:0.6b" once. Rebuild the index after changing it.',
+  'Test connection': 'Test connection',
+  'Connected: {dims} dimensions in {ms} ms': 'Connected: {dims} dimensions in {ms} ms',
+  'Connection failed: ': 'Connection failed: ',
+  'Rebuild index': 'Rebuild index',
+  'Reading memos…': 'Reading memos…',
+  'Rebuilding index for {n} memos…': 'Rebuilding index for {n} memos…',
+  'Tag index': 'Tag index',
+  'Loading…': 'Loading…',
+  '{indexed} of {total} memos indexed': '{indexed} of {total} memos indexed',
+  'Looking for tags…': 'Looking for tags…',
+  'Building tag index': 'Building tag index',
+  'Indexing': 'Indexing',
+  'Not enough tagged memos yet': 'Not enough tagged memos yet',
+  'AI tag suggestions unavailable': 'AI tag suggestions unavailable',
+  'Indexing: {done}/{total}': 'Indexing: {done}/{total}',
+  'Index build failed: ': 'Index build failed: ',
+  'AI tag index ready: {n} memos indexed': 'AI tag index ready: {n} memos indexed',
+  'Use Copilot notes index (experimental)': 'Use Copilot notes index (experimental)',
+  'Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.':
+    'Read tags and embeddings from the local semantic index built by the Copilot plugin. The embedding model must match the one above; nothing leaves your machine.',
+  'Sync Copilot index': 'Sync Copilot index',
+  'Importing Copilot index…': 'Importing Copilot index…',
+  'Copilot index unavailable: ': 'Copilot index unavailable: ',
+  'Copilot index ready: {notes} tagged notes, {chunks} chunks':
+    'Copilot index ready: {notes} tagged notes, {chunks} chunks',
+  'Skipped {stale} stale / {missing} missing': 'Skipped {stale} stale / {missing} missing',
+  'Copilot index': 'Copilot index',
+  'Copilot index model mismatch (index: {model}, current: {current})':
+    'Copilot index model mismatch (index: {model}, current: {current})',
+  'Copilot index not found': 'Copilot index not found',
+  'Not imported yet': 'Not imported yet',
+  '{notes} tagged notes · {chunks} chunks · built {date}':
+    '{notes} tagged notes · {chunks} chunks · built {date}',
+  'Chat model for tag rules': 'Chat model for tag rules',
+  'Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.':
+    'Local Ollama model used by the manual AI button. e.g. qwen3.5:9b. Leave empty to disable.',
+  'Allow new tag candidates': 'Allow new tag candidates',
+  'When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.':
+    'When off, the chat model can only suggest tags that already exist in your vault. When on, it may also propose new tags; they are shown in a separate group and only inserted when clicked.',
+  'Tag rules (natural language)': 'Tag rules (natural language)',
+  'The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.':
+    'The chat model follows these rules when suggesting tags. Write any preferences in natural language, e.g. which tags to prefer or avoid.',
+  'Suggest tags with local AI': 'Suggest tags with local AI',
+  'Asking the local model…': 'Asking the local model…',
+  'Configure a chat model in settings first': 'Configure a chat model in settings first',
+  'The local model returned no usable tags': 'The local model returned no usable tags',
+  'New': 'New',
+  'Rules': 'Rules',
+  'New tag candidates': 'New tag candidates',
+  'New tag, not used in your vault yet': 'New tag, not used in your vault yet',
+  'Chat system prompt': 'Chat system prompt',
+  'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.':
+    'Sent as the system instruction with every manual request. Keep the JSON output format {"existing": [...], "new": [...]} so the plugin can parse the result. Clear it to send no system instruction.',
+  'Reset to default': 'Reset to default',
 };
