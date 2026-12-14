@@ -29,6 +29,7 @@ Rememo is a memo plugin for [Obsidian](https://obsidian.md): a heavily rewritten
 - **Share as image** — export a single card or a whole day as an image (configurable footer and background).
 - **Data health check** — a built-in audit that repairs anomalies and migrates the old single-line format into card blocks, with automatic backups.
 - **Mobile support** — works on phones and tablets; accepts text and files via “Insert as memo”.
+- **AI tag suggestions (optional)** — a local embedding model suggests tags from your existing memos and notes while you type; a manual button lets a local chat model apply your own natural-language tag rules. Runs entirely on your machine.
 
 ## Installation
 
@@ -83,6 +84,21 @@ Your existing settings keep working: the **Memo heading** defaults to `## Memo`,
 ```
 
 A card block is a heading line `- [ ]? HH:mm:ss [deletedAt: …] ^id` with the body indented by 4 spaces below it; the `^id` is maintained by Obsidian itself. The old single-line format (body on the heading line) is no longer rendered — use **Data health check → migrate whole file** to convert it (backups are made automatically).
+
+## AI tag suggestions (optional)
+
+Rememo can suggest tags as you write, using a **local** embedding model — nothing is sent to a cloud service.
+
+1. Install [Ollama](https://ollama.com) and pull the embedding model: `ollama pull qwen3-embedding:0.6b`.
+2. In Settings → Rememo → AI tag suggestions, enable it. Defaults: `http://127.0.0.1:11434/v1` and `qwen3-embedding:0.6b`. Use **Test connection** to verify.
+3. Type a memo and pause; tags suggested from similar existing memos appear under the editor. Click one to insert it. The first run builds an index in the background.
+
+Optional extras:
+
+- **Copilot index (experimental)** — import the local semantic index already built by the Copilot plugin to include your regular notes' tags. The embedding model must match; Rememo only reads Copilot's files.
+- **Chat rules** — set a local chat model (e.g. `qwen3.5:9b`) and write natural-language rules in Settings. Click the sparkle button in the editor toolbar to run it. By default only existing tags are suggested; new tag candidates can be enabled and are shown in a separate group, inserted only when clicked.
+
+All requests go to the local address you configure. No telemetry.
 
 ## Settings highlights
 
